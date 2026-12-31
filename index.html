@@ -1193,13 +1193,18 @@
         estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan} → Otomatis tercatat keluar: ${selisih} ${item.satuan}`;
       }
     }
-    
+
+    function filterSelectBarang(jenis) {
       const allBarang = appState.barang || [];
       const searchEl = document.getElementById(jenis + '-search');
       const selectEl = document.getElementById(jenis + '-kode');
       if (!selectEl) return;
 
       const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const baseList = jenis === 'keluar'
+        ? allBarang.filter(b => b.stokAkhir > 0)
+        : allBarang;
+<!-- ... existing code ... -->  const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
       const baseList = jenis === 'keluar'
         ? allBarang.filter(b => b.stokAkhir > 0)
         : allBarang;
