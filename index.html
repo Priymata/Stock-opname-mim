@@ -405,7 +405,11 @@
                 <input type="date" id="masuk-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Barang</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Cari & Pilih Barang</label>
+                <div class="relative mb-1.5">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input type="text" id="masuk-search" oninput="filterSelectBarang('masuk')" placeholder="Ketik nama atau kode barang..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
                 <select id="masuk-kode" required class="barang-select w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"></select>
               </div>
               <div>
@@ -462,7 +466,11 @@
                 <input type="date" id="keluar-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Barang</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Cari & Pilih Barang</label>
+                <div class="relative mb-1.5">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input type="text" id="keluar-search" oninput="filterSelectBarang('keluar')" placeholder="Ketik nama atau kode barang..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-rose-500 outline-none">
+                </div>
                 <select id="keluar-kode" required onchange="hitungEstimasiKeluar()" class="barang-select w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none bg-white"></select>
               </div>
               <div>
@@ -1143,79 +1151,49 @@
     }
 
     function renderSelectBarang() {
-      const allBarang = appState.barang || [];
-      const selectMasuk = document.getElementById('masuk-kode');
-      const selectKeluar = document.getElementById('keluar-kode');
+      filterSelectBarang('masuk');
+      filterSelectBarang('keluar');
+    }
 
-      const buildOptions = (list) =>
-        '<option value="">-- Pilih Barang --</option>' +
-        list.map(b =>
+    function filterSelectBarang(jenis) {
+      const allBarang = appState.barang || [];
+      const searchEl = document.getElementById(jenis + '-search');
+      const selectEl = document.getElementById(jenis + '-kode');
+      if (!selectEl) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const baseList = jenis === 'keluar'
+        ? allBarang.filter(b => b.stokAkhir > 0)
+        : allBarang;
+
+      const filtered = q
+        ? baseList.filter(b =>
+            b.nama.toLowerCase().includes(q) ||
+            b.kode.toLowerCase().includes(q) ||
+            (b.kategori && b.kategori.toLowerCase().includes(q))
+          )
+        : baseList;
+
+      const prevValue = selectEl.value;
+      const placeholder = q && filtered.length === 0
+        ? '-- Barang tidak ditemukan --'
+        : `-- Pilih Barang (${filtered.length}) --`;
+
+      selectEl.innerHTML =
+        `<option value="">${placeholder}</option>` +
+        filtered.map(b =>
           `<option value="${b.kode}">${b.kode} - ${b.nama} (Stok: ${b.stokAkhir} ${b.satuan})</option>`
         ).join('');
 
-      // Barang Masuk: tampilkan semua barang (termasuk stok 0 untuk restock)
-      if (selectMasuk) {
-        selectMasuk.innerHTML = buildOptions(allBarang);
+      // Jika hasil pencarian hanya 1 barang, otomatis pilih agar lebih cepat
+      if (q && filtered.length === 1) {
+        selectEl.value = filtered[0].kode;
+      } else if (filtered.some(b => b.kode === prevValue)) {
+        selectEl.value = prevValue;
       }
 
-      // Barang Keluar: hanya tampilkan barang dengan stok > 0
-      if (selectKeluar) {
-        const barangTersedia = allBarang.filter(b => b.stokAkhir > 0);
-        selectKeluar.innerHTML = buildOptions(barangTersedia);
-      }
-
-      hitungEstimasiKeluar();
-    }
-
-    function renderTabelTransaksi() {
-      const masuk = (appState.transaksi || []).filter(t => t.jenis === 'MASUK');
-      const keluar = (appState.transaksi || []).filter(t => t.jenis === 'KELUAR');
-
-      const renderRows = (list, colorClass) => {
-        if (list.length === 0) {
-          return '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada riwayat transaksi.</td></tr>';
-        }
-        return list.map(t => `
-          <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 text-slate-600">${t.tanggal}</td>
-            <td class="px-4 py-3 font-semibold text-slate-700">${t.kodeBarang}</td>
-            <td class="px-4 py-3 text-slate-800">${t.namaBarang}</td>
-            <td class="px-4 py-3 text-center font-bold ${colorClass}">${t.jumlah}</td>
-            <td class="px-4 py-3 text-slate-500">${t.keterangan}</td>
-          </tr>
-        `).join('');
-      };
-
-      document.getElementById('tbody-masuk').innerHTML = renderRows(masuk, 'text-emerald-600');
-      document.getElementById('tbody-keluar').innerHTML = renderRows(keluar, 'text-rose-600');
-    }
-
-    function hitungEstimasiKeluar() {
-      const kode = document.getElementById('keluar-kode').value;
-      const inputEl = document.getElementById('keluar-jumlah');
-      const infoEl = document.getElementById('keluar-estimasi');
-      if (!kode) {
-        infoEl.innerText = 'Pilih barang untuk melihat stok saat ini.';
-        infoEl.className = 'text-xs font-medium text-slate-500 mt-1.5';
-        return;
-      }
-      const item = (appState.barang || []).find(b => b.kode === kode);
-      if (!item) return;
-
-      const val = inputEl.value;
-      if (val === '') {
-        infoEl.innerText = `Stok sistem saat ini: ${item.stokAkhir} ${item.satuan}`;
-        infoEl.className = 'text-xs font-medium text-slate-600 mt-1.5';
-      } else {
-        const sisa = Number(val);
-        const selisih = item.stokAkhir - sisa;
-        if (sisa > item.stokAkhir) {
-          infoEl.innerText = `Stok akhir melebihi stok sistem (${item.stokAkhir} ${item.satuan})!`;
-          infoEl.className = 'text-xs font-semibold text-rose-600 mt-1.5';
-        } else {
-          infoEl.innerText = `Terhitung Barang Keluar: ${selisih} ${item.satuan} (dari stok ${item.stokAkhir})`;
-          infoEl.className = 'text-xs font-semibold text-emerald-600 mt-1.5';
-        }
+      if (jenis === 'keluar') {
+        hitungEstimasiKeluar();
       }
     }
 
@@ -1331,6 +1309,8 @@
           hideLoader();
           document.getElementById(prefix + '-jumlah').value = '';
           document.getElementById(prefix + '-ket').value = '';
+          const sEl = document.getElementById(prefix + '-search');
+          if (sEl) sEl.value = '';
           showToast(jenis === 'MASUK' ? 'Barang masuk disimpan!' : `Stok akhir disimpan! Keluar: ${jumlahTrx}`);
           refreshData();
         }, 300);
@@ -1343,6 +1323,8 @@
           if (res.success) {
             document.getElementById(prefix + '-jumlah').value = '';
             document.getElementById(prefix + '-ket').value = '';
+            const sEl = document.getElementById(prefix + '-search');
+            if (sEl) sEl.value = '';
             showToast(res.message);
             refreshData();
           } else {
