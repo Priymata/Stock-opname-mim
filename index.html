@@ -1205,10 +1205,7 @@
         ? allBarang.filter(b => b.stokAkhir > 0)
         : allBarang;
 <!-- ... existing code ... -->  const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      const baseList = jenis === 'keluar'
-        ? allBarang.filter(b => b.stokAkhir > 0)
-        : allBarang;
-
+      
       const filtered = q
         ? baseList.filter(b =>
             b.nama.toLowerCase().includes(q) ||
