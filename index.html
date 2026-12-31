@@ -1155,11 +1155,36 @@
       filterSelectBarang('keluar');
     }
 
-    function filterSelectBarang(jenis) {
-      if (jenis === 'keluar') {
-        hitungEstimasiKeluar();
-      }
+   function filterSelectBarang(jenis) {
+      const allBarang = appState.barang || [];
+      const searchEl = document.getElementById(jenis + '-search');
+      const selectEl = document.getElementById(jenis + '-kode');
+      if (!selectEl) return;
 
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const baseList = jenis === 'keluar'
+        ? allBarang.filter(b => b.stokAkhir > 0)
+        : allBarang;
+
+      const filtered = baseList.filter(b => {
+        if (!q) return true;
+        return (
+          String(b.nama || '').toLowerCase().includes(q) ||
+          String(b.kode || '').toLowerCase().includes(q) ||
+          String(b.kategori || '').toLowerCase().includes(q)
+        );
+      });
+
+      selectEl.innerHTML = `<option value="">-- Pilih Barang (${filtered.length}) --</option>` +
+        filtered.map(b => `<option value="${b.kode}">${b.nama} (Stok: ${b.stokAkhir} ${b.satuan || ''})</option>`).join('');
+
+      if (filtered.length === 1) {
+        selectEl.value = filtered[0].kode;
+        if (jenis === 'keluar' && typeof hitungEstimasiKeluar === 'function') {
+          hitungEstimasiKeluar();
+        }
+      }
+    }
     function hitungEstimasiKeluar() {
       const selectEl = document.getElementById('keluar-kode');
       const inputEl = document.getElementById('keluar-jumlah');
