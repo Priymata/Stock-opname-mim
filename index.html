@@ -740,36 +740,9 @@
             <input type="text" id="brg-satuan" required placeholder="Pcs / Rim / Box" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
           </div>
         </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeModalBarang()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Simpan Barang</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL EDIT STOK (MASUK & STOK AKHIR) -->
-  <div id="modal-edit-stok" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden fade-in">
-      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-        <h3 class="text-base font-bold text-slate-800">Edit Stok Barang</h3>
-        <button onclick="closeModalEditStok()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
-      </div>
-      <form onsubmit="submitEditStok(event)" class="p-6 space-y-4">
-        <input type="hidden" id="edit-kode">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <p id="edit-nama-label" class="text-sm font-bold text-slate-800">-</p>
-          <p id="edit-stok-awal-label" class="text-xs text-slate-500 mt-0.5">Stok Awal: 0</p>
-        </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Total Masuk</label>
-          <input type="number" id="edit-masuk" min="0" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Stok Akhir</label>
-          <input type="number" id="edit-stok-akhir" min="0" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Beli / Satuan (Rp)</label>
+          <input type="number" id="brg-harga-beli" min="0" value="0" placeholder="Contoh: 18000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModalEditStok()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
@@ -836,10 +809,10 @@
 
     // Data Mock untuk Mode Preview (jika URL API kosong)
     let mockBarang = [
-      { kode: 'BAR-001', nama: 'Biji Kopi Espresso', kategori: 'Bahan Kopi', stokAwal: 50, totalMasuk: 10, totalKeluar: 15, stokAkhir: 45, satuan: 'Kg', minStock: 10, divisi: 'BAR' },
-      { kode: 'BAR-002', nama: 'Susu UHT Full Cream', kategori: 'Dairy', stokAwal: 40, totalMasuk: 5, totalKeluar: 38, stokAkhir: 7, satuan: 'Liter', minStock: 15, divisi: 'BAR' },
-      { kode: 'KTC-001', nama: 'Minyak Goreng', kategori: 'Bahan Masak', stokAwal: 30, totalMasuk: 10, totalKeluar: 20, stokAkhir: 20, satuan: 'Liter', minStock: 10, divisi: 'KITCHEN' },
-      { kode: 'KTC-002', nama: 'Tepung Terigu', kategori: 'Bahan Masak', stokAwal: 25, totalMasuk: 5, totalKeluar: 26, stokAkhir: 4, satuan: 'Kg', minStock: 8, divisi: 'KITCHEN' }
+      { kode: 'BAR-001', nama: 'Biji Kopi Espresso', kategori: 'Bahan Kopi', stokAwal: 50, totalMasuk: 10, totalKeluar: 15, stokAkhir: 45, satuan: 'Kg', minStock: 10, divisi: 'BAR', hargaBeli: 180000 },
+      { kode: 'BAR-002', nama: 'Susu UHT Full Cream', kategori: 'Dairy', stokAwal: 40, totalMasuk: 5, totalKeluar: 38, stokAkhir: 7, satuan: 'Liter', minStock: 15, divisi: 'BAR', hargaBeli: 20000 },
+      { kode: 'KTC-001', nama: 'Minyak Goreng', kategori: 'Bahan Masak', stokAwal: 30, totalMasuk: 10, totalKeluar: 20, stokAkhir: 20, satuan: 'Liter', minStock: 10, divisi: 'KITCHEN', hargaBeli: 18000 },
+      { kode: 'KTC-002', nama: 'Tepung Terigu', kategori: 'Bahan Masak', stokAwal: 25, totalMasuk: 5, totalKeluar: 26, stokAkhir: 4, satuan: 'Kg', minStock: 8, divisi: 'KITCHEN', hargaBeli: 12000 }
     ];
     let mockTransaksi = [
       { id: 'IN-001', tanggal: '2026-12-28', jenis: 'MASUK', kodeBarang: 'BAR-001', namaBarang: 'Biji Kopi Espresso', jumlah: 10, keterangan: 'Supplier A', divisi: 'BAR' },
@@ -1485,6 +1458,7 @@
       document.getElementById('brg-stok').value = 0;
       document.getElementById('brg-min-stok').value = MIN_STOCK_THRESHOLD;
       document.getElementById('brg-satuan').value = '';
+      document.getElementById('brg-harga-beli').value = 0;
       document.getElementById('modal-barang').classList.remove('hidden');
     }
 
@@ -1501,6 +1475,7 @@
         stokAwal: Number(document.getElementById('brg-stok').value) || 0,
         minStock: Number(document.getElementById('brg-min-stok').value) || 0,
         satuan: document.getElementById('brg-satuan').value.trim(),
+        hargaBeli: Number(document.getElementById('brg-harga-beli').value) || 0,
         divisi: activeDivisi
       };
 
@@ -1772,8 +1747,10 @@
 
       const namaInput = tr.querySelector('.fc-ing-nama');
       const satuanInput = tr.querySelector('.fc-ing-satuan');
+      const hargaInput = tr.querySelector('.fc-ing-harga');
       if (namaInput) namaInput.value = item.nama || '';
       if (satuanInput && item.satuan) satuanInput.value = item.satuan;
+      if (hargaInput && Number(item.hargaBeli) > 0) hargaInput.value = Number(item.hargaBeli);
       fcCalculate();
     }
 
