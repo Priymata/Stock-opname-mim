@@ -127,10 +127,10 @@
         <button onclick="switchTab('barang')" data-tab="barang" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
           <i class="fa-solid fa-box w-5 text-center"></i> Daftar Barang
         </button>
-        <button onclick="switchTab('masuk')" data-tab="masuk" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
+        <button id="nav-btn-masuk" onclick="switchTab('masuk')" data-tab="masuk" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
           <i class="fa-solid fa-plus w-5 text-center text-base"></i> Barang Masuk
         </button>
-        <button onclick="switchTab('keluar')" data-tab="keluar" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
+        <button id="nav-btn-keluar" onclick="switchTab('keluar')" data-tab="keluar" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
           <i class="fa-solid fa-minus w-5 text-center text-base"></i> Barang Keluar
         </button>
         <button id="nav-btn-foodcost" onclick="switchTab('foodcost')" data-tab="foodcost" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
@@ -158,11 +158,11 @@
         <i class="fa-solid fa-box text-lg"></i>
         <span class="text-[10px] font-semibold">Barang</span>
       </button>
-      <button onclick="switchTab('masuk')" data-tab="masuk" title="Barang Masuk" aria-label="Barang Masuk" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button id="mobile-nav-btn-masuk" onclick="switchTab('masuk')" data-tab="masuk" title="Barang Masuk" aria-label="Barang Masuk" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-plus text-lg"></i>
         <span class="text-[10px] font-semibold">Masuk</span>
       </button>
-      <button onclick="switchTab('keluar')" data-tab="keluar" title="Barang Keluar" aria-label="Barang Keluar" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button id="mobile-nav-btn-keluar" onclick="switchTab('keluar')" data-tab="keluar" title="Barang Keluar" aria-label="Barang Keluar" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-minus text-lg"></i>
         <span class="text-[10px] font-semibold">Keluar</span>
       </button>
@@ -252,6 +252,55 @@
               <div class="text-right">
                 <span id="mgr-kitchen-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
               </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan MIM Costing (Food Cost) -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">Rekap MIM Costing (Food Cost)</h3>
+                  <p class="text-xs text-slate-500">Ringkasan HPP, margin, dan persentase Food Cost dari resep tersimpan</p>
+                </div>
+              </div>
+              <button onclick="switchTab('foodcost')" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-semibold transition">
+                Kelola Costing
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-[11px] font-semibold text-slate-500">Rata-rata Food Cost %</p>
+                <p id="mgr-fc-avg-pct" class="text-xl font-extrabold text-slate-800 mt-0.5">0.0%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-[11px] font-semibold text-slate-500">Total HPP Resep</p>
+                <p id="mgr-fc-total-hpp" class="text-xl font-extrabold text-rose-600 mt-0.5">Rp 0</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-[11px] font-semibold text-slate-500">Total Margin Resep</p>
+                <p id="mgr-fc-total-profit" class="text-xl font-extrabold text-emerald-600 mt-0.5">Rp 0</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="px-3 py-2">Menu / Item</th>
+                    <th class="px-3 py-2 text-center">Divisi</th>
+                    <th class="px-3 py-2 text-right">HPP</th>
+                    <th class="px-3 py-2 text-right">Harga Jual</th>
+                    <th class="px-3 py-2 text-center">Food Cost %</th>
+                    <th class="px-3 py-2 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="mgr-fc-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -448,6 +497,68 @@
                   </tr>
                 </thead>
                 <tbody id="tbody-masuk" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BARANG KELUAR -->
+      <section id="tab-keluar" class="tab-content hidden fade-in space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-800">Input Stok Akhir (Hitung Barang Keluar)</h1>
+          <p class="text-sm text-slate-500">Masukkan sisa stok fisik akhir; sistem otomatis menghitung selisihnya sebagai barang keluar</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs h-fit">
+            <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-check text-rose-500"></i> Form Input Stok Akhir
+            </h3>
+            <form onsubmit="submitTransaksi(event, 'KELUAR')" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+                <input type="date" id="keluar-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Cari & Pilih Barang</label>
+                <div class="relative mb-1.5">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input type="text" id="keluar-search" oninput="filterSelectBarang('keluar')" placeholder="Ketik nama atau kode barang..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-rose-500 outline-none">
+                </div>
+                <select id="keluar-kode" required onchange="hitungEstimasiKeluar()" class="barang-select w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none bg-white"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Stok Akhir (Sisa Fisik)</label>
+                <input type="number" id="keluar-jumlah" min="0" required oninput="hitungEstimasiKeluar()" placeholder="Masukkan sisa stok fisik saat ini" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
+                <p id="keluar-estimasi" class="text-xs font-medium text-slate-500 mt-1.5">Pilih barang untuk melihat stok saat ini.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Penerima</label>
+                <input type="text" id="keluar-ket" placeholder="Contoh: Stock Opname Akhir Hari" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
+              </div>
+              <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+                Simpan Stok Akhir
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="p-4 border-b border-slate-100">
+              <h3 class="text-base font-bold text-slate-800">Riwayat Barang Keluar</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3">Tanggal</th>
+                    <th class="px-4 py-3">Kode</th>
+                    <th class="px-4 py-3">Nama Barang</th>
+                    <th class="px-4 py-3 text-center">Jumlah</th>
+                    <th class="px-4 py-3">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-keluar" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -781,6 +892,10 @@
 
       const mgrPanel = document.getElementById('manager-dashboard-panel');
       const mgrBadge = document.getElementById('manager-badge');
+      const navMasuk = document.getElementById('nav-btn-masuk');
+      const navKeluar = document.getElementById('nav-btn-keluar');
+      const mobileNavMasuk = document.getElementById('mobile-nav-btn-masuk');
+      const mobileNavKeluar = document.getElementById('mobile-nav-btn-keluar');
       const navFc = document.getElementById('nav-btn-foodcost');
       const mobileNavFc = document.getElementById('mobile-nav-btn-foodcost');
       const dashTitle = document.getElementById('dashboard-title');
@@ -788,6 +903,10 @@
       if (isManager) {
         if (mgrPanel) mgrPanel.classList.remove('hidden');
         if (mgrBadge) mgrBadge.classList.remove('hidden');
+        if (navMasuk) navMasuk.classList.add('hidden');
+        if (navKeluar) navKeluar.classList.add('hidden');
+        if (mobileNavMasuk) mobileNavMasuk.classList.add('hidden');
+        if (mobileNavKeluar) mobileNavKeluar.classList.add('hidden');
         if (navFc) navFc.classList.remove('hidden');
         if (mobileNavFc) mobileNavFc.classList.remove('hidden');
         if (dashTitle) dashTitle.innerText = 'Executive Dashboard';
@@ -796,6 +915,10 @@
       } else {
         if (mgrPanel) mgrPanel.classList.add('hidden');
         if (mgrBadge) mgrBadge.classList.add('hidden');
+        if (navMasuk) navMasuk.classList.remove('hidden');
+        if (navKeluar) navKeluar.classList.remove('hidden');
+        if (mobileNavMasuk) mobileNavMasuk.classList.remove('hidden');
+        if (mobileNavKeluar) mobileNavKeluar.classList.remove('hidden');
         if (navFc) navFc.classList.add('hidden');
         if (mobileNavFc) mobileNavFc.classList.add('hidden');
         if (dashTitle) dashTitle.innerText = 'Dashboard';
@@ -974,6 +1097,45 @@
         setTxt('mgr-bar-low', `${barLow} Order`);
         setTxt('mgr-kitchen-summary', `${ktcItems.length} Item • ${ktcItems.reduce((s, b) => s + (b.stokAkhir || 0), 0)} Stok Akhir`);
         setTxt('mgr-kitchen-low', `${ktcLow} Order`);
+
+        // Rekap MIM Costing di Dashboard Manager
+        const recipes = Array.isArray(fcRecipes) ? fcRecipes : [];
+        const totalHpp = recipes.reduce((s, r) => s + (Number(r.totalHpp) || 0), 0);
+        const totalJual = recipes.reduce((s, r) => s + (Number(r.hargaJual) || 0), 0);
+        const totalProfit = recipes.reduce((s, r) => s + (Number(r.profit) || 0), 0);
+        const avgPct = totalJual > 0
+          ? (totalHpp / totalJual) * 100
+          : (recipes.length > 0 ? recipes.reduce((s, r) => s + (Number(r.fcPct) || 0), 0) / recipes.length : 0);
+
+        setTxt('mgr-fc-avg-pct', `${avgPct.toFixed(1)}%`);
+        setTxt('mgr-fc-total-hpp', formatRupiah(totalHpp));
+        setTxt('mgr-fc-total-profit', formatRupiah(totalProfit));
+
+        const fcTbody = document.getElementById('mgr-fc-tbody');
+        if (fcTbody) {
+          if (recipes.length === 0) {
+            fcTbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-slate-400">Belum ada data costing tersimpan. Buka tab Food Cost untuk menambahkan.</td></tr>';
+          } else {
+            fcTbody.innerHTML = recipes.slice(0, 8).map(r => {
+              const isIdeal = r.fcPct <= r.targetPct;
+              const isWarn = r.fcPct <= r.targetPct + 5;
+              const statusLabel = isIdeal ? 'Ideal' : (isWarn ? 'Waspada' : 'Tinggi');
+              const badgeClass = isIdeal
+                ? 'bg-emerald-100 text-emerald-700'
+                : (isWarn ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
+              return `
+                <tr class="hover:bg-slate-50">
+                  <td class="px-3 py-2 font-semibold text-slate-800">${r.nama}</td>
+                  <td class="px-3 py-2 text-center text-slate-500">${r.divisi}</td>
+                  <td class="px-3 py-2 text-right text-slate-600">${formatRupiah(r.totalHpp)}</td>
+                  <td class="px-3 py-2 text-right font-semibold text-slate-800">${formatRupiah(r.hargaJual)}</td>
+                  <td class="px-3 py-2 text-center font-bold text-slate-800">${Number(r.fcPct || 0).toFixed(1)}%</td>
+                  <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${statusLabel}</span></td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
       }
 
       const chartContainer = document.getElementById('chart-container');
@@ -1686,6 +1848,7 @@
       const tbody = document.getElementById('fc-saved-tbody');
       const countEl = document.getElementById('fc-saved-count');
       if (countEl) countEl.innerText = `${fcRecipes.length} Resep`;
+      if (activeDivisi === 'ALL') renderDashboard();
       if (!tbody) return;
       if (fcRecipes.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada resep yang disimpan.</td></tr>';
