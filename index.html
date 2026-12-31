@@ -1436,7 +1436,45 @@
           hideLoader();
           showToast('Error: ' + err.message, 'error');
         });
+    }<!-- ... existing code ... -->
+    function filterSelectBarang(jenis) {
+      const allBarang = appState.barang || [];
+      const searchEl = document.getElementById(jenis + '-search');
+      const selectEl = document.getElementById(jenis + '-kode');
+      if (!selectEl) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const baseList = jenis === 'keluar'
+        ? allBarang.filter(b => b.stokAkhir > 0)
+        : allBarang;
+<!-- ... existing code ... -->
     }
+
+    function renderTabelTransaksi() {
+      const tbody = document.getElementById('tabel-transaksi-body');
+      if (!tbody) return;
+      const list = appState.transaksi || [];
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Belum ada riwayat transaksi.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(t => {
+        const badge = t.jenis === 'MASUK'
+          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">MASUK</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">KELUAR</span>';
+        return `
+          <tr class="border-b border-slate-100 hover:bg-slate-50">
+            <td class="py-2.5 px-3 text-xs text-slate-600">${t.tanggal || '-'}</td>
+            <td class="py-2.5 px-3">${badge}</td>
+            <td class="py-2.5 px-3 text-xs font-semibold text-slate-800">${t.namaBarang || t.kodeBarang || '-'}</td>
+            <td class="py-2.5 px-3 text-xs font-bold text-slate-700">${t.jumlah ?? 0}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${t.keterangan || '-'}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${t.divisi || '-'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+<!-- ... existing code ... -->
   </script>
 </body>
 </html>
