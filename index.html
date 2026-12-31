@@ -1088,17 +1088,32 @@
     const USE_API = Boolean(GAS_API_URL && GAS_API_URL.startsWith('https://script.google.com/'));
 
     async function callGAS(action, payload = {}, method = 'POST') {
+      const parseResponse = async (res) => {
+        const rawText = await res.text();
+        try {
+          return JSON.parse(rawText);
+        } catch (err) {
+          throw new Error(`Respons bukan JSON (status ${res.status}): ${rawText.slice(0, 140)}`);
+        }
+      };
+
       if (method === 'GET') {
-        const params = new URLSearchParams({ action, ...payload });
-        const res = await fetch(`${GAS_API_URL}?${params.toString()}`);
-        return await res.json();
+        const params = new URLSearchParams({ action, ...payload, _ts: Date.now() });
+        const res = await fetch(`${GAS_API_URL}?${params.toString()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        return await parseResponse(res);
       }
+
       const res = await fetch(GAS_API_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, payload })
       });
-      return await res.json();
+      return await parseResponse(res);
     }
 
     // Data Mock untuk Mode Preview (jika URL API kosong)
@@ -1386,17 +1401,51 @@
 
     function matchesActiveDivisi(itemDivisi) {
       if (activeDivisi === 'ALL') return true;
-      const norm = normalizeDivisi(itemDivisi);
-      return norm === 'BOTH' || norm === normalizeDivisi(activeDivisi);
+      const raw = String(itemDivisi ?? '').trim();
+      if (!raw) return true;
+      const norm = normalizeDivisi(raw);
+      return norm === 'BOTH' || norm === normalizeDivisi(activeDivisi) || raw.toUpperCase() === String(activeDivisi).toUpperCase();
+    }
+
+    function normalizeBarangItem(raw) {
+      const b = raw || {};
+      const stokAwal = Number(b.stokAwal ?? b.stok_awal ?? b.StokAwal ?? 0) || 0;
+      const totalMasuk = Number(b.totalMasuk ?? b.total_masuk ?? b.TotalMasuk ?? 0) || 0;
+      const stokAkhirRaw = b.stokAkhir ?? b.stok_akhir ?? b.StokAkhir;
+      const keluarRaw = Number(b.totalKeluar ?? b.total_keluar ?? b.TotalKeluar ?? 0) || 0;
+      const stokAkhir = (stokAkhirRaw !== undefined && stokAkhirRaw !== '')
+        ? (Number(stokAkhirRaw) || 0)
+        : Math.max(0, stokAwal + totalMasuk - keluarRaw);
+      const totalKeluar = (b.totalKeluar !== undefined && b.totalKeluar !== '')
+        ? (Number(b.totalKeluar) || 0)
+        : Math.max(0, stokAwal + totalMasuk - stokAkhir);
+
+      return {
+        ...b,
+        kode: String(b.kode ?? b.kodeBarang ?? b.kode_barang ?? b.Kode ?? '').trim(),
+        nama: String(b.nama ?? b.namaBarang ?? b.nama_barang ?? b.Nama ?? '').trim(),
+        kategori: String(b.kategori ?? b.Kategori ?? '-').trim(),
+        stokAwal,
+        totalMasuk,
+        totalKeluar,
+        stokAkhir,
+        satuan: String(b.satuan ?? b.Satuan ?? '').trim(),
+        minStock: (b.minStock !== undefined && b.minStock !== '') ? Number(b.minStock) : MIN_STOCK_THRESHOLD,
+        divisi: normalizeDivisi(b.divisi ?? b.Divisi ?? b.DIVISI ?? 'BOTH'),
+        hargaBeli: Number(b.hargaBeli ?? b.harga_beli ?? b.HargaBeli ?? 0) || 0,
+        isiPerItem: Number(b.isiPerItem ?? b.isi_per_item ?? 0) || 0,
+        yieldPersen: (b.yieldPersen !== undefined && b.yieldPersen !== '') ? Number(b.yieldPersen) : 100
+      };
     }
 
     function refreshData() {
       showLoader(activeDivisi === 'ALL' ? 'Memuat semua data divisi...' : 'Memuat data Divisi ' + activeDivisi + '...');
       if (!USE_API) {
         setTimeout(() => {
+          const normalizedMock = mockBarang.map(normalizeBarangItem);
           const filteredBarang = activeDivisi === 'ALL'
-            ? mockBarang
-            : mockBarang.filter(b => matchesActiveDivisi(b.divisi));
+            ? normalizedMock
+            : normalizedMock.filter(b => matchesActiveDivisi(b.divisi));
           const filteredTrx = activeDivisi === 'ALL'
             ? mockTransaksi
             : mockTransaksi.filter(t => matchesActiveDivisi(t.divisi));
@@ -1414,29 +1463,48 @@
       callGAS('getAppData', { divisi: activeDivisi }, 'GET')
         .then(res => {
           hideLoader();
-          if (res.success) {
+          const listSource = Array.isArray(res?.barang)
+            ? res.barang
+            : (Array.isArray(res?.data?.barang) ? res.data.barang : (Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : null)));
+
+          if (res && (res.success || Array.isArray(listSource))) {
             if (res.minStock !== undefined) MIN_STOCK_THRESHOLD = res.minStock;
-            const rawBarang = res.barang || [];
-            const rawTrx = res.transaksi || [];
-            const filteredBarang = activeDivisi === 'ALL'
+            const rawBarang = (listSource || []).map(normalizeBarangItem).filter(b => b.kode || b.nama);
+            const trxSource = Array.isArray(res.transaksi)
+              ? res.transaksi
+              : (Array.isArray(res?.data?.transaksi) ? res.data.transaksi : []);
+
+            let filteredBarang = activeDivisi === 'ALL'
               ? rawBarang
               : rawBarang.filter(b => matchesActiveDivisi(b.divisi));
+            if (filteredBarang.length === 0 && rawBarang.length > 0 && activeDivisi !== 'ALL') {
+              filteredBarang = rawBarang;
+            }
+
             const filteredTrx = activeDivisi === 'ALL'
-              ? rawTrx
-              : rawTrx.filter(t => !t.divisi || matchesActiveDivisi(t.divisi));
+              ? trxSource
+              : trxSource.filter(t => !t.divisi || matchesActiveDivisi(t.divisi));
+
             appState = {
               barang: filteredBarang,
               transaksi: filteredTrx,
               summary: activeDivisi === 'ALL' ? (res.summary || getMockSummary(filteredBarang)) : getMockSummary(filteredBarang)
             };
             renderAll();
+            if (filteredBarang.length === 0) {
+              const keys = res && typeof res === 'object' ? Object.keys(res).join(',') : typeof res;
+              showToast(`Sheet kosong/tidak cocok (keys: ${keys || '-'}). Cek tab "Barang" di Sheets.`, 'error');
+            }
           } else {
-            showToast(res.message || 'Gagal memuat data', 'error');
+            const msg = (res && res.message) ? res.message : 'Respons API tidak valid (cek deploy Apps Script).';
+            appState = { barang: [], transaksi: [], summary: getMockSummary([]) };
+            renderAll();
+            showToast(msg, 'error');
           }
         })
         .catch(err => {
           hideLoader();
-          showToast('Error: ' + err.message, 'error');
+          showToast('Error koneksi GAS: ' + err.message, 'error');
         });
     }
 
