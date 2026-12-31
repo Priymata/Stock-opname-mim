@@ -944,7 +944,7 @@
       const lowStockCount = document.getElementById('low-stock-count');
       const mdLowBadge = document.getElementById('md-low-badge');
       const lowItems = allBarang.filter(b => b.stokAkhir < (b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD));
-
+                                                                                                                                                                            
       if (lowItems.length === 0) {
         lowStockSection.classList.add('hidden');
         if (mdLowBadge) mdLowBadge.classList.add('hidden');
@@ -1156,6 +1156,44 @@
     }
 
     function filterSelectBarang(jenis) {
+      if (jenis === 'keluar') {
+        hitungEstimasiKeluar();
+      }
+    }
+
+    function hitungEstimasiKeluar() {
+      const selectEl = document.getElementById('keluar-kode');
+      const inputEl = document.getElementById('keluar-jumlah');
+      const estEl = document.getElementById('keluar-estimasi');
+      if (!selectEl || !estEl) return;
+
+      const kode = selectEl.value;
+      if (!kode) {
+        estEl.className = 'text-xs font-medium text-slate-500 mt-1.5';
+        estEl.innerText = 'Pilih barang untuk melihat stok saat ini.';
+        return;
+      }
+
+      const item = (appState.barang || []).find(b => b.kode === kode);
+      if (!item) return;
+
+      const sisaRaw = inputEl ? inputEl.value : '';
+      if (sisaRaw === '') {
+        estEl.className = 'text-xs font-medium text-slate-600 mt-1.5';
+        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan}`;
+        return;
+      }
+
+      const sisa = Number(sisaRaw);
+      const selisih = item.stokAkhir - sisa;
+      if (selisih < 0) {
+        estEl.className = 'text-xs font-semibold text-rose-600 mt-1.5';
+        estEl.innerText = `Stok akhir (${sisa}) melebihi stok saat ini (${item.stokAkhir} ${item.satuan})!`;
+      } else {
+        estEl.className = 'text-xs font-semibold text-emerald-600 mt-1.5';
+        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan} → Otomatis tercatat keluar: ${selisih} ${item.satuan}`;
+      }
+    }
       const allBarang = appState.barang || [];
       const searchEl = document.getElementById(jenis + '-search');
       const selectEl = document.getElementById(jenis + '-kode');
