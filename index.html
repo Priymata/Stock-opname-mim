@@ -1075,6 +1075,9 @@
       renderTabelBarang();
       renderSelectBarang();
       renderTabelTransaksi();
+      if (typeof fcRefreshAllInventorySelects === 'function') {
+        fcRefreshAllInventorySelects();
+      }
     }
 
     function renderDashboard() {
@@ -1354,7 +1357,8 @@
       const filtered = (appState.barang || []).filter(b =>
         String(b.kode || '').toLowerCase().includes(q) ||
         String(b.nama || '').toLowerCase().includes(q) ||
-        String(b.kategori || '').toLowerCase().includes(q)
+        String(b.kategori || '').toLowerCase().includes(q) ||
+        String(b.divisi || '').toLowerCase().includes(q)
       );
 
       if (filtered.length === 0) {
@@ -1365,10 +1369,13 @@
       tbody.innerHTML = filtered.map(b => {
         const minBatas = b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD;
         const isLow = b.stokAkhir < minBatas;
+        const divBadge = activeDivisi === 'ALL'
+          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${String(b.divisi || '').toUpperCase() === 'KITCHEN' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700'}">${b.divisi || 'BAR'}</span>`
+          : '';
         return `
         <tr class="group hover:bg-slate-50 transition">
           <td class="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">${b.kode}</td>
-          <td class="px-2.5 sm:px-4 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-slate-800 sticky left-0 z-10 bg-white group-hover:bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] max-w-[125px] sm:max-w-none whitespace-normal sm:whitespace-nowrap leading-tight">${b.nama}</td>
+          <td class="px-2.5 sm:px-4 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-slate-800 sticky left-0 z-10 bg-white group-hover:bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] max-w-[125px] sm:max-w-none whitespace-normal sm:whitespace-nowrap leading-tight">${b.nama}${divBadge}</td>
           <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.kategori}</td>
           <td class="px-4 py-3 text-center text-slate-600 whitespace-nowrap">${b.stokAwal}</td>
           <td class="px-4 py-3 text-center font-semibold text-emerald-600 whitespace-nowrap">${b.totalMasuk}</td>
@@ -1710,19 +1717,59 @@
       if (!fcInitialized) {
         fcAddIngredientRow();
         fcInitialized = true;
+      } else {
+        fcRefreshAllInventorySelects();
       }
       fcRenderSavedRecipes();
       fcCalculate();
     }
 
-    function fcAddIngredientRow(nama = '', qty = '', satuan = 'gr', harga = '') {
+    function fcBuildInventoryOptions(selectedKode = '') {
+      const items = appState.barang || [];
+      const opts = ['<option value="">-- Pilih dari Daftar Barang --</option>'];
+      items.forEach(b => {
+        const kode = String(b.kode || '');
+        const divLabel = activeDivisi === 'ALL' ? `[${b.divisi || 'BAR'}] ` : '';
+        const selected = kode === selectedKode ? 'selected' : '';
+        opts.push(`<option value="${kode}" ${selected}>${divLabel}${kode} - ${b.nama} (${b.satuan || '-'})</option>`);
+      });
+      return opts.join('');
+    }
+
+    function fcRefreshAllInventorySelects() {
+      document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
+        const sel = tr.querySelector('.fc-ing-select');
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = fcBuildInventoryOptions(prev);
+      });
+    }
+
+    function fcOnSelectInventory(selectEl) {
+      const tr = selectEl.closest('tr');
+      if (!tr) return;
+      const kode = selectEl.value;
+      const item = (appState.barang || []).find(b => String(b.kode || '') === kode);
+      if (!item) return;
+
+      const namaInput = tr.querySelector('.fc-ing-nama');
+      const satuanInput = tr.querySelector('.fc-ing-satuan');
+      if (namaInput) namaInput.value = item.nama || '';
+      if (satuanInput && item.satuan) satuanInput.value = item.satuan;
+      fcCalculate();
+    }
+
+    function fcAddIngredientRow(nama = '', qty = '', satuan = 'gr', harga = '', kode = '') {
       const tbody = document.getElementById('fc-ingredients-body');
       if (!tbody) return;
       const tr = document.createElement('tr');
       tr.className = 'fc-row';
       tr.innerHTML = `
-        <td class="px-2 py-2">
-          <input type="text" value="${nama}" placeholder="Contoh: Biji Kopi" class="fc-ing-nama w-full px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
+        <td class="px-2 py-2 space-y-1">
+          <select onchange="fcOnSelectInventory(this)" class="fc-ing-select w-full px-2 py-1 text-[11px] border border-indigo-200 bg-indigo-50/40 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
+            ${fcBuildInventoryOptions(kode)}
+          </select>
+          <input type="text" value="${nama}" placeholder="Nama bahan / manual" class="fc-ing-nama w-full px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
         </td>
         <td class="px-2 py-2">
           <input type="number" step="any" min="0" value="${qty}" oninput="fcCalculate()" placeholder="0" class="fc-ing-qty w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
