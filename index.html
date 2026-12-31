@@ -846,8 +846,8 @@
               <input type="number" id="edit-yield-persen" min="0" max="100" step="any" oninput="hitungTerbuangModal()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-rose-600 mb-1">Item Terbuang</label>
-              <input type="number" id="edit-item-terbuang" readonly class="w-full px-3 py-2 text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl outline-none">
+              <label class="block text-xs font-semibold text-rose-600 mb-1">Item Terbuang (%)</label>
+              <input type="text" id="edit-item-terbuang" readonly class="w-full px-3 py-2 text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl outline-none">
             </div>
           </div>
         </div>
@@ -1459,6 +1459,7 @@
         const isLow = b.stokAkhir < minBatas;
         const isiPerItem = Number(b.isiPerItem) || 0;
         const yieldPersen = b.yieldPersen !== undefined ? Number(b.yieldPersen) : 100;
+        const terbuangPersen = Math.max(0, Number((100 - yieldPersen).toFixed(2)));
         const itemTerbuang = b.itemTerbuang !== undefined
           ? Number(b.itemTerbuang)
           : Math.max(0, Number((isiPerItem * (1 - yieldPersen / 100)).toFixed(2)));
@@ -1471,7 +1472,7 @@
             <td class="px-4 py-3 text-right font-semibold text-slate-700 whitespace-nowrap">${formatRupiah(Number(b.hargaBeli) || 0)}</td>
             <td class="px-4 py-3 text-center font-semibold text-slate-700 whitespace-nowrap">${isiPerItem}</td>
             <td class="px-4 py-3 text-center font-semibold text-emerald-700 whitespace-nowrap">${yieldPersen}%</td>
-            <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${itemTerbuang}</td>
+            <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${terbuangPersen}%</td>
           `
           : '';
         return `
@@ -1727,12 +1728,11 @@
     }
 
     function hitungTerbuangModal() {
-      const isi = Number(document.getElementById('edit-isi-item')?.value) || 0;
       const yld = Number(document.getElementById('edit-yield-persen')?.value);
       const safeYield = isNaN(yld) ? 100 : yld;
-      const terbuang = Math.max(0, Number((isi * (1 - safeYield / 100)).toFixed(2)));
+      const terbuangPersen = Math.max(0, Number((100 - safeYield).toFixed(2)));
       const outEl = document.getElementById('edit-item-terbuang');
-      if (outEl) outEl.value = terbuang;
+      if (outEl) outEl.value = `${terbuangPersen}%`;
     }
 
     function openModalEditStok(kode) {
