@@ -767,9 +767,9 @@
   </div>
 
   <!-- MODAL EDIT BARANG / STOK -->
-  <div id="modal-edit-stok" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden fade-in">
-      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+  <div id="modal-edit-stok" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden fade-in my-auto">
+      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
         <div>
           <h3 id="edit-modal-title" class="text-base font-bold text-slate-800">Edit Stok Barang</h3>
           <p id="edit-nama-label" class="text-xs text-slate-500 mt-0.5">-</p>
@@ -778,7 +778,7 @@
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
-      <form onsubmit="submitEditStok(event)" class="p-6 space-y-4">
+      <form onsubmit="submitEditStok(event)" class="p-6 space-y-4 overflow-y-auto">
         <input type="hidden" id="edit-kode">
 
         <!-- Ringkasan & Input Stok (Tampil untuk Semua Role) -->
@@ -1408,506 +1408,96 @@
     function prosesKirimWA() {
       const checkedCodes = Array.from(document.querySelectorAll('.wa-item-checkbox:checked')).map(cb => cb.value);
       if (checkedCodes.length === 0) {
-        showToast('Pilih minimal 1 barang untuk dikirim ke WhatsApp.', 'error');
+        showToast('Pilih minimal 1 barang untuk dikirim.', 'error');
         return;
       }
-
-      const selectedItems = (appState.barang || []).filter(b => checkedCodes.includes(b.kode));
-      const now = new Date();
-      const tanggal = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-
-      let pesan = `STOCK ORDER\n`;
-      pesan += `DIVISI : ${activeDivisi}\n`;
-      pesan += `TANGGAL : ${tanggal}\n\n`;
-      selectedItems.forEach((b) => {
-        if (b.stokAkhir <= 0) {
-          pesan += `- ${b.nama} Habis\n`;
-        } else {
-          pesan += `- ${b.nama} Sisa ${b.stokAkhir} ${b.satuan}\n`;
-        }
-      });
-
-      const url = `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+      const allBarang = appState.barang || [];
+      const selected = allBarang.filter(b => checkedCodes.includes(b.kode));
+      const divLabel = activeDivisi === 'ALL' ? 'SEMUA DIVISI' : activeDivisi;
+      const lines = [
+        `*STOCK ORDER (${divLabel})*`,
+        `Tanggal: ${new Date().toLocaleDateString('id-ID')}`,
+        '',
+        ...selected.map((b, i) => `${i + 1}. ${b.nama} (${b.kode}) - Sisa: ${b.stokAkhir} ${b.satuan} (Min: ${b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD})`)
+      ];
+      const url = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(url, '_blank');
       closeModalWA();
     }
 
     function renderTabelBarang() {
       const tbody = document.getElementById('tbody-barang');
+      if (!tbody) return;
       const isManager = activeDivisi === 'ALL';
-      const q = (document.getElementById('search-barang').value || '').toLowerCase();
+      document.querySelectorAll('.th-manager-only').forEach(th => th.classList.toggle('hidden', !isManager));
 
-      document.querySelectorAll('.th-manager-only').forEach(th => {
-        th.classList.toggle('hidden', !isManager);
-      });
-
-      const filtered = (appState.barang || []).filter(b =>
-        String(b.kode || '').toLowerCase().includes(q) ||
-        String(b.nama || '').toLowerCase().includes(q) ||
-        String(b.kategori || '').toLowerCase().includes(q) ||
-        String(b.divisi || '').toLowerCase().includes(q)
+      const query = (document.getElementById('search-barang')?.value || '').trim().toLowerCase();
+      const list = (appState.barang || []).filter(b =>
+        !query ||
+        String(b.kode || '').toLowerCase().includes(query) ||
+        String(b.nama || '').toLowerCase().includes(query) ||
+        String(b.kategori || '').toLowerCase().includes(query)
       );
 
-      if (filtered.length === 0) {
-        const colSpan = isManager ? 15 : 10;
-        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="text-center py-8 text-slate-400">Tidak ada data barang.</td></tr>`;
+      if (list.length === 0) {
+        const cols = isManager ? 15 : 10;
+        tbody.innerHTML = `<tr><td colspan="${cols}" class="text-center py-6 text-slate-400">Belum ada data barang.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(b => {
-        const minBatas = b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD;
-        const isLow = b.stokAkhir < minBatas;
-        const isiPerItem = Number(b.isiPerItem) || 0;
-        const yieldPersen = b.yieldPersen !== undefined ? Number(b.yieldPersen) : 100;
-        const terbuangPersen = Math.max(0, Number((100 - yieldPersen).toFixed(2)));
-        const itemTerbuang = b.itemTerbuang !== undefined
-          ? Number(b.itemTerbuang)
-          : Math.max(0, Number((isiPerItem * (1 - yieldPersen / 100)).toFixed(2)));
-        const divBadge = isManager
-          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${String(b.divisi || '').toUpperCase() === 'KITCHEN' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700'}">${b.divisi || 'BAR'}</span>`
-          : '';
-        const managerCells = isManager
-          ? `
-            <td class="px-4 py-3 text-center font-semibold text-amber-600 whitespace-nowrap">${minBatas}</td>
-            <td class="px-4 py-3 text-right font-semibold text-slate-700 whitespace-nowrap">${formatRupiah(Number(b.hargaBeli) || 0)}</td>
-            <td class="px-4 py-3 text-center font-semibold text-slate-700 whitespace-nowrap">${isiPerItem}</td>
-            <td class="px-4 py-3 text-center font-semibold text-emerald-700 whitespace-nowrap">${yieldPersen}%</td>
-            <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${terbuangPersen}%</td>
-          `
-          : '';
+      tbody.innerHTML = list.map(b => {
+        const minStk = b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD;
+        const isLow = b.stokAkhir < minStk;
+        const statusBadge = b.stokAkhir <= 0
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Habis</span>'
+          : (isLow
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">Order</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Aman</span>');
+        const yieldVal = b.yieldPersen !== undefined ? Number(b.yieldPersen) : 100;
+        const terbuangPct = Math.max(0, Number((100 - yieldVal).toFixed(2)));
+
         return `
-        <tr class="group hover:bg-slate-50 transition">
-          <td class="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">${b.kode}</td>
-          <td class="px-2.5 sm:px-4 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-slate-800 sticky left-0 z-10 bg-white group-hover:bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] max-w-[125px] sm:max-w-none whitespace-normal sm:whitespace-nowrap leading-tight">${b.nama}${divBadge}</td>
-          <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.kategori}</td>
-          <td class="px-4 py-3 text-center text-slate-600 whitespace-nowrap">${b.stokAwal}</td>
-          <td class="px-4 py-3 text-center font-semibold text-emerald-600 whitespace-nowrap">${b.totalMasuk}</td>
-          <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${b.totalKeluar}</td>
-          <td class="px-4 py-3 text-center font-bold text-indigo-600 whitespace-nowrap">${b.stokAkhir}</td>
-          ${managerCells}
-          <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.satuan}</td>
-          <td class="px-4 py-3 text-center whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-              ${isLow ? 'Order' : 'Aman'}
-            </span>
-          </td>
-          <td class="px-4 py-3 text-center whitespace-nowrap">
-            <button onclick="openModalEditStok('${b.kode}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg transition" title="${isManager ? 'Edit Semua Data Barang' : 'Edit Masuk & Stok Akhir'}">
-              <i class="fa-solid fa-pen-to-square"></i>
-            </button>
-          </td>
-        </tr>
-      `;
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">${b.kode}</td>
+            <td class="px-2.5 sm:px-4 py-3 font-medium text-slate-800 sticky left-0 z-10 bg-white shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] max-w-[125px] sm:max-w-none truncate">${b.nama}</td>
+            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.kategori}</td>
+            <td class="px-4 py-3 text-center whitespace-nowrap">${b.stokAwal}</td>
+            <td class="px-4 py-3 text-center font-semibold text-emerald-600 whitespace-nowrap">${b.totalMasuk}</td>
+            <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${b.totalKeluar}</td>
+            <td class="px-4 py-3 text-center font-bold text-indigo-600 whitespace-nowrap">${b.stokAkhir}</td>
+            ${isManager ? `
+              <td class="px-4 py-3 text-center font-semibold text-amber-600 whitespace-nowrap">${minStk}</td>
+              <td class="px-4 py-3 text-right font-medium text-slate-700 whitespace-nowrap">${formatRupiah(b.hargaBeli)}</td>
+              <td class="px-4 py-3 text-center text-slate-700 whitespace-nowrap">${Number(b.isiPerItem) || 0}</td>
+              <td class="px-4 py-3 text-center font-semibold text-emerald-700 whitespace-nowrap">${yieldVal}%</td>
+              <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${terbuangPct}%</td>
+            ` : ''}
+            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.satuan}</td>
+            <td class="px-4 py-3 text-center whitespace-nowrap">${statusBadge}</td>
+            <td class="px-4 py-3 text-center whitespace-nowrap">
+              <button onclick="openModalEditStok('${b.kode}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg transition" title="${isManager ? 'Edit Semua Data Barang' : 'Edit Masuk & Stok Akhir'}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+            </td>
+          </tr>
+        `;
       }).join('');
     }
-
-    function renderSelectBarang() {
-      filterSelectBarang('masuk');
-      filterSelectBarang('keluar');
-    }
-
-    function filterSelectBarang(jenis) {
-      const allBarang = appState.barang || [];
-      const searchEl = document.getElementById(jenis + '-search');
-      const selectEl = document.getElementById(jenis + '-kode');
-      if (!selectEl) return;
-
-      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      const baseList = jenis === 'keluar'
-        ? allBarang.filter(b => Number(b.stokAkhir || 0) > 0)
-        : allBarang;
-
+    function fcBuildInventoryOptions(selectedKode = '', query = '') {
+      const items = appState.barang || [];
+      const q = String(query || '').trim().toLowerCase();
       const filtered = q
-        ? baseList.filter(b =>
+        ? items.filter(b =>
             String(b.nama || '').toLowerCase().includes(q) ||
             String(b.kode || '').toLowerCase().includes(q) ||
             String(b.kategori || '').toLowerCase().includes(q)
           )
-        : baseList;
-
-      const prevValue = selectEl.value;
+        : items;
       const placeholder = q && filtered.length === 0
-        ? '-- Barang tidak ditemukan --'
-        : `-- Pilih Barang (${filtered.length}) --`;
-
-      selectEl.innerHTML =
-        `<option value="">${placeholder}</option>` +
-        filtered.map(b =>
-          `<option value="${b.kode}">${b.kode} - ${b.nama} (Stok: ${b.stokAkhir} ${b.satuan || ''})</option>`
-        ).join('');
-
-      if (q && filtered.length === 1) {
-        selectEl.value = filtered[0].kode;
-      } else if (filtered.some(b => b.kode === prevValue)) {
-        selectEl.value = prevValue;
-      }
-
-      if (jenis === 'keluar') {
-        hitungEstimasiKeluar();
-      }
-    }
-
-    function hitungEstimasiKeluar() {
-      const selectEl = document.getElementById('keluar-kode');
-      const inputEl = document.getElementById('keluar-jumlah');
-      const estEl = document.getElementById('keluar-estimasi');
-      if (!selectEl || !estEl) return;
-
-      const kode = selectEl.value;
-      if (!kode) {
-        estEl.className = 'text-xs font-medium text-slate-500 mt-1.5';
-        estEl.innerText = 'Pilih barang untuk melihat stok saat ini.';
-        return;
-      }
-
-      const item = (appState.barang || []).find(b => b.kode === kode);
-      if (!item) return;
-
-      const sisaRaw = inputEl ? inputEl.value : '';
-      if (sisaRaw === '') {
-        estEl.className = 'text-xs font-medium text-slate-600 mt-1.5';
-        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan}`;
-        return;
-      }
-
-      const sisa = Number(sisaRaw);
-      const selisih = item.stokAkhir - sisa;
-      if (selisih < 0) {
-        estEl.className = 'text-xs font-semibold text-rose-600 mt-1.5';
-        estEl.innerText = `Stok akhir (${sisa}) melebihi stok saat ini (${item.stokAkhir} ${item.satuan})!`;
-      } else {
-        estEl.className = 'text-xs font-semibold text-emerald-600 mt-1.5';
-        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan} → Otomatis tercatat keluar: ${selisih} ${item.satuan}`;
-      }
-    }
-
-    function openModalBarang() {
-      document.getElementById('brg-kode').value = '';
-      document.getElementById('brg-nama').value = '';
-      document.getElementById('brg-kategori').value = '';
-      document.getElementById('brg-stok').value = 0;
-      document.getElementById('brg-min-stok').value = MIN_STOCK_THRESHOLD;
-      document.getElementById('brg-satuan').value = '';
-      document.getElementById('brg-harga-beli').value = 0;
-      document.getElementById('brg-isi-item').value = 0;
-      document.getElementById('brg-yield-persen').value = 100;
-      document.getElementById('modal-barang').classList.remove('hidden');
-    }
-
-    function closeModalBarang() {
-      document.getElementById('modal-barang').classList.add('hidden');
-    }
-
-    function submitBarangBaru(e) {
-      e.preventDefault();
-      const payload = {
-        kode: document.getElementById('brg-kode').value.trim().toUpperCase(),
-        nama: document.getElementById('brg-nama').value.trim(),
-        kategori: document.getElementById('brg-kategori').value.trim(),
-        stokAwal: Number(document.getElementById('brg-stok').value) || 0,
-        minStock: Number(document.getElementById('brg-min-stok').value) || 0,
-        satuan: document.getElementById('brg-satuan').value.trim(),
-        hargaBeli: Number(document.getElementById('brg-harga-beli').value) || 0,
-        isiPerItem: Number(document.getElementById('brg-isi-item').value) || 0,
-        yieldPersen: Number(document.getElementById('brg-yield-persen').value ?? 100),
-        divisi: activeDivisi
-      };
-
-      showLoader('Menyimpan barang baru...');
-      if (!USE_API) {
-        setTimeout(() => {
-          if (mockBarang.some(b => b.kode === payload.kode)) {
-            hideLoader();
-            showToast('Kode Barang sudah ada!', 'error');
-            return;
-          }
-          mockBarang.push({
-            ...payload,
-            totalMasuk: 0,
-            totalKeluar: 0,
-            stokAkhir: payload.stokAwal
-          });
-          hideLoader();
-          closeModalBarang();
-          showToast('Barang berhasil ditambahkan!');
-          refreshData();
-        }, 300);
-        return;
-      }
-
-      callGAS('addBarang', payload)
-        .then(res => {
-          hideLoader();
-          if (res.success) {
-            closeModalBarang();
-            showToast(res.message);
-            refreshData();
-          } else {
-            showToast(res.message, 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
-    }
-
-    function submitTransaksi(e, jenis) {
-      e.preventDefault();
-      const prefix = jenis === 'MASUK' ? 'masuk' : 'keluar';
-      const payload = {
-        jenis: jenis,
-        tanggal: document.getElementById(prefix + '-tanggal').value,
-        kodeBarang: document.getElementById(prefix + '-kode').value,
-        jumlah: Number(document.getElementById(prefix + '-jumlah').value),
-        keterangan: document.getElementById(prefix + '-ket').value.trim() || '-',
-        divisi: activeDivisi
-      };
-
-      showLoader('Menyimpan transaksi...');
-      if (!USE_API) {
-        setTimeout(() => {
-          const item = mockBarang.find(b => b.kode === payload.kodeBarang && b.divisi === activeDivisi);
-          if (!item) {
-            hideLoader();
-            showToast('Barang tidak ditemukan di divisi ini.', 'error');
-            return;
-          }
-          let jumlahTrx = payload.jumlah;
-          if (jenis === 'MASUK') {
-            item.totalMasuk += jumlahTrx;
-          } else {
-            if (payload.jumlah > item.stokAkhir) {
-              hideLoader();
-              showToast(`Stok Akhir (${payload.jumlah}) melebihi stok saat ini (${item.stokAkhir}).`, 'error');
-              return;
-            }
-            jumlahTrx = item.stokAkhir - payload.jumlah;
-            item.totalKeluar += jumlahTrx;
-          }
-          item.stokAkhir = item.stokAwal + item.totalMasuk - item.totalKeluar;
-          mockTransaksi.unshift({
-            id: (jenis === 'MASUK' ? 'IN-' : 'OUT-') + Date.now(),
-            tanggal: payload.tanggal,
-            jenis: jenis,
-            kodeBarang: item.kode,
-            namaBarang: item.nama,
-            jumlah: jumlahTrx,
-            keterangan: payload.keterangan,
-            divisi: activeDivisi
-          });
-          hideLoader();
-          document.getElementById(prefix + '-jumlah').value = '';
-          document.getElementById(prefix + '-ket').value = '';
-          const sEl = document.getElementById(prefix + '-search');
-          if (sEl) sEl.value = '';
-          showToast(jenis === 'MASUK' ? 'Barang masuk disimpan!' : `Stok akhir disimpan! Keluar: ${jumlahTrx}`);
-          refreshData();
-        }, 300);
-        return;
-      }
-
-      callGAS('addTransaksi', payload)
-        .then(res => {
-          hideLoader();
-          if (res.success) {
-            document.getElementById(prefix + '-jumlah').value = '';
-            document.getElementById(prefix + '-ket').value = '';
-            const sEl = document.getElementById(prefix + '-search');
-            if (sEl) sEl.value = '';
-            showToast(res.message);
-            refreshData();
-          } else {
-            showToast(res.message || 'Gagal menyimpan transaksi.', 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
-    }
-
-    function hitungTerbuangModal() {
-      const yld = Number(document.getElementById('edit-yield-persen')?.value);
-      const safeYield = isNaN(yld) ? 100 : yld;
-      const terbuangPersen = Math.max(0, Number((100 - safeYield).toFixed(2)));
-      const outEl = document.getElementById('edit-item-terbuang');
-      if (outEl) outEl.value = `${terbuangPersen}%`;
-    }
-
-    function openModalEditStok(kode) {
-      const item = (appState.barang || []).find(b => b.kode === kode);
-      if (!item) return;
-      const isManager = activeDivisi === 'ALL';
-
-      document.getElementById('edit-kode').value = item.kode;
-      document.getElementById('edit-modal-title').innerText = isManager ? 'Edit Data Barang (Manager)' : 'Edit Stok Barang';
-      document.getElementById('edit-nama-label').innerText = `${item.kode} - ${item.nama}`;
-      document.getElementById('edit-stok-awal-label').innerText = `Stok Awal: ${item.stokAwal} ${item.satuan}`;
-      document.getElementById('edit-masuk').value = item.totalMasuk;
-      document.getElementById('edit-stok-akhir').value = item.stokAkhir;
-
-      const mgrFields = document.getElementById('edit-manager-fields');
-      if (mgrFields) mgrFields.classList.toggle('hidden', !isManager);
-      if (isManager) {
-        const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-        setVal('edit-nama', item.nama || '');
-        setVal('edit-kategori', item.kategori || '');
-        setVal('edit-stok-awal', item.stokAwal ?? 0);
-        setVal('edit-min-stok', item.minStock !== undefined ? item.minStock : MIN_STOCK_THRESHOLD);
-        setVal('edit-satuan', item.satuan || '');
-        setVal('edit-harga-beli', Number(item.hargaBeli) || 0);
-        setVal('edit-divisi', String(item.divisi || 'BAR').toUpperCase());
-        setVal('edit-isi-item', Number(item.isiPerItem) || 0);
-        setVal('edit-yield-persen', item.yieldPersen !== undefined ? Number(item.yieldPersen) : 100);
-        hitungTerbuangModal();
-      }
-
-      document.getElementById('modal-edit-stok').classList.remove('hidden');
-    }
-
-    function closeModalEditStok() {
-      document.getElementById('modal-edit-stok').classList.add('hidden');
-    }
-
-    function submitEditStok(e) {
-      e.preventDefault();
-      const isManager = activeDivisi === 'ALL';
-      const payload = {
-        kode: document.getElementById('edit-kode').value,
-        totalMasuk: Number(document.getElementById('edit-masuk').value),
-        stokAkhir: Number(document.getElementById('edit-stok-akhir').value),
-        divisi: activeDivisi
-      };
-
-      if (isManager) {
-        payload.nama = document.getElementById('edit-nama').value.trim();
-        payload.kategori = document.getElementById('edit-kategori').value.trim();
-        payload.stokAwal = Number(document.getElementById('edit-stok-awal').value) || 0;
-        payload.minStock = Number(document.getElementById('edit-min-stok').value) || 0;
-        payload.satuan = document.getElementById('edit-satuan').value.trim();
-        payload.hargaBeli = Number(document.getElementById('edit-harga-beli').value) || 0;
-        payload.itemDivisi = document.getElementById('edit-divisi').value;
-        payload.isiPerItem = Number(document.getElementById('edit-isi-item').value) || 0;
-        payload.yieldPersen = Number(document.getElementById('edit-yield-persen').value ?? 100);
-      }
-
-      showLoader('Memperbarui data barang...');
-      if (!USE_API) {
-        setTimeout(() => {
-          const item = mockBarang.find(b => b.kode === payload.kode && (isManager || b.divisi === activeDivisi));
-          if (item) {
-            if (isManager) {
-              item.nama = payload.nama || item.nama;
-              item.kategori = payload.kategori || item.kategori;
-              item.stokAwal = payload.stokAwal;
-              item.minStock = payload.minStock;
-              item.satuan = payload.satuan || item.satuan;
-              item.hargaBeli = payload.hargaBeli;
-              item.divisi = payload.itemDivisi || item.divisi;
-              item.isiPerItem = payload.isiPerItem;
-              item.yieldPersen = payload.yieldPersen;
-              item.itemTerbuang = Math.max(0, Number((payload.isiPerItem * (1 - payload.yieldPersen / 100)).toFixed(2)));
-            }
-            item.totalMasuk = payload.totalMasuk;
-            item.stokAkhir = payload.stokAkhir;
-            item.totalKeluar = Math.max(0, item.stokAwal + payload.totalMasuk - payload.stokAkhir);
-          }
-          hideLoader();
-          closeModalEditStok();
-          showToast(`Data ${payload.kode} berhasil diperbarui!`);
-          refreshData();
-        }, 300);
-        return;
-      }
-
-      callGAS('updateStokBarang', payload)
-        .then(res => {
-          hideLoader();
-          if (res.success) {
-            closeModalEditStok();
-            showToast(res.message);
-            refreshData();
-          } else {
-            showToast(res.message, 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
-    }
-
-    function renderTabelTransaksi() {
-      const list = appState.transaksi || [];
-      const masukList = list.filter(t => t.jenis === 'MASUK');
-      const keluarList = list.filter(t => t.jenis === 'KELUAR');
-
-      const renderRows = (tbodyId, data, badgeClass) => {
-        const tbody = document.getElementById(tbodyId);
-        if (!tbody) return;
-        if (data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada riwayat transaksi.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = data.map(t => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${t.tanggal || '-'}</td>
-            <td class="px-4 py-3 text-xs font-semibold text-slate-700 whitespace-nowrap">${t.kodeBarang || '-'}</td>
-            <td class="px-4 py-3 text-xs font-medium text-slate-800">${t.namaBarang || '-'}</td>
-            <td class="px-4 py-3 text-center">
-              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${t.jumlah ?? 0}</span>
-            </td>
-            <td class="px-4 py-3 text-xs text-slate-500">${t.keterangan || '-'}</td>
-          </tr>
-        `).join('');
-      };
-
-      renderRows('tbody-masuk', masukList, 'bg-emerald-100 text-emerald-700');
-      renderRows('tbody-keluar', keluarList, 'bg-rose-100 text-rose-700');
-    }
-
-    // ==================== MODUL FOOD COST (MANAGER STORE) ====================
-    let fcRecipes = JSON.parse(localStorage.getItem('mim_fc_recipes') || '[]');
-    let fcInitialized = false;
-
-    function formatRupiah(num) {
-      return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
-    }
-
-    function fcInitIfNeeded() {
-      if (!fcInitialized) {
-        fcAddIngredientRow();
-        fcInitialized = true;
-      } else {
-        fcRefreshAllInventorySelects();
-      }
-      fcRenderSavedRecipes();
-      fcCalculate();
-      if (USE_API) {
-        fcSyncFromSheet(true);
-      }
-    }
-
-    async function fcSyncFromSheet(silent = false) {
-      if (!USE_API) return;
-      try {
-        const res = await callGAS('getFoodCost', {}, 'GET');
-        if (res && res.success && Array.isArray(res.recipes)) {
-          fcRecipes = res.recipes;
-          localStorage.setItem('mim_fc_recipes', JSON.stringify(fcRecipes));
-          fcRenderSavedRecipes();
-          if (!silent) showToast('Data Food Cost tersinkron dari Spreadsheet!');
-        }
-      } catch (err) {
-        if (!silent) showToast('Gagal tarik Food Cost: ' + err.message, 'error');
-      }
-    }
-
-    function fcBuildInventoryOptions(selectedKode = '') {
-      const items = appState.barang || [];
-      const opts = ['<option value="">-- Pilih dari Daftar Barang --</option>'];
-      items.forEach(b => {
+        ? '-- Bahan tidak ditemukan --'
+        : `-- Pilih dari Daftar Barang (${filtered.length}) --`;
+      const opts = [`<option value="">${placeholder}</option>`];
+      filtered.forEach(b => {
         const kode = String(b.kode || '');
         const divLabel = activeDivisi === 'ALL' ? `[${b.divisi || 'BAR'}] ` : '';
         const selected = kode === selectedKode ? 'selected' : '';
@@ -1916,13 +1506,47 @@
       return opts.join('');
     }
 
+    function fcFilterInventory(inputEl) {
+      const tr = inputEl.closest('tr');
+      if (!tr) return;
+      const sel = tr.querySelector('.fc-ing-select');
+      if (!sel) return;
+      const q = inputEl.value || '';
+      const prev = sel.value;
+      sel.innerHTML = fcBuildInventoryOptions(prev, q);
+
+      const items = (appState.barang || []).filter(b =>
+        !q.trim() ||
+        String(b.nama || '').toLowerCase().includes(q.trim().toLowerCase()) ||
+        String(b.kode || '').toLowerCase().includes(q.trim().toLowerCase()) ||
+        String(b.kategori || '').toLowerCase().includes(q.trim().toLowerCase())
+      );
+      if (q.trim() && items.length === 1) {
+        sel.value = String(items[0].kode || '');
+        fcOnSelectInventory(sel);
+      }
+    }
+
     function fcRefreshAllInventorySelects() {
       document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
         const sel = tr.querySelector('.fc-ing-select');
+        const namaInput = tr.querySelector('.fc-ing-nama');
         if (!sel) return;
         const prev = sel.value;
-        sel.innerHTML = fcBuildInventoryOptions(prev);
+        const q = prev ? '' : (namaInput ? namaInput.value : '');
+        sel.innerHTML = fcBuildInventoryOptions(prev, q);
       });
+    }
+
+    function fcCalcUnitCost(item) {
+      const hargaBeli = Number(item.hargaBeli) || 0;
+      const isiPerItem = Number(item.isiPerItem) || 0;
+      const yieldPct = item.yieldPersen !== undefined ? Number(item.yieldPersen) : 100;
+      const netYield = isiPerItem * (Math.max(0, yieldPct) / 100);
+      if (isiPerItem > 0 && netYield > 0) {
+        return Number((hargaBeli / netYield).toFixed(2));
+      }
+      return hargaBeli;
     }
 
     function fcOnSelectInventory(selectEl) {
@@ -1937,7 +1561,9 @@
       const hargaInput = tr.querySelector('.fc-ing-harga');
       if (namaInput) namaInput.value = item.nama || '';
       if (satuanInput && item.satuan) satuanInput.value = item.satuan;
-      if (hargaInput && Number(item.hargaBeli) > 0) hargaInput.value = Number(item.hargaBeli);
+      if (hargaInput) {
+        hargaInput.value = fcCalcUnitCost(item);
+      }
       fcCalculate();
     }
 
@@ -1948,10 +1574,10 @@
       tr.className = 'fc-row';
       tr.innerHTML = `
         <td class="px-2 py-2 space-y-1">
+          <input type="text" value="${nama}" oninput="fcFilterInventory(this)" placeholder="Cari nama / kode bahan..." class="fc-ing-nama w-full px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
           <select onchange="fcOnSelectInventory(this)" class="fc-ing-select w-full px-2 py-1 text-[11px] border border-indigo-200 bg-indigo-50/40 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
-            ${fcBuildInventoryOptions(kode)}
+            ${fcBuildInventoryOptions(kode, nama)}
           </select>
-          <input type="text" value="${nama}" placeholder="Nama bahan / manual" class="fc-ing-nama w-full px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
         </td>
         <td class="px-2 py-2">
           <input type="number" step="any" min="0" value="${qty}" oninput="fcCalculate()" placeholder="0" class="fc-ing-qty w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
@@ -1973,21 +1599,42 @@
       fcCalculate();
     }
 
+    // State & fungsi Food Cost (Manager Store)
+    let fcRecipes = [];
+    let fcEditingId = null;
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    }
+
+    function fcInitIfNeeded() {
+      const tbody = document.getElementById('fc-ingredients-body');
+      if (tbody && tbody.children.length === 0) {
+        fcAddIngredientRow();
+      }
+      fcRenderSavedRecipes();
+      if (USE_API && typeof fcSyncFromSheet === 'function') {
+        fcSyncFromSheet(true);
+      }
+    }
+
     function fcCalculate() {
       let totalHpp = 0;
       document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
-        const qty = parseFloat(tr.querySelector('.fc-ing-qty').value) || 0;
-        const harga = parseFloat(tr.querySelector('.fc-ing-harga').value) || 0;
-        const subtotal = qty * harga;
-        totalHpp += subtotal;
-        tr.querySelector('.fc-ing-subtotal').innerText = formatRupiah(subtotal);
+        const qty = Number(tr.querySelector('.fc-ing-qty')?.value) || 0;
+        const harga = Number(tr.querySelector('.fc-ing-harga')?.value) || 0;
+        const sub = qty * harga;
+        totalHpp += sub;
+        const subEl = tr.querySelector('.fc-ing-subtotal');
+        if (subEl) subEl.innerText = formatRupiah(sub);
       });
 
-      const hargaJual = parseFloat(document.getElementById('fc-harga-jual')?.value) || 0;
-      const targetPct = parseFloat(document.getElementById('fc-target-pct')?.value) || 30;
+      const hargaJual = Number(document.getElementById('fc-harga-jual')?.value) || 0;
+      const targetPct = Math.max(1, Number(document.getElementById('fc-target-pct')?.value) || 30);
       const profit = hargaJual - totalHpp;
       const fcPct = hargaJual > 0 ? (totalHpp / hargaJual) * 100 : 0;
-      const rekomendasi = targetPct > 0 ? totalHpp / (targetPct / 100) : 0;
+      const rekomendasi = totalHpp > 0 ? Math.ceil(totalHpp / (targetPct / 100)) : 0;
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
       setTxt('fc-res-hpp', formatRupiah(totalHpp));
@@ -1999,136 +1646,206 @@
       const statusEl = document.getElementById('fc-res-status');
       if (statusEl) {
         if (hargaJual <= 0) {
+          statusEl.innerText = '-';
           statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300';
-          statusEl.innerText = 'Belum Diisi';
         } else if (fcPct <= targetPct) {
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400';
-          statusEl.innerText = 'Ideal / Aman';
+          statusEl.innerText = 'Ideal';
+          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
         } else if (fcPct <= targetPct + 5) {
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400';
           statusEl.innerText = 'Waspada';
+          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300';
         } else {
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400';
-          statusEl.innerText = 'Terlalu Tinggi';
+          statusEl.innerText = 'Tinggi';
+          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300';
         }
       }
       return { totalHpp, hargaJual, profit, fcPct, targetPct };
     }
 
     function fcResetForm() {
-      document.getElementById('fc-nama-menu').value = '';
-      document.getElementById('fc-harga-jual').value = 0;
-      document.getElementById('fc-ingredients-body').innerHTML = '';
+      fcEditingId = null;
+      const namaEl = document.getElementById('fc-nama-menu');
+      const divEl = document.getElementById('fc-divisi');
+      const jualEl = document.getElementById('fc-harga-jual');
+      const targetEl = document.getElementById('fc-target-pct');
+      const tbody = document.getElementById('fc-ingredients-body');
+      if (namaEl) namaEl.value = '';
+      if (divEl) divEl.value = 'BAR';
+      if (jualEl) jualEl.value = '0';
+      if (targetEl) targetEl.value = '30';
+      if (tbody) tbody.innerHTML = '';
       fcAddIngredientRow();
       fcCalculate();
     }
 
     function fcSaveRecipe() {
-      const nama = document.getElementById('fc-nama-menu').value.trim();
-      const divisi = document.getElementById('fc-divisi').value;
+      const nama = (document.getElementById('fc-nama-menu')?.value || '').trim();
+      const divisi = document.getElementById('fc-divisi')?.value || 'BAR';
       if (!nama) {
-        showToast('Masukkan Nama Menu terlebih dahulu!', 'error');
-        return;
-      }
-      const calc = fcCalculate();
-      if (calc.hargaJual <= 0) {
-        showToast('Masukkan Harga Jual Menu yang valid!', 'error');
+        showToast('Nama menu / resep wajib diisi!', 'error');
         return;
       }
 
       const ingredients = [];
       document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
-        const ingNama = tr.querySelector('.fc-ing-nama').value.trim();
-        if (ingNama) {
-          ingredients.push({
-            nama: ingNama,
-            qty: parseFloat(tr.querySelector('.fc-ing-qty').value) || 0,
-            satuan: tr.querySelector('.fc-ing-satuan').value.trim(),
-            harga: parseFloat(tr.querySelector('.fc-ing-harga').value) || 0
-          });
+        const ingNama = (tr.querySelector('.fc-ing-nama')?.value || '').trim();
+        const qty = Number(tr.querySelector('.fc-ing-qty')?.value) || 0;
+        const satuan = (tr.querySelector('.fc-ing-satuan')?.value || '').trim();
+        const harga = Number(tr.querySelector('.fc-ing-harga')?.value) || 0;
+        const kode = tr.querySelector('.fc-ing-select')?.value || '';
+        if (ingNama || qty > 0) {
+          ingredients.push({ kode, nama: ingNama, qty, satuan, harga });
         }
       });
 
-      fcRecipes.unshift({
-        id: 'FC-' + Date.now(),
+      const { totalHpp, hargaJual, profit, fcPct, targetPct } = fcCalculate();
+      const recipe = {
+        id: fcEditingId || ('FC-' + Date.now()),
         nama,
         divisi,
-        ingredients,
-        totalHpp: calc.totalHpp,
-        hargaJual: calc.hargaJual,
-        profit: calc.profit,
-        fcPct: calc.fcPct,
-        targetPct: calc.targetPct
-      });
-      const savedRecipe = fcRecipes[0];
-      localStorage.setItem('mim_fc_recipes', JSON.stringify(fcRecipes));
-      showToast(`Resep "${nama}" berhasil disimpan!`);
+        totalHpp,
+        hargaJual,
+        profit,
+        fcPct,
+        targetPct,
+        ingredients
+      };
+
+      const idx = fcRecipes.findIndex(r => String(r.id) === String(recipe.id));
+      if (idx >= 0) fcRecipes[idx] = recipe;
+      else fcRecipes.unshift(recipe);
+
       fcRenderSavedRecipes();
-      fcResetForm();
+      renderDashboard();
 
-      if (USE_API) {
-        callGAS('saveFoodCost', savedRecipe)
-          .then(res => {
-            if (res && res.success) {
-              showToast('Resep juga tersimpan ke Spreadsheet!');
-            } else {
-              showToast((res && res.message) || 'Resep tersimpan lokal (cek sheet Food_Cost di GAS).', 'error');
-            }
-          })
-          .catch(() => showToast('Resep tersimpan lokal (gagal kirim ke Sheet).', 'error'));
+      if (!USE_API) {
+        showToast('Resep tersimpan (mode preview)!');
+        fcResetForm();
+        return;
       }
-    }
 
-    function fcDeleteRecipe(id) {
-      fcRecipes = fcRecipes.filter(r => r.id !== id);
-      localStorage.setItem('mim_fc_recipes', JSON.stringify(fcRecipes));
-      fcRenderSavedRecipes();
-      showToast('Resep dihapus.');
-
-      if (USE_API) {
-        callGAS('deleteFoodCost', { id }).catch(() => {});
-      }
+      showLoader('Menyimpan resep ke Spreadsheet...');
+      callGAS('saveFoodCost', recipe)
+        .then(res => {
+          hideLoader();
+          if (res && res.success) {
+            showToast(res.message || 'Resep tersimpan!');
+            fcResetForm();
+          } else {
+            showToast((res && res.message) || 'Gagal menyimpan ke Sheet', 'error');
+          }
+        })
+        .catch(err => {
+          hideLoader();
+          showToast('Error: ' + err.message, 'error');
+        });
     }
 
     function fcRenderSavedRecipes() {
       const tbody = document.getElementById('fc-saved-tbody');
       const countEl = document.getElementById('fc-saved-count');
       if (countEl) countEl.innerText = `${fcRecipes.length} Resep`;
-      if (activeDivisi === 'ALL') renderDashboard();
       if (!tbody) return;
+
       if (fcRecipes.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada resep yang disimpan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada resep tersimpan.</td></tr>';
         return;
       }
+
       tbody.innerHTML = fcRecipes.map(r => {
-        const badgeClass = r.fcPct <= r.targetPct
+        const pct = Number(r.fcPct) || 0;
+        const target = Number(r.targetPct) || 30;
+        const badge = pct <= target
           ? 'bg-emerald-100 text-emerald-700'
-          : (r.fcPct <= r.targetPct + 5 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
+          : (pct <= target + 5 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="px-4 py-3 font-semibold text-slate-800">${r.nama}</td>
-            <td class="px-4 py-3 text-center">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${r.divisi}</span>
-            </td>
+            <td class="px-4 py-3 text-center text-slate-500">${r.divisi}</td>
             <td class="px-4 py-3 text-right text-slate-600">${formatRupiah(r.totalHpp)}</td>
             <td class="px-4 py-3 text-right font-semibold text-slate-800">${formatRupiah(r.hargaJual)}</td>
-            <td class="px-4 py-3 text-right font-semibold text-indigo-600">${formatRupiah(r.profit)}</td>
-            <td class="px-4 py-3 text-center">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${r.fcPct.toFixed(1)}%</span>
-            </td>
-            <td class="px-4 py-3 text-center">
-              <button onclick="fcDeleteRecipe('${r.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg transition" title="Hapus">
-                <i class="fa-solid fa-trash text-xs"></i>
-              </button>
+            <td class="px-4 py-3 text-right text-indigo-600 font-semibold">${formatRupiah(r.profit)}</td>
+            <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${badge}">${pct.toFixed(1)}%</span></td>
+            <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
+              <button type="button" onclick="fcLoadRecipe('${r.id}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button type="button" onclick="fcDeleteRecipe('${r.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    // ==================== EXPORT REKAP MIM COSTING ====================
-    function toggleDownloadCostingMenu(event) {
-      if (event) event.stopPropagation();
+    function fcLoadRecipe(id) {
+      const r = fcRecipes.find(x => String(x.id) === String(id));
+      if (!r) return;
+      fcEditingId = r.id;
+      const namaEl = document.getElementById('fc-nama-menu');
+      const divEl = document.getElementById('fc-divisi');
+      const jualEl = document.getElementById('fc-harga-jual');
+      const targetEl = document.getElementById('fc-target-pct');
+      const tbody = document.getElementById('fc-ingredients-body');
+      if (namaEl) namaEl.value = r.nama || '';
+      if (divEl) divEl.value = r.divisi || 'BAR';
+      if (jualEl) jualEl.value = r.hargaJual || 0;
+      if (targetEl) targetEl.value = r.targetPct || 30;
+      if (tbody) {
+        tbody.innerHTML = '';
+        const list = Array.isArray(r.ingredients) ? r.ingredients : [];
+        if (list.length === 0) fcAddIngredientRow();
+        else list.forEach(ing => fcAddIngredientRow(ing.nama || '', ing.qty || '', ing.satuan || 'gr', ing.harga || '', ing.kode || ''));
+      }
+      fcCalculate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function fcDeleteRecipe(id) {
+      fcRecipes = fcRecipes.filter(r => String(r.id) !== String(id));
+      fcRenderSavedRecipes();
+      renderDashboard();
+      if (!USE_API) {
+        showToast('Resep dihapus (mode preview).');
+        return;
+      }
+      showLoader('Menghapus resep...');
+      callGAS('deleteFoodCost', { id })
+        .then(res => {
+          hideLoader();
+          showToast((res && res.message) || 'Resep dihapus!');
+        })
+        .catch(err => {
+          hideLoader();
+          showToast('Error: ' + err.message, 'error');
+        });
+    }
+
+    function fcSyncFromSheet(silent = false) {
+      if (!USE_API) {
+        if (!silent) showToast('Mode preview: belum terhubung ke Sheet.', 'error');
+        return;
+      }
+      if (!silent) showLoader('Menarik data Food Cost dari Sheet...');
+      callGAS('getFoodCost', {}, 'GET')
+        .then(res => {
+          if (!silent) hideLoader();
+          if (res && res.success && Array.isArray(res.data)) {
+            fcRecipes = res.data;
+            fcRenderSavedRecipes();
+            renderDashboard();
+            if (!silent) showToast('Data Food Cost disinkronkan!');
+          } else if (!silent) {
+            showToast((res && res.message) || 'Gagal menarik data', 'error');
+          }
+        })
+        .catch(err => {
+          if (!silent) {
+            hideLoader();
+            showToast('Error: ' + err.message, 'error');
+          }
+        });
+    }
+
+    function toggleDownloadCostingMenu(e) {
+      if (e) e.stopPropagation();
       const menu = document.getElementById('download-costing-menu');
       if (menu) menu.classList.toggle('hidden');
     }
@@ -2287,6 +2004,346 @@
       printWin.document.close();
       printWin.focus();
       printWin.print();
+    }
+
+    function renderSelectBarang() {
+      filterSelectBarang('masuk');
+      filterSelectBarang('keluar');
+    }
+
+    function filterSelectBarang(jenis) {
+      const allBarang = appState.barang || [];
+      const searchEl = document.getElementById(jenis + '-search');
+      const selectEl = document.getElementById(jenis + '-kode');
+      if (!selectEl) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const baseList = jenis === 'keluar'
+        ? allBarang.filter(b => Number(b.stokAkhir || 0) > 0)
+        : allBarang;
+
+      const filtered = q
+        ? baseList.filter(b =>
+            String(b.nama || '').toLowerCase().includes(q) ||
+            String(b.kode || '').toLowerCase().includes(q) ||
+            String(b.kategori || '').toLowerCase().includes(q)
+          )
+        : baseList;
+
+      const prevValue = selectEl.value;
+      const placeholder = q && filtered.length === 0
+        ? '-- Barang tidak ditemukan --'
+        : `-- Pilih Barang (${filtered.length}) --`;
+
+      selectEl.innerHTML =
+        `<option value="">${placeholder}</option>` +
+        filtered.map(b =>
+          `<option value="${b.kode}">${b.kode} - ${b.nama} (Stok: ${b.stokAkhir} ${b.satuan || ''})</option>`
+        ).join('');
+
+      if (q && filtered.length === 1) {
+        selectEl.value = filtered[0].kode;
+      } else if (filtered.some(b => b.kode === prevValue)) {
+        selectEl.value = prevValue;
+      }
+
+      if (jenis === 'keluar') hitungEstimasiKeluar();
+    }
+
+    function hitungEstimasiKeluar() {
+      const selectEl = document.getElementById('keluar-kode');
+      const inputEl = document.getElementById('keluar-jumlah');
+      const estEl = document.getElementById('keluar-estimasi');
+      if (!selectEl || !estEl) return;
+
+      const kode = selectEl.value;
+      if (!kode) {
+        estEl.className = 'text-xs font-medium text-slate-500 mt-1.5';
+        estEl.innerText = 'Pilih barang untuk melihat stok saat ini.';
+        return;
+      }
+
+      const item = (appState.barang || []).find(b => b.kode === kode);
+      if (!item) return;
+
+      const sisaRaw = inputEl ? inputEl.value : '';
+      if (sisaRaw === '') {
+        estEl.className = 'text-xs font-medium text-slate-600 mt-1.5';
+        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan}`;
+        return;
+      }
+
+      const sisa = Number(sisaRaw);
+      const selisih = item.stokAkhir - sisa;
+      if (selisih < 0) {
+        estEl.className = 'text-xs font-semibold text-rose-600 mt-1.5';
+        estEl.innerText = `Stok akhir (${sisa}) melebihi stok saat ini (${item.stokAkhir} ${item.satuan})!`;
+      } else {
+        estEl.className = 'text-xs font-semibold text-emerald-600 mt-1.5';
+        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan} → Otomatis tercatat keluar: ${selisih} ${item.satuan}`;
+      }
+    }
+
+    function openModalBarang() {
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('brg-kode', '');
+      setVal('brg-kategori', '');
+      setVal('brg-nama', '');
+      setVal('brg-stok', 0);
+      setVal('brg-min-stok', MIN_STOCK_THRESHOLD);
+      setVal('brg-satuan', '');
+      setVal('brg-harga-beli', 0);
+      setVal('brg-isi-item', 0);
+      setVal('brg-yield-persen', 100);
+      const modal = document.getElementById('modal-barang');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalBarang() {
+      const modal = document.getElementById('modal-barang');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitBarangBaru(e) {
+      e.preventDefault();
+      const isiPerItem = Number(document.getElementById('brg-isi-item')?.value) || 0;
+      const yieldPersen = Number(document.getElementById('brg-yield-persen')?.value);
+      const safeYield = isNaN(yieldPersen) ? 100 : Math.min(100, Math.max(0, yieldPersen));
+      const payload = {
+        kode: (document.getElementById('brg-kode')?.value || '').trim().toUpperCase(),
+        nama: (document.getElementById('brg-nama')?.value || '').trim(),
+        kategori: (document.getElementById('brg-kategori')?.value || '').trim(),
+        stokAwal: Number(document.getElementById('brg-stok')?.value) || 0,
+        minStock: Number(document.getElementById('brg-min-stok')?.value) || MIN_STOCK_THRESHOLD,
+        satuan: (document.getElementById('brg-satuan')?.value || '').trim(),
+        hargaBeli: Number(document.getElementById('brg-harga-beli')?.value) || 0,
+        isiPerItem,
+        yieldPersen: safeYield,
+        itemTerbuang: Number((isiPerItem * (1 - safeYield / 100)).toFixed(2)),
+        divisi: activeDivisi === 'ALL' ? 'BAR' : activeDivisi
+      };
+
+      if (!USE_API) {
+        if (mockBarang.some(b => b.kode === payload.kode)) {
+          showToast('Kode Barang sudah ada!', 'error');
+          return;
+        }
+        mockBarang.push({ ...payload, totalMasuk: 0, totalKeluar: 0, stokAkhir: payload.stokAwal });
+        closeModalBarang();
+        showToast('Barang berhasil ditambahkan (mode preview)!');
+        refreshData();
+        return;
+      }
+
+      showLoader('Menyimpan barang baru...');
+      callGAS('addBarang', payload)
+        .then(res => {
+          hideLoader();
+          if (res && res.success) {
+            closeModalBarang();
+            showToast(res.message || 'Barang berhasil ditambahkan!');
+            refreshData();
+          } else {
+            showToast((res && res.message) || 'Gagal menambah barang', 'error');
+          }
+        })
+        .catch(err => {
+          hideLoader();
+          showToast('Error: ' + err.message, 'error');
+        });
+    }
+
+    function hitungTerbuangModal() {
+      const yieldEl = document.getElementById('edit-yield-persen');
+      const terbuangEl = document.getElementById('edit-item-terbuang');
+      if (!terbuangEl) return;
+      const yRaw = yieldEl ? Number(yieldEl.value) : 100;
+      const y = isNaN(yRaw) ? 100 : Math.min(100, Math.max(0, yRaw));
+      const pct = Math.max(0, Number((100 - y).toFixed(2)));
+      terbuangEl.value = `${pct}%`;
+    }
+
+    function openModalEditStok(kode) {
+      const item = (appState.barang || []).find(b => String(b.kode) === String(kode));
+      if (!item) {
+        showToast('Data barang tidak ditemukan.', 'error');
+        return;
+      }
+      const isManager = activeDivisi === 'ALL';
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+
+      setVal('edit-kode', item.kode || '');
+      setTxt('edit-modal-title', isManager ? 'Edit Data Barang (Manager)' : 'Edit Stok Barang');
+      setTxt('edit-nama-label', `${item.kode} • ${item.nama}`);
+      setTxt('edit-stok-awal-label', `Stok Awal: ${item.stokAwal || 0}`);
+      setVal('edit-masuk', item.totalMasuk || 0);
+      setVal('edit-stok-akhir', item.stokAkhir || 0);
+
+      const mgrFields = document.getElementById('edit-manager-fields');
+      if (mgrFields) mgrFields.classList.toggle('hidden', !isManager);
+
+      if (isManager) {
+        setVal('edit-nama', item.nama || '');
+        setVal('edit-kategori', item.kategori || '');
+        setVal('edit-stok-awal', item.stokAwal || 0);
+        setVal('edit-min-stok', item.minStock !== undefined ? item.minStock : MIN_STOCK_THRESHOLD);
+        setVal('edit-satuan', item.satuan || '');
+        setVal('edit-harga-beli', item.hargaBeli || 0);
+        setVal('edit-divisi', item.divisi || 'BAR');
+        setVal('edit-isi-item', item.isiPerItem || 0);
+        setVal('edit-yield-persen', item.yieldPersen !== undefined ? item.yieldPersen : 100);
+        hitungTerbuangModal();
+      }
+
+      const modal = document.getElementById('modal-edit-stok');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalEditStok() {
+      const modal = document.getElementById('modal-edit-stok');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitEditStok(e) {
+      e.preventDefault();
+      const isManager = activeDivisi === 'ALL';
+      const kode = (document.getElementById('edit-kode')?.value || '').trim().toUpperCase();
+      const payload = {
+        kode,
+        totalMasuk: Number(document.getElementById('edit-masuk')?.value) || 0,
+        stokAkhir: Number(document.getElementById('edit-stok-akhir')?.value) || 0,
+        divisi: isManager ? (document.getElementById('edit-divisi')?.value || 'BAR') : activeDivisi
+      };
+
+      if (isManager) {
+        const isiPerItem = Number(document.getElementById('edit-isi-item')?.value) || 0;
+        const yieldPersen = Number(document.getElementById('edit-yield-persen')?.value);
+        const safeYield = isNaN(yieldPersen) ? 100 : Math.min(100, Math.max(0, yieldPersen));
+        payload.nama = (document.getElementById('edit-nama')?.value || '').trim();
+        payload.kategori = (document.getElementById('edit-kategori')?.value || '').trim();
+        payload.stokAwal = Number(document.getElementById('edit-stok-awal')?.value) || 0;
+        payload.minStock = Number(document.getElementById('edit-min-stok')?.value) || 0;
+        payload.satuan = (document.getElementById('edit-satuan')?.value || '').trim();
+        payload.hargaBeli = Number(document.getElementById('edit-harga-beli')?.value) || 0;
+        payload.isiPerItem = isiPerItem;
+        payload.yieldPersen = safeYield;
+        payload.itemTerbuang = Number((isiPerItem * (1 - safeYield / 100)).toFixed(2));
+      }
+
+      if (!USE_API) {
+        const item = mockBarang.find(b => b.kode === kode);
+        if (item) {
+          if (isManager) Object.assign(item, payload);
+          else {
+            item.totalMasuk = payload.totalMasuk;
+            item.stokAkhir = payload.stokAkhir;
+          }
+          item.totalKeluar = Math.max(0, (item.stokAwal || 0) + (item.totalMasuk || 0) - (item.stokAkhir || 0));
+        }
+        closeModalEditStok();
+        showToast('Perubahan disimpan (mode preview)!');
+        refreshData();
+        return;
+      }
+
+      showLoader('Menyimpan perubahan...');
+      callGAS('updateStokBarang', payload)
+        .then(res => {
+          hideLoader();
+          if (res && res.success) {
+            closeModalEditStok();
+            showToast(res.message || 'Stok berhasil diperbarui!');
+            refreshData();
+          } else {
+            showToast((res && res.message) || 'Gagal memperbarui stok', 'error');
+          }
+        })
+        .catch(err => {
+          hideLoader();
+          showToast('Error: ' + err.message, 'error');
+        });
+    }
+
+    function submitTransaksi(e, jenis) {
+      e.preventDefault();
+      const prefix = jenis === 'MASUK' ? 'masuk' : 'keluar';
+      const payload = {
+        jenis,
+        tanggal: document.getElementById(prefix + '-tanggal')?.value || '',
+        kodeBarang: document.getElementById(prefix + '-kode')?.value || '',
+        jumlah: Number(document.getElementById(prefix + '-jumlah')?.value) || 0,
+        keterangan: (document.getElementById(prefix + '-ket')?.value || '').trim(),
+        divisi: activeDivisi
+      };
+
+      if (!USE_API) {
+        const item = mockBarang.find(b => b.kode === payload.kodeBarang);
+        if (!item) return showToast('Barang tidak ditemukan.', 'error');
+        if (jenis === 'MASUK') {
+          item.totalMasuk += payload.jumlah;
+          item.stokAkhir += payload.jumlah;
+        } else {
+          const keluar = item.stokAkhir - payload.jumlah;
+          if (keluar < 0) return showToast('Stok akhir melebihi stok saat ini.', 'error');
+          item.totalKeluar += keluar;
+          item.stokAkhir = payload.jumlah;
+          payload.jumlah = keluar;
+        }
+        mockTransaksi.unshift({ id: 'TRX-' + Date.now(), namaBarang: item.nama, ...payload });
+        showToast(`Transaksi ${jenis} tersimpan (mode preview)!`);
+        refreshData();
+        return;
+      }
+
+      showLoader(`Menyimpan transaksi ${jenis}...`);
+      callGAS('addTransaksi', payload)
+        .then(res => {
+          hideLoader();
+          if (res && res.success) {
+            showToast(res.message || 'Transaksi berhasil disimpan!');
+            const jmlEl = document.getElementById(prefix + '-jumlah');
+            const ketEl = document.getElementById(prefix + '-ket');
+            if (jmlEl) jmlEl.value = '';
+            if (ketEl) ketEl.value = '';
+            refreshData();
+          } else {
+            showToast((res && res.message) || 'Gagal menyimpan transaksi', 'error');
+          }
+        })
+        .catch(err => {
+          hideLoader();
+          showToast('Error: ' + err.message, 'error');
+        });
+    }
+
+    function renderTabelTransaksi() {
+      const list = appState.transaksi || [];
+      const masukList = list.filter(t => t.jenis === 'MASUK');
+      const keluarList = list.filter(t => t.jenis === 'KELUAR');
+
+      const renderRows = (tbodyId, data, badgeClass) => {
+        const tbody = document.getElementById(tbodyId);
+        if (!tbody) return;
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada riwayat transaksi.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.map(t => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${t.tanggal || '-'}</td>
+            <td class="px-4 py-3 text-xs font-semibold text-slate-700 whitespace-nowrap">${t.kodeBarang || '-'}</td>
+            <td class="px-4 py-3 text-xs font-medium text-slate-800">${t.namaBarang || '-'}</td>
+            <td class="px-4 py-3 text-center">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${t.jumlah ?? 0}</span>
+            </td>
+            <td class="px-4 py-3 text-xs text-slate-500">${t.keterangan || '-'}</td>
+          </tr>
+        `).join('');
+      };
+
+      renderRows('tbody-masuk', masukList, 'bg-emerald-100 text-emerald-700');
+      renderRows('tbody-keluar', keluarList, 'bg-rose-100 text-rose-700');
     }
   </script>
 </body>
