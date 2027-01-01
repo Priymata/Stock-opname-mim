@@ -387,8 +387,7 @@
                 <input type="number" id="keluar-jumlah" min="0" step="any" required oninput="hitungEstimasiKeluar()" placeholder="Masukkan sisa stok fisik" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
                 <div id="timbang-box" class="hidden mt-2 p-3 rounded-xl bg-indigo-50 border border-indigo-100 space-y-2">
                   <p class="text-xs font-bold text-indigo-700">Hitung dari timbangan</p>
-                  <label class="block text-xs text-slate-600">Jumlah kemasan utuh<input type="number" id="timbang-utuh" min="0" step="1" oninput="hitungTimbang()" class="mt-1 w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></label>
-                  <label class="block text-xs text-slate-600">Berat kemasan terbuka (gr), pisahkan dengan spasi<input type="text" id="timbang-buka" inputmode="text" placeholder="Contoh: 1150 820" oninput="hitungTimbang()" class="mt-1 w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></label>
+                  <label class="block text-xs text-slate-600">Berat timbangan (gr). Lebih dari satu kemasan, pisahkan dengan spasi<input type="text" id="timbang-buka" inputmode="text" placeholder="Contoh: 1150 820" oninput="hitungTimbang()" class="mt-1 w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></label>
                   <p id="timbang-info" class="text-xs text-rose-600"></p>
                 </div>
                 <p id="keluar-estimasi" class="text-xs font-medium text-slate-500 mt-1.5">Pilih barang untuk melihat stok saat ini.</p>
@@ -1156,11 +1155,10 @@
     function siapkanTimbang() {
       const b = itemTimbang();
       document.getElementById('timbang-box').classList.toggle('hidden', !b);
-      document.getElementById('timbang-utuh').closest('label').classList.toggle('hidden', !(b && b.isiPerItem > 0));
       const kode = document.getElementById('keluar-kode').value;
       if (kode === kodeTimbang) return;
       kodeTimbang = kode;
-      ['timbang-utuh', 'timbang-buka'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('timbang-buka').value = '';
       document.getElementById('timbang-info').innerText = '';
       document.getElementById('keluar-jumlah').value = '';
     }
@@ -1184,9 +1182,8 @@
     function hitungTimbang() {
       const b = itemTimbang();
       if (!b) return;
-      const utuh = document.getElementById('timbang-utuh').value;
       const buka = document.getElementById('timbang-buka').value;
-      const sisa = utuh === '' && !buka.trim() ? '' : hitungSisaTimbang(b, Number(utuh) || 0, buka);
+      const sisa = !buka.trim() ? '' : hitungSisaTimbang(b, 0, buka);
       document.getElementById('timbang-info').innerText = sisa === null ? 'Cek lagi berat timbangannya.' : '';
       document.getElementById('keluar-jumlah').value = sisa ?? '';
       hitungEstimasiKeluar();
@@ -1247,7 +1244,7 @@
           hideLoader();
           if (res && res.success) {
             document.getElementById(prefix + '-jumlah').value = '';
-            if (jenis === 'KELUAR') ['timbang-utuh', 'timbang-buka'].forEach(id => { document.getElementById(id).value = ''; });
+            if (jenis === 'KELUAR') document.getElementById('timbang-buka').value = '';
             document.getElementById(prefix + '-ket').value = '';
             showToast(res.message || 'Transaksi tersimpan!');
             refreshData();
