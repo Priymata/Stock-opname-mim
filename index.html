@@ -8,11 +8,24 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     body { font-family: 'Inter', sans-serif; }
     .fade-in { animation: fadeIn 0.25s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    /* Smooth hover elevation untuk card */
+    .anim-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .anim-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
+    }
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -29,42 +42,42 @@
   </div>
 
   <!-- LOADING OVERLAY -->
-  <div id="loader" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center">
-    <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col items-center gap-3">
-      <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
-      <p id="loader-text" class="text-sm font-semibold text-slate-700">Memproses data...</p>
+  <div id="loader" style="display: none; position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.85); z-index: 999999; align-items: center; justify-content: center; padding: 16px;">
+    <div style="background-color: #ffffff; opacity: 1;" class="rounded-2xl px-8 py-6 shadow-2xl flex flex-col items-center gap-3 border border-slate-200 min-w-[220px]">
+      <div class="w-12 h-12 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+      <p id="loader-text" class="text-base font-bold text-slate-900 text-center">Memproses data...</p>
     </div>
   </div>
 
   <!-- SCREEN: PILIH DIVISI (LOADING / AWAL) -->
-  <div id="divisi-screen" class="fixed inset-0 z-40 overflow-hidden bg-slate-900 flex items-center justify-center p-4">
-    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 text-center fade-in">
+  <div id="divisi-screen" style="background-color: #0f172a; opacity: 1;" class="fixed inset-0 z-40 overflow-y-auto flex items-center justify-center p-4">
+    <div style="background-color: #ffffff; opacity: 1;" class="relative rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-8 text-center">
       <!-- Ikon Kecil Login Manager Store di Pojok Kanan Atas -->
-      <button onclick="openModalManagerLogin()" title="Login Manager Store" aria-label="Login Manager Store" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-500 hover:text-amber-400 flex items-center justify-center transition shadow-xs">
+      <button onclick="openModalManagerLogin()" title="Login Manager Store" aria-label="Login Manager Store" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-600 hover:text-amber-400 flex items-center justify-center transition shadow-sm">
         <i class="fa-solid fa-user-shield text-sm"></i>
       </button>
 
       <div class="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-md">
         <i class="fa-solid fa-boxes-stacked"></i>
       </div>
-      <h1 class="text-2xl font-bold text-slate-800">Data Stock Opname</h1>
-      <p class="text-sm text-slate-500 mt-1 mb-6">Pilih divisi Anda untuk melanjutkan</p>
+      <h1 class="text-2xl font-bold text-slate-900">Data Stock Opname</h1>
+      <p class="text-sm text-slate-600 mt-1 mb-6">Pilih divisi Anda untuk melanjutkan</p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <button onclick="selectDivisiAwal('BAR')" class="group p-5 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50/50 transition flex flex-col items-center gap-2">
+        <button onclick="selectDivisiAwal('BAR')" class="group p-5 rounded-2xl border-2 border-slate-300 bg-white hover:border-indigo-600 hover:bg-indigo-50 transition flex flex-col items-center gap-2">
           <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xl transition">
             <i class="fa-solid fa-mug-hot"></i>
           </div>
-          <span class="font-bold text-slate-800 text-base">Divisi BAR</span>
-          <span class="text-[11px] text-slate-500">Kelola stok & opname Bar</span>
+          <span class="font-bold text-slate-900 text-base">Divisi BAR</span>
+          <span class="text-xs text-slate-600">Kelola stok & opname Bar</span>
         </button>
 
-        <button onclick="selectDivisiAwal('KITCHEN')" class="group p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition flex flex-col items-center gap-2">
+        <button onclick="selectDivisiAwal('KITCHEN')" class="group p-5 rounded-2xl border-2 border-slate-300 bg-white hover:border-amber-500 hover:bg-amber-50 transition flex flex-col items-center gap-2">
           <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-xl transition">
             <i class="fa-solid fa-utensils"></i>
           </div>
-          <span class="font-bold text-slate-800 text-base">Divisi KITCHEN</span>
-          <span class="text-[11px] text-slate-500">Kelola stok & opname Kitchen</span>
+          <span class="font-bold text-slate-900 text-base">Divisi KITCHEN</span>
+          <span class="text-xs text-slate-600">Kelola stok & opname Kitchen</span>
         </button>
       </div>
     </div>
@@ -1135,15 +1148,111 @@
       const kTgl = document.getElementById('keluar-tanggal');
       if (mTgl) mTgl.value = today;
       if (kTgl) kTgl.value = today;
+      initAnimations();
     });
 
+    let lenisInstance = null;
+
+    function initAnimations() {
+      // 1. Inisialisasi Lenis smooth scroll
+      if (typeof Lenis !== 'undefined') {
+        lenisInstance = new Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          smoothTouch: false
+        });
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          lenisInstance.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      }
+
+      // 2. Tandai card agar punya animasi hover halus & scroll entrance
+      if (typeof gsap !== 'undefined') {
+        const cardSelector = '.dash-card, #manager-dashboard-panel > div > div, #divisi-screen button.group, #tab-barang .bg-white, #tab-masuk .bg-white, #tab-keluar .bg-white, #tab-foodcost .bg-white, #tab-wip .bg-white';
+        document.querySelectorAll(cardSelector).forEach((el) => {
+          el.classList.add('anim-card');
+        });
+
+        // Animasi masuk layar pilih divisi
+        gsap.from('#divisi-screen > div', {
+          opacity: 0,
+          y: 28,
+          scale: 0.96,
+          duration: 0.65,
+          ease: 'power3.out'
+        });
+
+        // ScrollTrigger untuk card yang terlihat saat di-scroll
+        if (typeof ScrollTrigger !== 'undefined') {
+          document.querySelectorAll('.dash-card').forEach((card) => {
+            gsap.fromTo(
+              card,
+              { opacity: 0, y: 24 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                ease: 'power2.out',
+                clearProps: 'opacity,transform',
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 98%',
+                  once: true
+                }
+              }
+            );
+          });
+        }
+      }
+    }
+
+    function animateTabCards(tabName) {
+      if (typeof gsap === 'undefined') return;
+      const section = document.getElementById('tab-' + tabName);
+      if (!section) return;
+      const cards = section.querySelectorAll('.anim-card:not(.hidden)');
+      if (!cards.length) return;
+      gsap.set(cards, { opacity: 1, y: 0 });
+      gsap.fromTo(
+        cards,
+        { opacity: 0.2, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          stagger: 0.04,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          overwrite: 'auto'
+        }
+      );
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    }
+
     function showLoader(text = 'Memproses data...') {
-      document.getElementById('loader-text').innerText = text;
-      document.getElementById('loader').classList.remove('hidden');
+      const loader = document.getElementById('loader');
+      const loaderText = document.getElementById('loader-text');
+      if (loaderText) loaderText.innerText = text;
+      if (loader) loader.style.display = 'flex';
     }
 
     function hideLoader() {
-      document.getElementById('loader').classList.add('hidden');
+      const loader = document.getElementById('loader');
+      if (loader) loader.style.display = 'none';
     }
 
     function showToast(message, type = 'success') {
@@ -1377,7 +1486,12 @@
 
       const nav = document.getElementById('nav-menu');
       if (window.innerWidth < 768 && nav) nav.classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (lenisInstance) {
+        lenisInstance.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      animateTabCards(tabName);
     }
 
     function getMockSummary(barangList) {
@@ -1493,7 +1607,8 @@
             renderAll();
             if (filteredBarang.length === 0) {
               const keys = res && typeof res === 'object' ? Object.keys(res).join(',') : typeof res;
-              showToast(`Sheet kosong/tidak cocok (keys: ${keys || '-'}). Cek tab "Barang" di Sheets.`, 'error');
+              const rawCount = Array.isArray(listSource) ? listSource.length : 0;
+              showToast(`Sheet kosong/tidak cocok (raw: ${rawCount}, keys: ${keys || '-'}). Cek tab "Barang" & deploy Apps Script.`, 'error');
             }
           } else {
             const msg = (res && res.message) ? res.message : 'Respons API tidak valid (cek deploy Apps Script).';
