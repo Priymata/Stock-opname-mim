@@ -753,10 +753,10 @@
         <label class="block text-xs font-semibold text-slate-600">Isi per Item (ml/gr)<input type="number" id="edit-isiPerItem" min="0" step="any" required class="mt-1 w-full px-3 py-2 text-sm font-normal border border-slate-300 rounded-xl"></label>
         <label class="block text-xs font-semibold text-slate-600">Yield %<input type="number" id="edit-yieldPersen" min="0" max="100" step="any" required class="mt-1 w-full px-3 py-2 text-sm font-normal border border-slate-300 rounded-xl"></label>
       </div>
-      <p class="edit-mgr text-xs text-slate-500">Timbang kemasan dalam gram (isi 0 jika tidak ditimbang)</p>
+      <p class="edit-mgr text-xs text-slate-500">Berat kemasan dikurangi otomatis saat staf menimbang (isi 0 jika tidak ditimbang)</p>
       <div class="grid grid-cols-2 gap-3">
-        <label class="block text-xs font-semibold text-slate-600">Berat Penuh (gr)<input type="number" id="edit-beratPenuh" min="0" step="any" required class="mt-1 w-full px-3 py-2 text-sm font-normal border border-slate-300 rounded-xl"></label>
-        <label class="block text-xs font-semibold text-slate-600">Berat Kosong (gr)<input type="number" id="edit-beratKosong" min="0" step="any" required class="mt-1 w-full px-3 py-2 text-sm font-normal border border-slate-300 rounded-xl"></label>
+        <label class="block text-xs font-semibold text-slate-600">Berat Kemasan Kosong (gr)<input type="number" id="edit-beratKosong" min="0" step="any" required class="mt-1 w-full px-3 py-2 text-sm font-normal border border-slate-300 rounded-xl"></label>
+        <label class="block text-xs font-semibold text-slate-600">Berat Penuh (gr, opsional)<input type="number" id="edit-beratPenuh" min="0" step="any" required class="mt-1 w-full px-3 py-2 text-sm font-normal border border-slate-300 rounded-xl"></label>
       </div>
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeModalEdit()" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Batal</button>
@@ -1149,13 +1149,14 @@
     function itemTimbang() {
       const kode = document.getElementById('keluar-kode').value;
       const b = (appState.barang || []).find(x => x.kode === kode);
-      return b && b.isiPerItem > 0 && b.beratKosong > 0 && b.beratPenuh > b.beratKosong ? b : null;
+      return b && b.beratKosong > 0 ? b : null;
     }
 
     let kodeTimbang = '';
     function siapkanTimbang() {
       const b = itemTimbang();
       document.getElementById('timbang-box').classList.toggle('hidden', !b);
+      document.getElementById('timbang-utuh').closest('label').classList.toggle('hidden', !(b && b.isiPerItem > 0));
       const kode = document.getElementById('keluar-kode').value;
       if (kode === kodeTimbang) return;
       kodeTimbang = kode;
@@ -1166,13 +1167,16 @@
 
     function hitungSisaTimbang(b, utuh, teks) {
       const berat = teks.trim().split(/\s+/).filter(Boolean).map(v => Number(v.replace(',', '.')));
-      const netto = b.beratPenuh - b.beratKosong;
-      let sisa = utuh * b.isiPerItem;
+      const isi = b.isiPerItem || 0;
+      // Berat Penuh opsional: untuk cairan kental supaya gram dikonversi ke ml
+      const konversi = isi > 0 && b.beratPenuh > b.beratKosong ? isi / (b.beratPenuh - b.beratKosong) : 1;
+      let sisa = utuh * isi;
       for (const w of berat) {
-        const rasio = (w - b.beratKosong) / netto;
+        let bersih = (w - b.beratKosong) * konversi;
         // toleransi timbangan 2%
-        if (!(rasio >= -0.02 && rasio <= 1.02)) return null;
-        sisa += Math.min(1, Math.max(0, rasio)) * b.isiPerItem;
+        if (!(bersih >= -0.02 * b.beratKosong) || (isi > 0 && bersih > isi * 1.02 && konversi !== 1)) return null;
+        bersih = Math.max(0, bersih);
+        sisa += konversi !== 1 ? Math.min(bersih, isi) : bersih;
       }
       return Math.round(sisa);
     }
@@ -1183,7 +1187,7 @@
       const utuh = document.getElementById('timbang-utuh').value;
       const buka = document.getElementById('timbang-buka').value;
       const sisa = utuh === '' && !buka.trim() ? '' : hitungSisaTimbang(b, Number(utuh) || 0, buka);
-      document.getElementById('timbang-info').innerText = sisa === null ? `Berat harus antara ${b.beratKosong} dan ${b.beratPenuh} gr.` : '';
+      document.getElementById('timbang-info').innerText = sisa === null ? 'Cek lagi berat timbangannya.' : '';
       document.getElementById('keluar-jumlah').value = sisa ?? '';
       hitungEstimasiKeluar();
     }
