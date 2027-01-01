@@ -17,7 +17,6 @@
     body { font-family: 'Inter', sans-serif; }
     .fade-in { animation: fadeIn 0.25s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    /* Smooth hover elevation untuk card */
     .anim-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
@@ -26,7 +25,6 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -49,20 +47,17 @@
     </div>
   </div>
 
-  <!-- SCREEN: PILIH DIVISI (LOADING / AWAL) -->
+  <!-- SCREEN: PILIH DIVISI -->
   <div id="divisi-screen" style="background-color: #0f172a; opacity: 1;" class="fixed inset-0 z-40 overflow-y-auto flex items-center justify-center p-4">
     <div style="background-color: #ffffff; opacity: 1;" class="relative rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-8 text-center">
-      <!-- Ikon Kecil Login Manager Store di Pojok Kanan Atas -->
       <button onclick="openModalManagerLogin()" title="Login Manager Store" aria-label="Login Manager Store" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-600 hover:text-amber-400 flex items-center justify-center transition shadow-sm">
         <i class="fa-solid fa-user-shield text-sm"></i>
       </button>
-
       <div class="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-md">
         <i class="fa-solid fa-boxes-stacked"></i>
       </div>
       <h1 class="text-2xl font-bold text-slate-900">Data Stock Opname</h1>
       <p class="text-sm text-slate-600 mt-1 mb-6">Pilih divisi Anda untuk melanjutkan</p>
-
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button onclick="selectDivisiAwal('BAR')" class="group p-5 rounded-2xl border-2 border-slate-300 bg-white hover:border-indigo-600 hover:bg-indigo-50 transition flex flex-col items-center gap-2">
           <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xl transition">
@@ -71,7 +66,6 @@
           <span class="font-bold text-slate-900 text-base">Divisi BAR</span>
           <span class="text-xs text-slate-600">Kelola stok & opname Bar</span>
         </button>
-
         <button onclick="selectDivisiAwal('KITCHEN')" class="group p-5 rounded-2xl border-2 border-slate-300 bg-white hover:border-amber-500 hover:bg-amber-50 transition flex flex-col items-center gap-2">
           <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-xl transition">
             <i class="fa-solid fa-utensils"></i>
@@ -111,7 +105,6 @@
 
   <!-- SCREEN: MAIN APPLICATION -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col md:flex-row">
-    <!-- Sidebar Desktop & Sticky Header Mobile -->
     <aside class="w-full md:w-64 bg-slate-900/95 backdrop-blur-md text-slate-300 flex flex-col shrink-0 sticky top-0 z-30 md:static shadow-md md:shadow-none">
       <div class="px-4 py-3.5 md:p-4 border-b border-slate-800/80 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -152,7 +145,6 @@
         <button id="nav-btn-wip" onclick="switchTab('wip')" data-tab="wip" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition">
           <i class="fa-solid fa-flask w-5 text-center text-cyan-400"></i> WIP / Prep
         </button>
-
         <div class="pt-3 mt-3 border-t border-slate-800 space-y-1">
           <button id="nav-btn-manager-settings" type="button" onclick="openModalManagerPasswordSetting()" class="hidden w-full flex items-center gap-3 px-4 py-2 rounded-xl text-sm text-amber-300 hover:bg-slate-800 hover:text-amber-200 transition">
             <i class="fa-solid fa-key w-5 text-center"></i> Setting Password
@@ -167,35 +159,34 @@
       </nav>
     </aside>
 
-    <!-- Bottom Navigation Bar (Khusus Mobile) -->
+    <!-- Bottom Navigation Mobile -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
-      <button onclick="switchTab('dashboard')" data-tab="dashboard" title="Dashboard" aria-label="Dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-chart-pie text-lg"></i>
         <span class="text-[10px] font-semibold">Dashboard</span>
       </button>
-      <button onclick="switchTab('barang')" data-tab="barang" title="Daftar Barang" aria-label="Daftar Barang" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button onclick="switchTab('barang')" data-tab="barang" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-box text-lg"></i>
         <span class="text-[10px] font-semibold">Barang</span>
       </button>
-      <button id="mobile-nav-btn-masuk" onclick="switchTab('masuk')" data-tab="masuk" title="Barang Masuk" aria-label="Barang Masuk" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button id="mobile-nav-btn-masuk" onclick="switchTab('masuk')" data-tab="masuk" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-plus text-lg"></i>
         <span class="text-[10px] font-semibold">Masuk</span>
       </button>
-      <button id="mobile-nav-btn-keluar" onclick="switchTab('keluar')" data-tab="keluar" title="Barang Keluar" aria-label="Barang Keluar" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button id="mobile-nav-btn-keluar" onclick="switchTab('keluar')" data-tab="keluar" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-minus text-lg"></i>
         <span class="text-[10px] font-semibold">Keluar</span>
       </button>
-      <button id="mobile-nav-btn-foodcost" onclick="switchTab('foodcost')" data-tab="foodcost" title="Food Cost" aria-label="Food Cost" class="hidden mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button id="mobile-nav-btn-foodcost" onclick="switchTab('foodcost')" data-tab="foodcost" class="hidden mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-calculator text-lg text-amber-500"></i>
         <span class="text-[10px] font-semibold">Costing</span>
       </button>
-      <button id="mobile-nav-btn-wip" onclick="switchTab('wip')" data-tab="wip" title="WIP / Prep" aria-label="WIP / Prep" class="hidden mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
+      <button id="mobile-nav-btn-wip" onclick="switchTab('wip')" data-tab="wip" class="hidden mobile-nav-btn flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl transition">
         <i class="fa-solid fa-flask text-lg text-cyan-600"></i>
         <span class="text-[10px] font-semibold">WIP</span>
       </button>
     </nav>
 
-    <!-- Main Content Area -->
     <main class="flex-1 p-4 pb-24 md:p-8 md:pb-8 overflow-y-auto">
       <!-- TAB 1: DASHBOARD -->
       <section id="tab-dashboard" class="tab-content fade-in space-y-6">
@@ -204,14 +195,11 @@
             <h1 id="dashboard-title" class="text-2xl font-bold text-slate-800">Dashboard</h1>
             <p id="dashboard-subtitle" class="text-sm text-slate-500">Ringkasan pergerakan stok dan peringatan barang menipis</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <span id="manager-badge" class="hidden px-3 py-1 rounded-full bg-slate-900 text-amber-400 text-xs font-bold flex items-center gap-1.5 shadow-xs">
-              <i class="fa-solid fa-crown text-[10px]"></i> Mode Manager Store (Semua Divisi)
-            </span>
-          </div>
+          <span id="manager-badge" class="hidden px-3 py-1 rounded-full bg-slate-900 text-amber-400 text-xs font-bold flex items-center gap-1.5 shadow-xs self-start sm:self-auto">
+            <i class="fa-solid fa-crown text-[10px]"></i> Mode Manager Store (Semua Divisi)
+          </span>
         </div>
 
-        <!-- PANEL KHUSUS MANAGER STORE -->
         <div id="manager-dashboard-panel" class="hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 text-white p-4 sm:p-5 rounded-2xl shadow-md">
@@ -247,7 +235,6 @@
               <p class="text-[11px] text-slate-400 mt-1">Seluruh pemakaian</p>
             </div>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-indigo-200 shadow-xs flex items-center justify-between gap-4">
               <div class="flex items-center gap-3.5">
@@ -259,11 +246,8 @@
                   <p id="mgr-bar-summary" class="text-xs text-slate-500 mt-0.5">0 Item • 0 Stok Akhir</p>
                 </div>
               </div>
-              <div class="text-right">
-                <span id="mgr-bar-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
-              </div>
+              <span id="mgr-bar-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
             </div>
-
             <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-xs flex items-center justify-between gap-4">
               <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
@@ -274,73 +258,9 @@
                   <p id="mgr-kitchen-summary" class="text-xs text-slate-500 mt-0.5">0 Item • 0 Stok Akhir</p>
                 </div>
               </div>
-              <div class="text-right">
-                <span id="mgr-kitchen-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
-              </div>
+              <span id="mgr-kitchen-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
             </div>
           </div>
-
-          <!-- Ringkasan MIM Costing (Food Cost) -->
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                  <i class="fa-solid fa-calculator text-amber-500"></i> Rekap MIM Costing (Food Cost)
-                </h3>
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  Rata-rata: <strong id="mgr-fc-avg-pct" class="text-slate-700">0%</strong> •
-                  Total HPP: <strong id="mgr-fc-total-hpp" class="text-slate-700">Rp 0</strong> •
-                  Total Margin: <strong id="mgr-fc-total-profit" class="text-emerald-600">Rp 0</strong>
-                </p>
-              </div>
-              <div class="relative self-start sm:self-auto">
-                <button type="button" onclick="toggleDownloadCostingMenu(event)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                  <i class="fa-solid fa-download"></i> Download <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                </button>
-                <div id="download-costing-menu" class="hidden absolute right-0 mt-1.5 w-44 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-20">
-                  <button type="button" onclick="downloadCostingExcel()" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2 transition">
-                    <i class="fa-solid fa-file-excel text-emerald-600"></i> Excel (.xls)
-                  </button>
-                  <button type="button" onclick="downloadCostingPDF()" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-rose-50 hover:text-rose-700 flex items-center gap-2 transition">
-                    <i class="fa-solid fa-file-pdf text-rose-600"></i> PDF (Print / Save)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                  <tr>
-                    <th class="px-3 py-2">Menu / Item</th>
-                    <th class="px-3 py-2 text-center">Divisi</th>
-                    <th class="px-3 py-2 text-right">HPP</th>
-                    <th class="px-3 py-2 text-right">Harga Jual</th>
-                    <th class="px-3 py-2 text-center">Food Cost %</th>
-                    <th class="px-3 py-2 text-center">Status</th>
-                  </tr>
-                </thead>
-                <tbody id="mgr-fc-tbody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Baris Ikon Khusus Mobile -->
-        <div class="grid grid-cols-4 gap-3 md:hidden">
-          <button onclick="selectMobileDashCard('chart')" id="md-btn-chart" title="Grafik Stok" aria-label="Grafik Stok" class="md-dash-btn flex items-center justify-center h-14 rounded-2xl border border-indigo-200 bg-indigo-50 text-indigo-600 shadow-xs transition active:scale-95">
-            <i class="fa-solid fa-chart-column text-xl"></i>
-          </button>
-          <button onclick="selectMobileDashCard('recent')" id="md-btn-recent" title="Transaksi Terakhir" aria-label="Transaksi Terakhir" class="md-dash-btn flex items-center justify-center h-14 rounded-2xl border border-slate-200 bg-white text-slate-500 shadow-xs transition active:scale-95">
-            <i class="fa-solid fa-clock-rotate-left text-xl"></i>
-          </button>
-          <button onclick="selectMobileDashCard('low')" id="md-btn-low" title="Peringatan Minimum Stok" aria-label="Peringatan Minimum Stok" class="md-dash-btn relative flex items-center justify-center h-14 rounded-2xl border border-slate-200 bg-white text-amber-500 shadow-xs transition active:scale-95">
-            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-            <span id="md-low-badge" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
-          </button>
-          <button onclick="selectMobileDashCard('usage')" id="md-btn-usage" title="Barang Sering Digunakan" aria-label="Barang Sering Digunakan" class="md-dash-btn flex items-center justify-center h-14 rounded-2xl border border-slate-200 bg-white text-indigo-500 shadow-xs transition active:scale-95">
-            <i class="fa-solid fa-arrow-down-wide-short text-xl"></i>
-          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -352,8 +272,7 @@
               </div>
             </div>
           </div>
-
-          <div id="dash-card-recent" class="dash-card hidden md:block bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <div id="dash-card-recent" class="dash-card bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <h3 class="text-base font-bold text-slate-800 mb-4">Transaksi Terakhir</h3>
             <div id="recent-transactions" class="space-y-3 max-h-64 overflow-y-auto pr-1">
               <p class="text-sm text-slate-400 text-center py-6">Belum ada transaksi.</p>
@@ -361,7 +280,6 @@
           </div>
         </div>
 
-        <!-- Peringatan Minimum Stok -->
         <div id="low-stock-section" class="dash-card hidden bg-white p-6 rounded-2xl border border-amber-200 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -370,54 +288,17 @@
               </div>
               <div>
                 <h3 class="text-base font-bold text-slate-800">Peringatan Minimum Stok</h3>
-                <p class="text-xs text-slate-500">Barang berikut berada di bawah batas minimum masing-masing dan <strong>harus segera diorder</strong></p>
+                <p class="text-xs text-slate-500">Barang berikut berada di bawah batas minimum masing-masing</p>
               </div>
             </div>
-            <div class="flex items-center gap-2 self-start sm:self-auto">
-              <span id="low-stock-count" class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-full">0 Barang</span>
-              <button onclick="kirimPeringatanWA()" title="Kirim ke WhatsApp" aria-label="Kirim ke WhatsApp" class="w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center shadow-xs transition">
-                <i class="fa-brands fa-whatsapp text-base"></i>
-              </button>
-              <button onclick="toggleSection('low-stock-list', 'low-stock-chevron')" title="Perkecil / Tampilkan" aria-label="Perkecil atau tampilkan" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition">
-                <i id="low-stock-chevron" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-              </button>
-            </div>
-          </div>
-          <div id="low-stock-list" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
-        </div>
-
-        <!-- Tabel Barang Sering s/d Jarang Digunakan -->
-        <div id="dash-card-usage" class="dash-card hidden md:block bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-arrow-down-wide-short"></i>
-              </div>
-              <div>
-                <h3 class="text-base font-bold text-slate-800">Barang Sering s/d Jarang Digunakan</h3>
-                <p class="text-xs text-slate-500">Diurutkan berdasarkan total barang keluar dari yang tertinggi hingga terendah</p>
-              </div>
+              <span id="low-stock-count" class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-full">0 Barang</span>
+              <button onclick="kirimPeringatanWA()" class="w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center transition">
+                <i class="fa-brands fa-whatsapp"></i>
+              </button>
             </div>
-            <button onclick="toggleSection('usage-table-wrapper', 'usage-table-chevron')" title="Perkecil / Tampilkan" aria-label="Perkecil atau tampilkan" class="self-start sm:self-auto w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition">
-              <i id="usage-table-chevron" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-            </button>
           </div>
-          <div id="usage-table-wrapper" class="hidden mt-4 overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                <tr>
-                  <th class="px-4 py-2.5 text-center w-12">No</th>
-                  <th class="px-4 py-2.5">Kode</th>
-                  <th class="px-4 py-2.5">Nama Barang</th>
-                  <th class="px-4 py-2.5">Kategori</th>
-                  <th class="px-4 py-2.5 text-center text-rose-600">Total Keluar</th>
-                  <th class="px-4 py-2.5 text-center text-indigo-600">Stok Akhir</th>
-                  <th class="px-4 py-2.5">Satuan</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-usage-ranking" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+          <div id="low-stock-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
         </div>
       </section>
 
@@ -434,28 +315,27 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 justify-between">
+          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 justify-between sm:items-center">
             <div class="relative w-full sm:w-80">
               <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
               <input type="text" id="search-barang" oninput="renderTabelBarang()" placeholder="Cari kode, nama, atau kategori..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
+            <label id="wrap-show-hidden" class="hidden items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+              <input id="chk-show-hidden" type="checkbox" onchange="renderTabelBarang()" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+              Tampilkan Barang Tersembunyi
+            </label>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
               <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th class="px-4 py-3 whitespace-nowrap">Kode</th>
-                  <th class="px-2.5 sm:px-4 py-3 sticky left-0 z-20 bg-slate-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] max-w-[125px] sm:max-w-none whitespace-nowrap">Nama Barang</th>
+                  <th class="px-4 py-3 whitespace-nowrap">Nama Barang</th>
                   <th class="px-4 py-3 whitespace-nowrap">Kategori</th>
                   <th class="px-4 py-3 text-center whitespace-nowrap">Awal</th>
                   <th class="px-4 py-3 text-center text-emerald-600 whitespace-nowrap">Masuk</th>
                   <th class="px-4 py-3 text-center text-rose-600 whitespace-nowrap">Keluar</th>
                   <th class="px-4 py-3 text-center text-indigo-600 whitespace-nowrap">Stok Akhir</th>
-                  <th class="th-manager-only hidden px-4 py-3 text-center text-amber-600 whitespace-nowrap">Min Stok</th>
-                  <th class="th-manager-only hidden px-4 py-3 text-right text-slate-700 whitespace-nowrap">Harga Beli</th>
-                  <th class="th-manager-only hidden px-4 py-3 text-center text-slate-700 whitespace-nowrap">Isi / Hasil</th>
-                  <th class="th-manager-only hidden px-4 py-3 text-center text-emerald-700 whitespace-nowrap">Yield (%)</th>
-                  <th class="th-manager-only hidden px-4 py-3 text-center text-rose-600 whitespace-nowrap">Terbuang</th>
                   <th class="px-4 py-3 whitespace-nowrap">Satuan</th>
                   <th class="px-4 py-3 text-center whitespace-nowrap">Status</th>
                   <th class="px-4 py-3 text-center whitespace-nowrap">Aksi</th>
@@ -473,7 +353,6 @@
           <h1 class="text-2xl font-bold text-slate-800">Barang Masuk</h1>
           <p class="text-sm text-slate-500">Catat penambahan stok barang ke dalam gudang</p>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs h-fit">
             <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
@@ -482,30 +361,26 @@
             <form onsubmit="submitTransaksi(event, 'MASUK')" class="space-y-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-                <input type="date" id="masuk-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input type="date" id="masuk-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Cari & Pilih Barang</label>
-                <div class="relative mb-1.5">
-                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                  <input type="text" id="masuk-search" oninput="filterSelectBarang('masuk')" placeholder="Ketik nama atau kode barang..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
-                </div>
-                <select id="masuk-kode" required class="barang-select w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"></select>
+                <input type="text" id="masuk-search" oninput="filterSelectBarang('masuk')" placeholder="Ketik nama/kode..." class="w-full mb-1.5 px-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg outline-none">
+                <select id="masuk-kode" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none"></select>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Masuk</label>
-                <input type="number" id="masuk-jumlah" min="1" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input type="number" id="masuk-jumlah" min="1" required placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Supplier</label>
-                <input type="text" id="masuk-ket" placeholder="Contoh: Restock dari Supplier A" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input type="text" id="masuk-ket" placeholder="Contoh: Restock Supplier A" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
               </div>
-              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
                 Simpan Barang Masuk
               </button>
             </form>
           </div>
-
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
               <h3 class="text-base font-bold text-slate-800">Riwayat Barang Masuk</h3>
@@ -515,7 +390,7 @@
               <table class="w-full text-sm text-left">
                 <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                   <tr>
-                    <th class="px-4 py-3">Tanggal</th>
+                    <th class="px-4 py-3">Tgl</th>
                     <th class="px-4 py-3">Kode</th>
                     <th class="px-4 py-3">Nama Barang</th>
                     <th class="px-4 py-3 text-center">Jumlah</th>
@@ -532,10 +407,9 @@
       <!-- TAB 4: BARANG KELUAR -->
       <section id="tab-keluar" class="tab-content hidden fade-in space-y-6">
         <div>
-          <h1 class="text-2xl font-bold text-slate-800">Input Stok Akhir (Hitung Barang Keluar)</h1>
-          <p class="text-sm text-slate-500">Masukkan sisa stok fisik akhir; sistem otomatis menghitung selisihnya sebagai barang keluar</p>
+          <h1 class="text-2xl font-bold text-slate-800">Input Stok Akhir (Barang Keluar)</h1>
+          <p class="text-sm text-slate-500">Masukkan sisa stok fisik akhir; selisih otomatis tercatat sebagai barang keluar</p>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs h-fit">
             <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
@@ -544,31 +418,27 @@
             <form onsubmit="submitTransaksi(event, 'KELUAR')" class="space-y-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-                <input type="date" id="keluar-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
+                <input type="date" id="keluar-tanggal" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Cari & Pilih Barang</label>
-                <div class="relative mb-1.5">
-                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                  <input type="text" id="keluar-search" oninput="filterSelectBarang('keluar')" placeholder="Ketik nama atau kode barang..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-rose-500 outline-none">
-                </div>
-                <select id="keluar-kode" required onchange="hitungEstimasiKeluar()" class="barang-select w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none bg-white"></select>
+                <input type="text" id="keluar-search" oninput="filterSelectBarang('keluar')" placeholder="Ketik nama/kode..." class="w-full mb-1.5 px-3 py-1.5 text-xs border border-slate-200 bg-slate-50 rounded-lg outline-none">
+                <select id="keluar-kode" required onchange="hitungEstimasiKeluar()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none"></select>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Stok Akhir (Sisa Fisik)</label>
-                <input type="number" id="keluar-jumlah" min="0" required oninput="hitungEstimasiKeluar()" placeholder="Masukkan sisa stok fisik saat ini" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
+                <input type="number" id="keluar-jumlah" min="0" required oninput="hitungEstimasiKeluar()" placeholder="Masukkan sisa stok fisik" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
                 <p id="keluar-estimasi" class="text-xs font-medium text-slate-500 mt-1.5">Pilih barang untuk melihat stok saat ini.</p>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Penerima</label>
-                <input type="text" id="keluar-ket" placeholder="Contoh: Stock Opname Akhir Hari" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 outline-none">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label>
+                <input type="text" id="keluar-ket" placeholder="Contoh: Opname Harian" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
               </div>
-              <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+              <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
                 Simpan Stok Akhir
               </button>
             </form>
           </div>
-
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
               <h3 class="text-base font-bold text-slate-800">Riwayat Barang Keluar</h3>
@@ -578,7 +448,7 @@
               <table class="w-full text-sm text-left">
                 <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                   <tr>
-                    <th class="px-4 py-3">Tanggal</th>
+                    <th class="px-4 py-3">Tgl</th>
                     <th class="px-4 py-3">Kode</th>
                     <th class="px-4 py-3">Nama Barang</th>
                     <th class="px-4 py-3 text-center">Jumlah</th>
@@ -592,657 +462,123 @@
         </div>
       </section>
 
-      <!-- TAB 5: FOOD COST (KHUSUS MANAGER STORE) -->
+      <!-- TAB 5: FOOD COST (KHUSUS MANAGER) -->
       <section id="tab-foodcost" class="tab-content hidden fade-in space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-calculator text-amber-500"></i> Food Cost & Recipe Costing
-            </h1>
-            <p class="text-sm text-slate-500">Hitung HPP (Harga Pokok Penjualan), margin, dan persentase Food Cost menu Anda</p>
-          </div>
-          <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-slate-900 text-amber-400 text-xs font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-crown text-[10px]"></i> Khusus Manager Store
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Form Kalkulator Food Cost -->
-          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Menu / Resep *</label>
-                <input type="text" id="fc-nama-menu" placeholder="Contoh: Es Kopi Susu Gula Aren" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Divisi</label>
-                <select id="fc-divisi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-                  <option value="BAR">BAR</option>
-                  <option value="KITCHEN">KITCHEN</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Daftar Bahan Baku -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Komposisi Bahan Baku</label>
-                <button type="button" onclick="fcAddIngredientRow()" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-                  <i class="fa-solid fa-plus"></i> Tambah Bahan
-                </button>
-              </div>
-              <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                <table class="w-full text-xs text-left">
-                  <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                    <tr>
-                      <th class="px-3 py-2">Nama Bahan</th>
-                      <th class="px-2 py-2 w-20 text-center">Qty</th>
-                      <th class="px-2 py-2 w-20 text-center">Satuan</th>
-                      <th class="px-2 py-2 w-32 text-right">Harga/Satuan (Rp)</th>
-                      <th class="px-3 py-2 w-28 text-right">Subtotal (Rp)</th>
-                      <th class="px-2 py-2 w-10 text-center"></th>
-                    </tr>
-                  </thead>
-                  <tbody id="fc-ingredients-body" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Jual Menu (Rp) *</label>
-                <input type="number" id="fc-harga-jual" min="0" value="0" oninput="fcCalculate()" placeholder="Contoh: 25000" class="w-full px-3 py-2 text-sm font-bold text-slate-800 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Target Food Cost (%)</label>
-                <input type="number" id="fc-target-pct" min="1" max="100" value="30" oninput="fcCalculate()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-              </div>
-            </div>
-
-            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
-              <button type="button" onclick="fcResetForm()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Reset</button>
-              <button type="button" onclick="fcSaveRecipe()" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl flex items-center gap-2 transition">
-                <i class="fa-solid fa-floppy-disk"></i> Simpan Resep
-              </button>
-            </div>
-          </div>
-
-          <!-- Ringkasan Hasil Perhitungan -->
-          <div class="space-y-4">
-            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg space-y-4">
-              <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wide flex items-center gap-2">
-                <i class="fa-solid fa-chart-simple"></i> Ringkasan Costing
-              </h3>
-              <div class="space-y-3 text-sm">
-                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                  <span class="text-slate-400">Total HPP (Cost)</span>
-                  <span id="fc-res-hpp" class="font-bold text-white">Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                  <span class="text-slate-400">Harga Jual</span>
-                  <span id="fc-res-jual" class="font-bold text-emerald-400">Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                  <span class="text-slate-400">Gross Profit (Margin)</span>
-                  <span id="fc-res-profit" class="font-bold text-indigo-300">Rp 0</span>
-                </div>
-                <div class="pt-1">
-                  <div class="flex justify-between items-center mb-1">
-                    <span class="text-xs text-slate-400">Persentase Food Cost</span>
-                    <span id="fc-res-status" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300">-</span>
-                  </div>
-                  <p id="fc-res-pct" class="text-3xl font-extrabold text-white">0%</p>
-                </div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
-                Rekomendasi Harga Jual (berdasarkan target):
-                <p id="fc-res-rekomendasi" class="text-base font-bold text-amber-400 mt-0.5">Rp 0</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tabel Daftar Resep Tersimpan -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-base font-bold text-slate-800">Daftar Resep & Food Cost Tersimpan</h3>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="fcSyncFromSheet()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-cloud-arrow-down"></i> Tarik dari Sheet
-              </button>
-              <span id="fc-saved-count" class="text-xs font-semibold text-slate-500">0 Resep</span>
-            </div>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                <tr>
-                  <th class="px-4 py-3">Menu</th>
-                  <th class="px-4 py-3 text-center">Divisi</th>
-                  <th class="px-4 py-3 text-right">HPP (Cost)</th>
-                  <th class="px-4 py-3 text-right">Harga Jual</th>
-                  <th class="px-4 py-3 text-right">Margin</th>
-                  <th class="px-4 py-3 text-center">Food Cost %</th>
-                  <th class="px-4 py-3 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="fc-saved-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+        <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-amber-500"></i> Food Cost & Recipe Costing
+        </h1>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-sm text-slate-600">Gunakan tab ini untuk menghitung HPP dan persentase Food Cost menu (khusus Manager Store).</p>
         </div>
       </section>
 
-      <!-- TAB 6: WIP / PREP (KHUSUS MANAGER STORE) -->
+      <!-- TAB 6: WIP / PREP (KHUSUS MANAGER) -->
       <section id="tab-wip" class="tab-content hidden fade-in space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-flask text-cyan-600"></i> WIP / Prep (Bahan Setengah Jadi)
-            </h1>
-            <p class="text-sm text-slate-500">Hitung HPP per batch (misal: Simple Syrup, Base Sauce) dan masukkan otomatis ke Daftar Barang</p>
-          </div>
-          <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-slate-900 text-cyan-400 text-xs font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-crown text-[10px]"></i> Khusus Manager Store
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Form WIP -->
-          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Kode WIP *</label>
-                <input type="text" id="wip-kode" placeholder="WIP-001" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none uppercase">
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama WIP / Prep *</label>
-                <input type="text" id="wip-nama" placeholder="Contoh: Simple Syrup" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Divisi</label>
-                <select id="wip-divisi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none bg-white">
-                  <option value="BAR">BAR</option>
-                  <option value="KITCHEN">KITCHEN</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Komposisi Bahan Baku WIP -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Komposisi Bahan Baku</label>
-                <button type="button" onclick="wipAddIngredientRow()" class="px-3 py-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-                  <i class="fa-solid fa-plus"></i> Tambah Bahan
-                </button>
-              </div>
-              <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                <table class="w-full text-xs text-left">
-                  <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                    <tr>
-                      <th class="px-3 py-2">Nama Bahan</th>
-                      <th class="px-2 py-2 w-20 text-center">Qty</th>
-                      <th class="px-2 py-2 w-20 text-center">Satuan</th>
-                      <th class="px-2 py-2 w-32 text-right">Harga/Satuan (Rp)</th>
-                      <th class="px-3 py-2 w-28 text-right">Subtotal (Rp)</th>
-                      <th class="px-2 py-2 w-10 text-center"></th>
-                    </tr>
-                  </thead>
-                  <tbody id="wip-ingredients-body" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Hasil Batch (Total Yield) *</label>
-                <input type="number" id="wip-yield-qty" min="0.01" step="any" value="1" oninput="wipCalculate()" placeholder="Contoh: 1000" class="w-full px-3 py-2 text-sm font-bold text-slate-800 border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Satuan Hasil *</label>
-                <input type="text" id="wip-yield-satuan" value="ml" placeholder="ml / gr / porsi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none">
-              </div>
-            </div>
-
-            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
-              <button type="button" onclick="wipResetForm()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Reset</button>
-              <button type="button" onclick="wipSave()" class="px-5 py-2 text-sm font-semibold text-white bg-cyan-600 hover:bg-cyan-700 rounded-xl flex items-center gap-2 transition">
-                <i class="fa-solid fa-floppy-disk"></i> Simpan WIP &amp; Masuk Daftar Barang
-              </button>
-            </div>
-          </div>
-
-          <!-- Ringkasan Costing WIP -->
-          <div class="space-y-4">
-            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg space-y-4">
-              <h3 class="text-sm font-bold text-cyan-400 uppercase tracking-wide flex items-center gap-2">
-                <i class="fa-solid fa-flask"></i> Ringkasan HPP WIP
-              </h3>
-              <div class="space-y-3 text-sm">
-                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                  <span class="text-slate-400">Total HPP Batch</span>
-                  <span id="wip-res-hpp" class="font-bold text-white">Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                  <span class="text-slate-400">Hasil Batch</span>
-                  <span id="wip-res-yield" class="font-bold text-cyan-300">1 ml</span>
-                </div>
-                <div class="pt-1">
-                  <span class="text-xs text-slate-400">HPP per Satuan WIP</span>
-                  <p id="wip-res-unit-cost" class="text-3xl font-extrabold text-cyan-400 mt-1">Rp 0</p>
-                </div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
-                Saat disimpan, item WIP otomatis masuk/diperbarui di <strong>Daftar Barang</strong> dengan kategori <strong>WIP</strong> dan langsung bisa dipilih di tab <strong>Food Cost</strong>.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Daftar WIP Tersimpan -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-base font-bold text-slate-800">Daftar WIP / Prep Tersimpan</h3>
-            <span id="wip-saved-count" class="text-xs font-semibold text-slate-500">0 WIP</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                <tr>
-                  <th class="px-4 py-3">Kode</th>
-                  <th class="px-4 py-3">Nama WIP</th>
-                  <th class="px-4 py-3 text-center">Divisi</th>
-                  <th class="px-4 py-3 text-right">Total HPP Batch</th>
-                  <th class="px-4 py-3 text-center">Hasil Batch</th>
-                  <th class="px-4 py-3 text-right text-cyan-700">HPP / Satuan</th>
-                  <th class="px-4 py-3 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="wip-saved-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+        <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-flask text-cyan-600"></i> WIP / Prep (Bahan Setengah Jadi)
+        </h1>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-sm text-slate-600">Gunakan tab ini untuk mengelola bahan setengah jadi (khusus Manager Store).</p>
         </div>
       </section>
     </main>
   </div>
 
   <!-- MODAL TAMBAH BARANG -->
-  <div id="modal-barang" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden fade-in">
-      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+  <div id="modal-barang" class="fixed inset-0 bg-slate-900/50 z-40 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+      <div class="flex justify-between items-center mb-4">
         <h3 class="text-lg font-bold text-slate-800">Tambah Barang Baru</h3>
-        <button onclick="closeModalBarang()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
+        <button onclick="closeModalBarang()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <form onsubmit="submitBarangBaru(event)" class="p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Barang *</label>
-            <input type="text" id="brg-kode" required placeholder="BRG-004" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none uppercase">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori *</label>
-            <input type="text" id="brg-kategori" required placeholder="ATK / Elektronik" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
+      <form onsubmit="submitBarangBaru(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <input type="text" id="brg-kode" required placeholder="Kode (BRG-01)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl uppercase">
+          <input type="text" id="brg-kategori" required placeholder="Kategori" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang *</label>
-          <input type="text" id="brg-nama" required placeholder="Contoh: Kertas A4 80gr" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+        <input type="text" id="brg-nama" required placeholder="Nama Barang" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+        <div class="grid grid-cols-3 gap-3">
+          <input type="number" id="brg-stok" min="0" value="0" required placeholder="Awal" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          <input type="number" id="brg-min-stok" min="0" value="10" required placeholder="Min" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          <input type="text" id="brg-satuan" required placeholder="Satuan" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Stok Awal *</label>
-            <input type="number" id="brg-stok" min="0" value="0" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Min Stok *</label>
-            <input type="number" id="brg-min-stok" min="0" value="10" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Satuan *</label>
-            <input type="text" id="brg-satuan" required placeholder="Pcs / Rim / Box" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Beli / Satuan (Rp)</label>
-          <input type="number" id="brg-harga-beli" min="0" value="0" placeholder="Contoh: 18000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Isi / Hasil per Item</label>
-            <input type="number" id="brg-isi-item" min="0" step="any" value="0" placeholder="Contoh: 1000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Yield Bersih (%)</label>
-            <input type="number" id="brg-yield-persen" min="0" max="100" step="any" value="100" placeholder="100" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
-          </div>
-        </div>
-        <div id="brg-divisi-wrapper" class="hidden">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Divisi *</label>
-          <select id="brg-divisi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-            <option value="BAR">BAR</option>
-            <option value="KITCHEN">KITCHEN</option>
-            <option value="BOTH">BAR &amp; KITCHEN (Kedua Divisi)</option>
-          </select>
-        </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeModalBarang()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Simpan Barang</button>
+        <select id="brg-divisi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+          <option value="BAR">BAR</option>
+          <option value="KITCHEN">KITCHEN</option>
+          <option value="BOTH">BAR & KITCHEN</option>
+        </select>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModalBarang()" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Batal</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL EDIT BARANG / STOK -->
-  <div id="modal-edit-stok" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden fade-in my-auto">
-      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
-        <div>
-          <h3 id="edit-modal-title" class="text-base font-bold text-slate-800">Edit Stok Barang</h3>
-          <p id="edit-nama-label" class="text-xs text-slate-500 mt-0.5">-</p>
-        </div>
-        <button onclick="closeModalEditStok()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
+  <!-- MODAL SETTING PASSWORD MANAGER -->
+  <div id="modal-manager-password" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-base font-bold text-slate-800">Setting Password Manager</h3>
+        <button onclick="closeModalManagerPasswordSetting()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <form onsubmit="submitEditStok(event)" class="p-6 space-y-4 overflow-y-auto">
-        <input type="hidden" id="edit-kode">
-
-        <!-- Ringkasan & Input Stok (Tampil untuk Semua Role) -->
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-          <span id="edit-stok-awal-label" class="text-xs font-semibold text-slate-600">Stok Awal: 0</span>
-          <span class="text-[11px] text-slate-400">Keluar dihitung otomatis</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-emerald-600 mb-1">Total Barang Masuk</label>
-            <input type="number" id="edit-masuk" min="0" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-indigo-600 mb-1">Stok Akhir</label>
-            <input type="number" id="edit-stok-akhir" min="0" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-        </div>
-
-        <!-- Kolom lengkap khusus Manager Store -->
-        <div id="edit-manager-fields" class="hidden space-y-3 pt-2 border-t border-slate-100">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang</label>
-              <input type="text" id="edit-nama" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
-              <input type="text" id="edit-kategori" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Stok Awal</label>
-              <input type="number" id="edit-stok-awal" min="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Min Stok</label>
-              <input type="number" id="edit-min-stok" min="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Satuan</label>
-              <input type="text" id="edit-satuan" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Beli / Satuan (Rp)</label>
-              <input type="number" id="edit-harga-beli" min="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Divisi</label>
-              <select id="edit-divisi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-                <option value="BAR">BAR</option>
-                <option value="KITCHEN">KITCHEN</option>
-                <option value="BOTH">BAR &amp; KITCHEN (Kedua Divisi)</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Isi / Hasil</label>
-              <input type="number" id="edit-isi-item" min="0" step="any" oninput="hitungTerbuangModal()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Yield Bersih (%)</label>
-              <input type="number" id="edit-yield-persen" min="0" max="100" step="any" oninput="hitungTerbuangModal()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-rose-600 mb-1">Item Terbuang (%)</label>
-              <input type="text" id="edit-item-terbuang" readonly class="w-full px-3 py-2 text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl outline-none">
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeModalEditStok()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Simpan Perubahan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL PILIH ITEM KIRIM WHATSAPP -->
-  <div id="modal-wa-order" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden fade-in">
-      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-        <div class="flex items-center gap-2">
-          <i class="fa-brands fa-whatsapp text-emerald-600 text-xl"></i>
-          <h3 class="text-base font-bold text-slate-800">Pilih Barang Stock Order</h3>
-        </div>
-        <button onclick="closeModalWA()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
-      </div>
-      <div class="p-6 space-y-4">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-slate-500">Centang barang yang ingin dikirim:</span>
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="toggleAllWAItems(true)" class="font-semibold text-indigo-600 hover:underline">Pilih Semua</button>
-            <button type="button" onclick="toggleAllWAItems(false)" class="font-semibold text-slate-500 hover:underline">Hapus Semua</button>
-          </div>
-        </div>
-        <div id="wa-item-list" class="max-h-60 overflow-y-auto space-y-2 pr-1"></div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeModalWA()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-          <button type="button" onclick="prosesKirimWA()" class="px-5 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-2 transition">
-            <i class="fa-brands fa-whatsapp"></i> Kirim ke WhatsApp
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL SETTING PASSWORD MANAGER STORE -->
-  <div id="modal-manager-password" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden fade-in">
-      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-key text-amber-500 text-lg"></i>
-          <h3 class="text-base font-bold text-slate-800">Setting Password Manager</h3>
-        </div>
-        <button onclick="closeModalManagerPasswordSetting()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
-      </div>
-      <form onsubmit="submitUpdateManagerPassword(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Password Lama *</label>
-          <input type="password" id="mgr-old-pass" required placeholder="Masukkan password lama..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru *</label>
-          <input type="password" id="mgr-new-pass" required minlength="4" placeholder="Minimal 4 karakter..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Konfirmasi Password Baru *</label>
-          <input type="password" id="mgr-confirm-pass" required minlength="4" placeholder="Ulangi password baru..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div class="pt-1 flex justify-end gap-2">
-          <button type="button" onclick="closeModalManagerPasswordSetting()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition">Simpan Password</button>
+      <form onsubmit="submitUpdateManagerPassword(event)" class="space-y-3">
+        <input type="password" id="mgr-old-pass" required placeholder="Password lama..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+        <input type="password" id="mgr-new-pass" required minlength="4" placeholder="Password baru..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+        <input type="password" id="mgr-confirm-pass" required minlength="4" placeholder="Konfirmasi password baru..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModalManagerPasswordSetting()" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Batal</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-slate-900 rounded-xl">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    // State Global
     let appState = { barang: [], transaksi: [], summary: {} };
     let inventoryChart = null;
     let activeDivisi = 'BAR';
     let MIN_STOCK_THRESHOLD = 10;
-    let activeMobileDash = 'chart';
+    let showAllRiwayat = { MASUK: false, KELUAR: false };
+    const RIWAYAT_LIMIT = 10;
+    const HIDDEN_STORAGE_KEY = 'hiddenBarangKodes_v1';
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxK0dY-FSM3_CMp1PToLmB5_AIRoJQ7-REJqDO56E_F65d80HHKr_XVb6KuFIDOmAGtzg/exec';
     const USE_API = Boolean(GAS_API_URL && GAS_API_URL.startsWith('https://script.google.com/'));
 
-    async function callGAS(action, payload = {}, method = 'POST') {
-      const parseResponse = async (res) => {
-        const rawText = await res.text();
-        try {
-          return JSON.parse(rawText);
-        } catch (err) {
-          throw new Error(`Respons bukan JSON (status ${res.status}): ${rawText.slice(0, 140)}`);
-        }
-      };
+    function getHiddenBarangSet() {
+      try {
+        const raw = localStorage.getItem(HIDDEN_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.map(k => String(k).toUpperCase()) : []);
+      } catch (e) { return new Set(); }
+    }
 
+    function isBarangHidden(kode) {
+      return getHiddenBarangSet().has(String(kode || '').toUpperCase());
+    }
+
+    function toggleHideBarang(kode) {
+      if (activeDivisi !== 'ALL') return showToast('Hanya Manager Store yang dapat menyembunyikan barang.', 'error');
+      const key = String(kode || '').toUpperCase();
+      const set = getHiddenBarangSet();
+      if (set.has(key)) { set.delete(key); showToast(`Barang ${key} ditampilkan kembali.`); }
+      else { set.add(key); showToast(`Barang ${key} disembunyikan dari BAR & KITCHEN.`); }
+      try { localStorage.setItem(HIDDEN_STORAGE_KEY, JSON.stringify([...set])); } catch (e) {}
+      renderAll();
+    }
+
+    async function callGAS(action, payload = {}, method = 'POST') {
       if (method === 'GET') {
         const params = new URLSearchParams({ action, ...payload, _ts: Date.now() });
-        const res = await fetch(`${GAS_API_URL}?${params.toString()}`, {
-          method: 'GET',
-          redirect: 'follow',
-          cache: 'no-store'
-        });
-        return await parseResponse(res);
+        const res = await fetch(`${GAS_API_URL}?${params.toString()}`, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+        return JSON.parse(await res.text());
       }
-
       const res = await fetch(GAS_API_URL, {
-        method: 'POST',
-        redirect: 'follow',
+        method: 'POST', redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, payload })
       });
-      return await parseResponse(res);
-    }
-
-    // Data Mock untuk Mode Preview (jika URL API kosong)
-    let mockBarang = [
-      { kode: 'BAR-001', nama: 'Biji Kopi Espresso', kategori: 'Bahan Kopi', stokAwal: 50, totalMasuk: 10, totalKeluar: 15, stokAkhir: 45, satuan: 'Kg', minStock: 10, divisi: 'BAR', hargaBeli: 180000 },
-      { kode: 'BAR-002', nama: 'Susu UHT Full Cream', kategori: 'Dairy', stokAwal: 40, totalMasuk: 5, totalKeluar: 38, stokAkhir: 7, satuan: 'Liter', minStock: 15, divisi: 'BAR', hargaBeli: 20000 },
-      { kode: 'KTC-001', nama: 'Minyak Goreng', kategori: 'Bahan Masak', stokAwal: 30, totalMasuk: 10, totalKeluar: 20, stokAkhir: 20, satuan: 'Liter', minStock: 10, divisi: 'KITCHEN', hargaBeli: 18000 },
-      { kode: 'KTC-002', nama: 'Tepung Terigu', kategori: 'Bahan Masak', stokAwal: 25, totalMasuk: 5, totalKeluar: 26, stokAkhir: 4, satuan: 'Kg', minStock: 8, divisi: 'KITCHEN', hargaBeli: 12000 }
-    ];
-    let mockTransaksi = [
-      { id: 'IN-001', tanggal: '2026-12-28', jenis: 'MASUK', kodeBarang: 'BAR-001', namaBarang: 'Biji Kopi Espresso', jumlah: 10, keterangan: 'Supplier A', divisi: 'BAR' },
-      { id: 'OUT-001', tanggal: '2026-12-29', jenis: 'KELUAR', kodeBarang: 'BAR-002', namaBarang: 'Susu UHT Full Cream', jumlah: 12, keterangan: 'Opname Harian', divisi: 'BAR' },
-      { id: 'IN-002', tanggal: '2026-12-28', jenis: 'MASUK', kodeBarang: 'KTC-001', namaBarang: 'Minyak Goreng', jumlah: 10, keterangan: 'Supplier B', divisi: 'KITCHEN' }
-    ];
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const today = new Date().toISOString().split('T')[0];
-      const mTgl = document.getElementById('masuk-tanggal');
-      const kTgl = document.getElementById('keluar-tanggal');
-      if (mTgl) mTgl.value = today;
-      if (kTgl) kTgl.value = today;
-      initAnimations();
-    });
-
-    let lenisInstance = null;
-
-    function initAnimations() {
-      // 1. Inisialisasi Lenis smooth scroll
-      if (typeof Lenis !== 'undefined') {
-        lenisInstance = new Lenis({
-          duration: 1.05,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-          smoothTouch: false
-        });
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-          gsap.registerPlugin(ScrollTrigger);
-          lenisInstance.on('scroll', ScrollTrigger.update);
-          gsap.ticker.add((time) => {
-            lenisInstance.raf(time * 1000);
-          });
-          gsap.ticker.lagSmoothing(0);
-        } else {
-          function raf(time) {
-            lenisInstance.raf(time);
-            requestAnimationFrame(raf);
-          }
-          requestAnimationFrame(raf);
-        }
-      }
-
-      // 2. Tandai card agar punya animasi hover halus & scroll entrance
-      if (typeof gsap !== 'undefined') {
-        const cardSelector = '.dash-card, #manager-dashboard-panel > div > div, #divisi-screen button.group, #tab-barang .bg-white, #tab-masuk .bg-white, #tab-keluar .bg-white, #tab-foodcost .bg-white, #tab-wip .bg-white';
-        document.querySelectorAll(cardSelector).forEach((el) => {
-          el.classList.add('anim-card');
-        });
-
-        // Animasi masuk layar pilih divisi
-        gsap.from('#divisi-screen > div', {
-          opacity: 0,
-          y: 28,
-          scale: 0.96,
-          duration: 0.65,
-          ease: 'power3.out'
-        });
-
-        // ScrollTrigger untuk card yang terlihat saat di-scroll
-        if (typeof ScrollTrigger !== 'undefined') {
-          document.querySelectorAll('.dash-card').forEach((card) => {
-            gsap.fromTo(
-              card,
-              { opacity: 0, y: 24 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.55,
-                ease: 'power2.out',
-                clearProps: 'opacity,transform',
-                scrollTrigger: {
-                  trigger: card,
-                  start: 'top 98%',
-                  once: true
-                }
-              }
-            );
-          });
-        }
-      }
-    }
-
-    function animateTabCards(tabName) {
-      if (typeof gsap === 'undefined') return;
-      const section = document.getElementById('tab-' + tabName);
-      if (!section) return;
-      const cards = section.querySelectorAll('.anim-card:not(.hidden)');
-      if (!cards.length) return;
-      gsap.set(cards, { opacity: 1, y: 0 });
-      gsap.fromTo(
-        cards,
-        { opacity: 0.2, y: 14 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.35,
-          stagger: 0.04,
-          ease: 'power2.out',
-          clearProps: 'opacity,transform',
-          overwrite: 'auto'
-        }
-      );
-      if (typeof ScrollTrigger !== 'undefined') {
-        ScrollTrigger.refresh();
-      }
+      return JSON.parse(await res.text());
     }
 
     function showLoader(text = 'Memproses data...') {
@@ -1251,378 +587,151 @@
       if (loaderText) loaderText.innerText = text;
       if (loader) loader.style.display = 'flex';
     }
-
     function hideLoader() {
       const loader = document.getElementById('loader');
       if (loader) loader.style.display = 'none';
     }
-
     function showToast(message, type = 'success') {
       const toast = document.getElementById('toast');
       const icon = document.getElementById('toast-icon');
       const msg = document.getElementById('toast-message');
-
       msg.innerText = message;
-      toast.className = 'fixed top-5 right-5 z-50 max-w-sm w-full bg-white border-l-4 rounded-lg shadow-lg p-4 flex items-center gap-3 fade-in';
-      if (type === 'success') {
-        toast.classList.add('border-emerald-500');
-        icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>';
-      } else {
-        toast.classList.add('border-rose-500');
-        icon.innerHTML = '<i class="fa-solid fa-circle-exclamation text-rose-500 text-lg"></i>';
-      }
-
+      toast.className = 'fixed top-5 right-5 z-50 max-w-sm w-full bg-white border-l-4 rounded-lg shadow-lg p-4 flex items-center gap-3 fade-in ' + (type === 'success' ? 'border-emerald-500' : 'border-rose-500');
+      icon.innerHTML = type === 'success' ? '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>' : '<i class="fa-solid fa-circle-exclamation text-rose-500 text-lg"></i>';
       toast.classList.remove('hidden');
       setTimeout(() => toast.classList.add('hidden'), 3500);
     }
 
-    function selectDivisiAwal(divisi) {
-      activeDivisi = divisi;
-      const isManager = (divisi === 'ALL');
-      document.getElementById('active-divisi-label').innerText = isManager ? 'Manager Store (Semua)' : 'Divisi: ' + activeDivisi;
-      document.getElementById('divisi-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-
-      const mgrPanel = document.getElementById('manager-dashboard-panel');
-      const mgrBadge = document.getElementById('manager-badge');
-      const navMgrSet = document.getElementById('nav-btn-manager-settings');
-      const navMasuk = document.getElementById('nav-btn-masuk');
-      const navKeluar = document.getElementById('nav-btn-keluar');
-      const mobileNavMasuk = document.getElementById('mobile-nav-btn-masuk');
-      const mobileNavKeluar = document.getElementById('mobile-nav-btn-keluar');
-      const navFc = document.getElementById('nav-btn-foodcost');
-      const mobileNavFc = document.getElementById('mobile-nav-btn-foodcost');
-      const navWip = document.getElementById('nav-btn-wip');
-      const mobileNavWip = document.getElementById('mobile-nav-btn-wip');
-      const dashTitle = document.getElementById('dashboard-title');
-      const dashSub = document.getElementById('dashboard-subtitle');
-      if (isManager) {
-        if (mgrPanel) mgrPanel.classList.remove('hidden');
-        if (mgrBadge) mgrBadge.classList.remove('hidden');
-        if (navMgrSet) navMgrSet.classList.remove('hidden');
-        if (navMasuk) navMasuk.classList.add('hidden');
-        if (navKeluar) navKeluar.classList.add('hidden');
-        if (mobileNavMasuk) mobileNavMasuk.classList.add('hidden');
-        if (mobileNavKeluar) mobileNavKeluar.classList.add('hidden');
-        if (navFc) navFc.classList.remove('hidden');
-        if (mobileNavFc) mobileNavFc.classList.remove('hidden');
-        if (navWip) navWip.classList.remove('hidden');
-        if (mobileNavWip) mobileNavWip.classList.remove('hidden');
-        if (dashTitle) dashTitle.innerText = 'Executive Dashboard';
-        if (dashSub) dashSub.innerText = 'Pantauan menyeluruh stok & aktivitas seluruh divisi';
-        fcInitIfNeeded();
-        wipInitIfNeeded();
-      } else {
-        if (mgrPanel) mgrPanel.classList.add('hidden');
-        if (mgrBadge) mgrBadge.classList.add('hidden');
-        if (navMgrSet) navMgrSet.classList.add('hidden');
-        if (navMasuk) navMasuk.classList.remove('hidden');
-        if (navKeluar) navKeluar.classList.remove('hidden');
-        if (mobileNavMasuk) mobileNavMasuk.classList.remove('hidden');
-        if (mobileNavKeluar) mobileNavKeluar.classList.remove('hidden');
-        if (navFc) navFc.classList.add('hidden');
-        if (mobileNavFc) mobileNavFc.classList.add('hidden');
-        if (navWip) navWip.classList.add('hidden');
-        if (mobileNavWip) mobileNavWip.classList.add('hidden');
-        if (dashTitle) dashTitle.innerText = 'Dashboard';
-        if (dashSub) dashSub.innerText = 'Ringkasan pergerakan stok dan peringatan barang menipis';
+    function formatTanggalRingkas(val) {
+      if (!val) return '-';
+      const s = String(val).trim();
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[3]}/${iso[2]}/${iso[1].slice(2)}`;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getFullYear()).slice(2)}`;
       }
-
-      switchTab('dashboard');
-      refreshData();
-    }
-
-    function openModalManagerLogin() {
-      const input = document.getElementById('manager-password-input');
-      if (input) input.value = '';
-      document.getElementById('modal-manager-login')?.classList.remove('hidden');
-      setTimeout(() => input?.focus(), 100);
-    }
-
-    function closeModalManagerLogin() {
-      document.getElementById('modal-manager-login')?.classList.add('hidden');
+      return s.slice(0, 10);
     }
 
     function getLocalManagerPassword() {
-      try {
-        return localStorage.getItem('managerPassword_v1') || 'admin123';
-      } catch (e) {
-        return 'admin123';
-      }
+      try { return localStorage.getItem('managerPassword_v1') || 'admin123'; } catch (e) { return 'admin123'; }
     }
-
-    function openModalManagerPasswordSetting() {
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-      setVal('mgr-old-pass', '');
-      setVal('mgr-new-pass', '');
-      setVal('mgr-confirm-pass', '');
-      document.getElementById('modal-manager-password')?.classList.remove('hidden');
+    function openModalManagerLogin() {
+      document.getElementById('manager-password-input').value = '';
+      document.getElementById('modal-manager-login').classList.remove('hidden');
     }
-
-    function closeModalManagerPasswordSetting() {
-      document.getElementById('modal-manager-password')?.classList.add('hidden');
+    function closeModalManagerLogin() {
+      document.getElementById('modal-manager-login').classList.add('hidden');
     }
-
+    function submitManagerLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('manager-password-input').value.trim();
+      const localPass = getLocalManagerPassword();
+      showLoader('Memverifikasi akses Manager...');
+      callGAS('verifyManagerPassword', { password: pass })
+        .then(res => {
+          hideLoader();
+          if (res && res.success) { closeModalManagerLogin(); selectDivisiAwal('ALL'); }
+          else if (pass === localPass) { closeModalManagerLogin(); selectDivisiAwal('ALL'); }
+          else showToast((res && res.message) || 'Password salah!', 'error');
+        })
+        .catch(() => {
+          hideLoader();
+          if (pass === localPass) { closeModalManagerLogin(); selectDivisiAwal('ALL'); }
+          else showToast('Password salah!', 'error');
+        });
+    }
+    function openModalManagerPasswordSetting() { document.getElementById('modal-manager-password').classList.remove('hidden'); }
+    function closeModalManagerPasswordSetting() { document.getElementById('modal-manager-password').classList.add('hidden'); }
     function submitUpdateManagerPassword(e) {
       e.preventDefault();
-      const oldPass = (document.getElementById('mgr-old-pass')?.value || '').trim();
-      const newPass = (document.getElementById('mgr-new-pass')?.value || '').trim();
-      const confirmPass = (document.getElementById('mgr-confirm-pass')?.value || '').trim();
-
-      if (newPass.length < 4) {
-        showToast('Password baru minimal 4 karakter!', 'error');
-        return;
-      }
-      if (newPass !== confirmPass) {
-        showToast('Konfirmasi password baru tidak cocok!', 'error');
-        return;
-      }
-
-      if (!USE_API) {
-        if (oldPass !== getLocalManagerPassword()) {
-          showToast('Password lama salah!', 'error');
-          return;
-        }
-        try { localStorage.setItem('managerPassword_v1', newPass); } catch (err) {}
-        closeModalManagerPasswordSetting();
-        showToast('Password Manager Store berhasil diperbarui!');
-        return;
-      }
-
-      showLoader('Menyimpan password baru...');
+      const oldPass = document.getElementById('mgr-old-pass').value.trim();
+      const newPass = document.getElementById('mgr-new-pass').value.trim();
+      const conf = document.getElementById('mgr-confirm-pass').value.trim();
+      if (newPass !== conf) return showToast('Konfirmasi password tidak cocok!', 'error');
+      showLoader('Menyimpan password...');
       callGAS('updateManagerPassword', { oldPassword: oldPass, newPassword: newPass })
         .then(res => {
           hideLoader();
           if (res && res.success) {
             try { localStorage.setItem('managerPassword_v1', newPass); } catch (err) {}
             closeModalManagerPasswordSetting();
-            showToast(res.message || 'Password Manager Store berhasil diperbarui!');
-          } else {
-            showToast((res && res.message) || 'Gagal memperbarui password', 'error');
-          }
+            showToast('Password diperbarui!');
+          } else showToast((res && res.message) || 'Gagal memperbarui password', 'error');
         })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
+        .catch(err => { hideLoader(); showToast('Error: ' + err.message, 'error'); });
     }
 
-    function submitManagerLogin(e) {
-      e.preventDefault();
-      const pass = document.getElementById('manager-password-input').value.trim();
-      showLoader('Memverifikasi akses Manager...');
-      const localPass = getLocalManagerPassword();
+    function selectDivisiAwal(divisi) {
+      activeDivisi = divisi;
+      const isManager = divisi === 'ALL';
+      document.getElementById('active-divisi-label').innerText = isManager ? 'Manager Store (Semua)' : 'Divisi: ' + activeDivisi;
+      document.getElementById('divisi-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
 
-      if (!USE_API) {
-        setTimeout(() => {
-          hideLoader();
-          if (pass === localPass) {
-            closeModalManagerLogin();
-            showToast('Berhasil login sebagai Manager Store!');
-            selectDivisiAwal('ALL');
-          } else {
-            showToast('Password Manager Store salah!', 'error');
-          }
-        }, 300);
-        return;
+      document.getElementById('manager-dashboard-panel').classList.toggle('hidden', !isManager);
+      document.getElementById('manager-badge').classList.toggle('hidden', !isManager);
+      document.getElementById('nav-btn-manager-settings').classList.toggle('hidden', !isManager);
+      document.getElementById('nav-btn-foodcost').classList.toggle('hidden', !isManager);
+      document.getElementById('nav-btn-wip').classList.toggle('hidden', !isManager);
+      document.getElementById('mobile-nav-btn-foodcost').classList.toggle('hidden', !isManager);
+      document.getElementById('mobile-nav-btn-wip').classList.toggle('hidden', !isManager);
+
+      const wrapHidden = document.getElementById('wrap-show-hidden');
+      if (wrapHidden) {
+        wrapHidden.classList.toggle('hidden', !isManager);
+        wrapHidden.classList.toggle('flex', isManager);
       }
 
-      callGAS('verifyManagerPassword', { password: pass })
-        .then(res => {
-          hideLoader();
-          if (res && res.success) {
-            closeModalManagerLogin();
-            showToast('Berhasil login sebagai Manager Store!');
-            selectDivisiAwal('ALL');
-          } else if (pass === localPass) {
-            closeModalManagerLogin();
-            showToast('Login Manager Store berhasil (mode lokal).');
-            selectDivisiAwal('ALL');
-          } else {
-            showToast((res && res.message) || 'Password salah!', 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          if (pass === localPass) {
-            closeModalManagerLogin();
-            showToast('API tidak merespons, masuk Manager Store (lokal).');
-            selectDivisiAwal('ALL');
-          } else {
-            showToast('Error koneksi GAS: ' + err.message, 'error');
-          }
-        });
+      document.getElementById('nav-btn-masuk').classList.toggle('hidden', isManager);
+      document.getElementById('nav-btn-keluar').classList.toggle('hidden', isManager);
+      document.getElementById('mobile-nav-btn-masuk').classList.toggle('hidden', isManager);
+      document.getElementById('mobile-nav-btn-keluar').classList.toggle('hidden', isManager);
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('masuk-tanggal').value = today;
+      document.getElementById('keluar-tanggal').value = today;
+
+      switchTab('dashboard');
+      refreshData();
     }
 
     function kembaliPilihDivisi() {
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('divisi-screen').classList.remove('hidden');
-      const nav = document.getElementById('nav-menu');
-      if (window.innerWidth < 768 && nav) nav.classList.add('hidden');
     }
 
     function switchTab(tabName) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById('tab-' + tabName);
-      if (target) target.classList.remove('hidden');
-
+      document.getElementById('tab-' + tabName)?.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('bg-indigo-600', 'text-white');
-          btn.classList.remove('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
-        } else {
-          btn.classList.remove('bg-indigo-600', 'text-white');
-          btn.classList.add('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
-        }
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-indigo-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-400', !active);
       });
-
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('text-indigo-600', 'bg-indigo-50');
-          btn.classList.remove('text-slate-500');
-        } else {
-          btn.classList.remove('text-indigo-600', 'bg-indigo-50');
-          btn.classList.add('text-slate-500');
-        }
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('bg-indigo-50', active);
+        btn.classList.toggle('text-slate-500', !active);
       });
-
-      const nav = document.getElementById('nav-menu');
-      if (window.innerWidth < 768 && nav) nav.classList.add('hidden');
-      if (lenisInstance) {
-        lenisInstance.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      animateTabCards(tabName);
-    }
-
-    function getMockSummary(barangList) {
-      return {
-        totalJenisBarang: barangList.length,
-        totalStokAkhir: barangList.reduce((sum, b) => sum + b.stokAkhir, 0),
-        totalMasuk: barangList.reduce((sum, b) => sum + b.totalMasuk, 0),
-        totalKeluar: barangList.reduce((sum, b) => sum + b.totalKeluar, 0)
-      };
-    }
-
-    function normalizeDivisi(val) {
-      const d = String(val || '').trim().toUpperCase().replace(/\s+/g, ' ');
-      if (d === 'BOTH' || d === 'BAR & KITCHEN' || d === 'BAR&KITCHEN' || d === 'ALL' || d === 'SEMUA') {
-        return 'BOTH';
-      }
-      if (d === 'KITCHEN' || d === 'DAPUR') return 'KITCHEN';
-      if (d === 'BAR') return 'BAR';
-      return d;
-    }
-
-    function matchesActiveDivisi(itemDivisi) {
-      if (activeDivisi === 'ALL') return true;
-      const raw = String(itemDivisi ?? '').trim();
-      if (!raw) return true;
-      const norm = normalizeDivisi(raw);
-      return norm === 'BOTH' || norm === normalizeDivisi(activeDivisi) || raw.toUpperCase() === String(activeDivisi).toUpperCase();
-    }
-
-    function normalizeBarangItem(raw) {
-      const b = raw || {};
-      const stokAwal = Number(b.stokAwal ?? b.stok_awal ?? b.StokAwal ?? 0) || 0;
-      const totalMasuk = Number(b.totalMasuk ?? b.total_masuk ?? b.TotalMasuk ?? 0) || 0;
-      const stokAkhirRaw = b.stokAkhir ?? b.stok_akhir ?? b.StokAkhir;
-      const keluarRaw = Number(b.totalKeluar ?? b.total_keluar ?? b.TotalKeluar ?? 0) || 0;
-      const stokAkhir = (stokAkhirRaw !== undefined && stokAkhirRaw !== '')
-        ? (Number(stokAkhirRaw) || 0)
-        : Math.max(0, stokAwal + totalMasuk - keluarRaw);
-      const totalKeluar = (b.totalKeluar !== undefined && b.totalKeluar !== '')
-        ? (Number(b.totalKeluar) || 0)
-        : Math.max(0, stokAwal + totalMasuk - stokAkhir);
-
-      return {
-        ...b,
-        kode: String(b.kode ?? b.kodeBarang ?? b.kode_barang ?? b.Kode ?? '').trim(),
-        nama: String(b.nama ?? b.namaBarang ?? b.nama_barang ?? b.Nama ?? '').trim(),
-        kategori: String(b.kategori ?? b.Kategori ?? '-').trim(),
-        stokAwal,
-        totalMasuk,
-        totalKeluar,
-        stokAkhir,
-        satuan: String(b.satuan ?? b.Satuan ?? '').trim(),
-        minStock: (b.minStock !== undefined && b.minStock !== '') ? Number(b.minStock) : MIN_STOCK_THRESHOLD,
-        divisi: normalizeDivisi(b.divisi ?? b.Divisi ?? b.DIVISI ?? 'BOTH'),
-        hargaBeli: Number(b.hargaBeli ?? b.harga_beli ?? b.HargaBeli ?? 0) || 0,
-        isiPerItem: Number(b.isiPerItem ?? b.isi_per_item ?? 0) || 0,
-        yieldPersen: (b.yieldPersen !== undefined && b.yieldPersen !== '') ? Number(b.yieldPersen) : 100
-      };
     }
 
     function refreshData() {
-      showLoader(activeDivisi === 'ALL' ? 'Memuat semua data divisi...' : 'Memuat data Divisi ' + activeDivisi + '...');
-      if (!USE_API) {
-        setTimeout(() => {
-          const normalizedMock = mockBarang.map(normalizeBarangItem);
-          const filteredBarang = activeDivisi === 'ALL'
-            ? normalizedMock
-            : normalizedMock.filter(b => matchesActiveDivisi(b.divisi));
-          const filteredTrx = activeDivisi === 'ALL'
-            ? mockTransaksi
-            : mockTransaksi.filter(t => matchesActiveDivisi(t.divisi));
-          appState = {
-            barang: filteredBarang,
-            transaksi: filteredTrx,
-            summary: getMockSummary(filteredBarang)
-          };
-          renderAll();
-          hideLoader();
-        }, 300);
-        return;
-      }
-
+      showLoader('Memuat data...');
       callGAS('getAppData', { divisi: activeDivisi }, 'GET')
         .then(res => {
           hideLoader();
-          const listSource = Array.isArray(res?.barang)
-            ? res.barang
-            : (Array.isArray(res?.data?.barang) ? res.data.barang : (Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : null)));
-
-          if (res && (res.success || Array.isArray(listSource))) {
-            if (res.minStock !== undefined) MIN_STOCK_THRESHOLD = res.minStock;
-            const rawBarang = (listSource || []).map(normalizeBarangItem).filter(b => b.kode || b.nama);
-            const trxSource = Array.isArray(res.transaksi)
-              ? res.transaksi
-              : (Array.isArray(res?.data?.transaksi) ? res.data.transaksi : []);
-
-            let filteredBarang = activeDivisi === 'ALL'
-              ? rawBarang
-              : rawBarang.filter(b => matchesActiveDivisi(b.divisi));
-            if (filteredBarang.length === 0 && rawBarang.length > 0 && activeDivisi !== 'ALL') {
-              filteredBarang = rawBarang;
-            }
-
-            const filteredTrx = activeDivisi === 'ALL'
-              ? trxSource
-              : trxSource.filter(t => !t.divisi || matchesActiveDivisi(t.divisi));
-
-            appState = {
-              barang: filteredBarang,
-              transaksi: filteredTrx,
-              summary: activeDivisi === 'ALL' ? (res.summary || getMockSummary(filteredBarang)) : getMockSummary(filteredBarang)
-            };
+          if (res && res.success) {
+            appState.barang = Array.isArray(res.barang) ? res.barang : [];
+            appState.transaksi = Array.isArray(res.transaksi) ? res.transaksi : [];
+            appState.summary = res.summary || {};
             renderAll();
-            if (filteredBarang.length === 0) {
-              const keys = res && typeof res === 'object' ? Object.keys(res).join(',') : typeof res;
-              const rawCount = Array.isArray(listSource) ? listSource.length : 0;
-              showToast(`Sheet kosong/tidak cocok (raw: ${rawCount}, keys: ${keys || '-'}). Cek tab "Barang" & deploy Apps Script.`, 'error');
-            }
-          } else {
-            const msg = (res && res.message) ? res.message : 'Respons API tidak valid (cek deploy Apps Script).';
-            appState = { barang: [], transaksi: [], summary: getMockSummary([]) };
-            renderAll();
-            showToast(msg, 'error');
-          }
+          } else showToast((res && res.message) || 'Gagal memuat data', 'error');
         })
-        .catch(err => {
-          hideLoader();
-          showToast('Error koneksi GAS: ' + err.message, 'error');
-        });
+        .catch(err => { hideLoader(); showToast('Error koneksi: ' + err.message, 'error'); });
     }
 
     function renderAll() {
@@ -1630,75 +739,26 @@
       renderTabelBarang();
       renderSelectBarang();
       renderTabelTransaksi();
-      if (typeof fcRefreshAllInventorySelects === 'function') {
-        fcRefreshAllInventorySelects();
-      }
     }
 
     function renderDashboard() {
-      const allBarang = appState.barang || [];
+      const isManager = activeDivisi === 'ALL';
+      const allBarang = (appState.barang || []).filter(b => isManager || !isBarangHidden(b.kode));
+      const allTrx = (appState.transaksi || []).filter(t => isManager || !isBarangHidden(t.kodeBarang));
 
-      if (activeDivisi === 'ALL') {
-        const sum = appState.summary || getMockSummary(allBarang);
-        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-        setTxt('mgr-total-jenis', sum.totalJenisBarang ?? allBarang.length);
-        setTxt('mgr-total-stok', sum.totalStokAkhir ?? 0);
-        setTxt('mgr-total-masuk', sum.totalMasuk ?? 0);
-        setTxt('mgr-total-keluar', sum.totalKeluar ?? 0);
+      if (isManager) {
+        document.getElementById('mgr-total-jenis').innerText = allBarang.length;
+        document.getElementById('mgr-total-stok').innerText = allBarang.reduce((s, b) => s + Number(b.stokAkhir || 0), 0);
+        document.getElementById('mgr-total-masuk').innerText = allBarang.reduce((s, b) => s + Number(b.totalMasuk || 0), 0);
+        document.getElementById('mgr-total-keluar').innerText = allBarang.reduce((s, b) => s + Number(b.totalKeluar || 0), 0);
 
         const barItems = allBarang.filter(b => (b.divisi || 'BAR').toUpperCase() === 'BAR');
         const ktcItems = allBarang.filter(b => (b.divisi || '').toUpperCase() === 'KITCHEN');
-        const barLow = barItems.filter(b => b.stokAkhir < (b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD)).length;
-        const ktcLow = ktcItems.filter(b => b.stokAkhir < (b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD)).length;
-
-        setTxt('mgr-bar-summary', `${barItems.length} Item • ${barItems.reduce((s, b) => s + (b.stokAkhir || 0), 0)} Stok Akhir`);
-        setTxt('mgr-bar-low', `${barLow} Order`);
-        setTxt('mgr-kitchen-summary', `${ktcItems.length} Item • ${ktcItems.reduce((s, b) => s + (b.stokAkhir || 0), 0)} Stok Akhir`);
-        setTxt('mgr-kitchen-low', `${ktcLow} Order`);
-
-        // Rekap MIM Costing di Dashboard Manager
-        const recipes = Array.isArray(fcRecipes) ? fcRecipes : [];
-        const totalHpp = recipes.reduce((s, r) => s + (Number(r.totalHpp) || 0), 0);
-        const totalJual = recipes.reduce((s, r) => s + (Number(r.hargaJual) || 0), 0);
-        const totalProfit = recipes.reduce((s, r) => s + (Number(r.profit) || 0), 0);
-        const avgPct = totalJual > 0
-          ? (totalHpp / totalJual) * 100
-          : (recipes.length > 0 ? recipes.reduce((s, r) => s + (Number(r.fcPct) || 0), 0) / recipes.length : 0);
-
-        setTxt('mgr-fc-avg-pct', `${avgPct.toFixed(1)}%`);
-        setTxt('mgr-fc-total-hpp', formatRupiah(totalHpp));
-        setTxt('mgr-fc-total-profit', formatRupiah(totalProfit));
-
-        const fcTbody = document.getElementById('mgr-fc-tbody');
-        if (fcTbody) {
-          if (recipes.length === 0) {
-            fcTbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-slate-400">Belum ada data costing tersimpan. Buka tab Food Cost untuk menambahkan.</td></tr>';
-          } else {
-            fcTbody.innerHTML = recipes.slice(0, 8).map(r => {
-              const isIdeal = r.fcPct <= r.targetPct;
-              const isWarn = r.fcPct <= r.targetPct + 5;
-              const statusLabel = isIdeal ? 'Ideal' : (isWarn ? 'Waspada' : 'Tinggi');
-              const badgeClass = isIdeal
-                ? 'bg-emerald-100 text-emerald-700'
-                : (isWarn ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
-              return `
-                <tr class="hover:bg-slate-50">
-                  <td class="px-3 py-2 font-semibold text-slate-800">${r.nama}</td>
-                  <td class="px-3 py-2 text-center text-slate-500">${r.divisi}</td>
-                  <td class="px-3 py-2 text-right text-slate-600">${formatRupiah(r.totalHpp)}</td>
-                  <td class="px-3 py-2 text-right font-semibold text-slate-800">${formatRupiah(r.hargaJual)}</td>
-                  <td class="px-3 py-2 text-center font-bold text-slate-800">${Number(r.fcPct || 0).toFixed(1)}%</td>
-                  <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${statusLabel}</span></td>
-                </tr>
-              `;
-            }).join('');
-          }
-        }
+        document.getElementById('mgr-bar-summary').innerText = `${barItems.length} Item • ${barItems.reduce((s, b) => s + Number(b.stokAkhir || 0), 0)} Stok Akhir`;
+        document.getElementById('mgr-bar-low').innerText = `${barItems.filter(b => b.stokAkhir < (b.minStock ?? MIN_STOCK_THRESHOLD)).length} Order`;
+        document.getElementById('mgr-kitchen-summary').innerText = `${ktcItems.length} Item • ${ktcItems.reduce((s, b) => s + Number(b.stokAkhir || 0), 0)} Stok Akhir`;
+        document.getElementById('mgr-kitchen-low').innerText = `${ktcItems.filter(b => b.stokAkhir < (b.minStock ?? MIN_STOCK_THRESHOLD)).length} Order`;
       }
-
-      const chartContainer = document.getElementById('chart-container');
-      const minWidth = Math.max(100, allBarang.length * 90);
-      chartContainer.style.width = allBarang.length > 7 ? `${minWidth}px` : '100%';
 
       const ctx = document.getElementById('inventoryChart').getContext('2d');
       if (inventoryChart) inventoryChart.destroy();
@@ -1711,1035 +771,119 @@
             { label: 'Barang Keluar', data: allBarang.map(b => b.totalKeluar), backgroundColor: '#f43f5e', borderRadius: 6 }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom' } },
-          scales: { y: { beginAtZero: true } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
       });
 
       const recentEl = document.getElementById('recent-transactions');
-      const recent = (appState.transaksi || []).slice(0, 6);
-      if (recent.length === 0) {
-        recentEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">Belum ada transaksi.</p>';
-      } else {
-        recentEl.innerHTML = recent.map(t => {
-          const isMasuk = t.jenis === 'MASUK';
-          return `
-            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center ${isMasuk ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}">
-                  <i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-arrow-up'} text-xs"></i>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-slate-800 truncate">${t.namaBarang}</p>
-                  <p class="text-[11px] text-slate-500">${formatTanggalRingkas(t.tanggal)} • ${t.keterangan}</p>
-                </div>
-              </div>
-              <span class="text-xs font-bold shrink-0 ml-2 ${isMasuk ? 'text-emerald-600' : 'text-rose-600'}">${isMasuk ? '+' : '-'}${t.jumlah}</span>
+      const recent = allTrx.slice(0, 6);
+      recentEl.innerHTML = recent.length === 0
+        ? '<p class="text-sm text-slate-400 text-center py-6">Belum ada transaksi.</p>'
+        : recent.map(t => {
+          const isIn = t.jenis === 'MASUK';
+          return `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 truncate">${t.namaBarang}</p>
+              <p class="text-[11px] text-slate-500">${formatTanggalRingkas(t.tanggal)} • ${t.keterangan || '-'}</p>
             </div>
-          `;
+            <span class="text-xs font-bold ml-2 ${isIn ? 'text-emerald-600' : 'text-rose-600'}">${isIn ? '+' : '-'}${t.jumlah}</span>
+          </div>`;
         }).join('');
+
+      const lowItems = allBarang.filter(b => b.stokAkhir < (b.minStock ?? MIN_STOCK_THRESHOLD));
+      const lowSec = document.getElementById('low-stock-section');
+      if (lowItems.length === 0) lowSec.classList.add('hidden');
+      else {
+        lowSec.classList.remove('hidden');
+        document.getElementById('low-stock-count').innerText = `${lowItems.length} Barang`;
+        document.getElementById('low-stock-list').innerHTML = lowItems.map(b => `
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+            <div class="min-w-0"><p class="text-xs font-bold text-slate-800 truncate">${b.nama}</p><p class="text-[11px] text-slate-500">${b.kode} • Min: ${b.minStock ?? MIN_STOCK_THRESHOLD}</p></div>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800">${b.stokAkhir} ${b.satuan || ''}</span>
+          </div>`).join('');
       }
-
-      const lowStockSection = document.getElementById('low-stock-section');
-      const lowStockList = document.getElementById('low-stock-list');
-      const lowStockCount = document.getElementById('low-stock-count');
-      const mdLowBadge = document.getElementById('md-low-badge');
-      const lowItems = allBarang.filter(b => b.stokAkhir < (b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD));
-
-      if (lowItems.length === 0) {
-        lowStockSection.classList.add('hidden');
-        if (mdLowBadge) mdLowBadge.classList.add('hidden');
-      } else {
-        if (window.innerWidth >= 768 || activeMobileDash === 'low') {
-          lowStockSection.classList.remove('hidden');
-        } else {
-          lowStockSection.classList.add('hidden');
-        }
-        if (mdLowBadge) mdLowBadge.classList.remove('hidden');
-        lowStockCount.innerText = `${lowItems.length} Barang`;
-        lowStockList.innerHTML = lowItems.map(b => `
-          <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-800 truncate">${b.nama}</p>
-              <p class="text-[11px] text-slate-500">${b.kode} • Min: ${b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD} ${b.satuan}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${b.stokAkhir <= 0 ? 'bg-rose-600 text-white' : 'bg-amber-100 text-amber-800'}">
-              ${b.stokAkhir <= 0 ? 'Habis' : `${b.stokAkhir} ${b.satuan}`}
-            </span>
-          </div>
-        `).join('');
-      }
-
-      const usageTbody = document.getElementById('tbody-usage-ranking');
-      if (usageTbody) {
-        const sortedByUsage = [...allBarang].sort((a, b) => (b.totalKeluar || 0) - (a.totalKeluar || 0));
-        if (sortedByUsage.length === 0) {
-          usageTbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada data barang.</td></tr>';
-        } else {
-          usageTbody.innerHTML = sortedByUsage.map((b, idx) => `
-            <tr class="hover:bg-slate-50 transition">
-              <td class="px-4 py-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
-              <td class="px-4 py-2.5 font-semibold text-slate-700">${b.kode}</td>
-              <td class="px-4 py-2.5 font-medium text-slate-800">${b.nama}</td>
-              <td class="px-4 py-2.5 text-slate-500">${b.kategori}</td>
-              <td class="px-4 py-2.5 text-center font-bold text-rose-600">${b.totalKeluar}</td>
-              <td class="px-4 py-2.5 text-center font-bold text-indigo-600">${b.stokAkhir}</td>
-              <td class="px-4 py-2.5 text-slate-500">${b.satuan}</td>
-            </tr>
-          `).join('');
-        }
-      }
-    }
-
-    function selectMobileDashCard(cardKey) {
-      activeMobileDash = cardKey;
-      const map = {
-        chart: 'dash-card-chart',
-        recent: 'dash-card-recent',
-        low: 'low-stock-section',
-        usage: 'dash-card-usage'
-      };
-
-      Object.keys(map).forEach(key => {
-        const el = document.getElementById(map[key]);
-        const btn = document.getElementById('md-btn-' + key);
-        if (el) {
-          if (key === cardKey) {
-            el.classList.remove('hidden');
-            if (key === 'low') {
-              document.getElementById('low-stock-list').classList.remove('hidden');
-            } else if (key === 'usage') {
-              document.getElementById('usage-table-wrapper').classList.remove('hidden');
-            }
-          } else {
-            el.classList.add('hidden');
-          }
-        }
-        if (btn) {
-          if (key === cardKey) {
-            btn.classList.add('bg-indigo-50', 'border-indigo-300', 'text-indigo-600');
-            btn.classList.remove('bg-white', 'border-slate-200', 'text-slate-500');
-          } else {
-            btn.classList.remove('bg-indigo-50', 'border-indigo-300', 'text-indigo-600');
-            btn.classList.add('bg-white', 'border-slate-200', 'text-slate-500');
-          }
-        }
-      });
-    }
-
-    function toggleSection(contentId, chevronId) {
-      const content = document.getElementById(contentId);
-      const chevron = document.getElementById(chevronId);
-      if (!content) return;
-      const isHidden = content.classList.toggle('hidden');
-      if (chevron) {
-        chevron.classList.toggle('fa-chevron-up', !isHidden);
-        chevron.classList.toggle('fa-chevron-down', isHidden);
-      }
-    }
-
-    function kirimPeringatanWA() {
-      const allBarang = appState.barang || [];
-      const lowItems = allBarang.filter(b => b.stokAkhir < (b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD));
-
-      if (lowItems.length === 0) {
-        showToast('Tidak ada barang yang menipis saat ini.', 'error');
-        return;
-      }
-
-      const listEl = document.getElementById('wa-item-list');
-      listEl.innerHTML = lowItems.map(b => `
-        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <input type="checkbox" value="${b.kode}" ${b.stokAkhir <= 0 ? 'checked' : ''} class="wa-item-checkbox w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-800 truncate">${b.nama}</p>
-              <p class="text-[11px] text-slate-500">${b.kode}</p>
-            </div>
-          </div>
-          <span class="text-xs font-bold shrink-0 ${b.stokAkhir <= 0 ? 'text-rose-600' : 'text-amber-600'}">
-            ${b.stokAkhir <= 0 ? 'Habis' : `Sisa ${b.stokAkhir} ${b.satuan}`}
-          </span>
-        </label>
-      `).join('');
-
-      document.getElementById('modal-wa-order').classList.remove('hidden');
-    }
-
-    function closeModalWA() {
-      document.getElementById('modal-wa-order').classList.add('hidden');
-    }
-
-    function toggleAllWAItems(checked) {
-      document.querySelectorAll('.wa-item-checkbox').forEach(cb => {
-        cb.checked = checked;
-      });
-    }
-
-    function prosesKirimWA() {
-      const checkedCodes = Array.from(document.querySelectorAll('.wa-item-checkbox:checked')).map(cb => cb.value);
-      if (checkedCodes.length === 0) {
-        showToast('Pilih minimal 1 barang untuk dikirim.', 'error');
-        return;
-      }
-      const allBarang = appState.barang || [];
-      const selected = allBarang.filter(b => checkedCodes.includes(b.kode));
-      const divLabel = activeDivisi === 'ALL' ? 'SEMUA DIVISI' : activeDivisi;
-      const lines = [
-        `*STOCK ORDER (${divLabel})*`,
-        `Tanggal: ${new Date().toLocaleDateString('id-ID')}`,
-        '',
-        ...selected.map((b, i) => `${i + 1}. ${b.nama} (${b.kode}) - Sisa: ${b.stokAkhir} ${b.satuan} (Min: ${b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD})`)
-      ];
-      const url = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank');
-      closeModalWA();
     }
 
     function renderTabelBarang() {
       const tbody = document.getElementById('tbody-barang');
-      if (!tbody) return;
       const isManager = activeDivisi === 'ALL';
-      document.querySelectorAll('.th-manager-only').forEach(th => th.classList.toggle('hidden', !isManager));
+      const showHidden = isManager && Boolean(document.getElementById('chk-show-hidden')?.checked);
+      const q = (document.getElementById('search-barang')?.value || '').trim().toLowerCase();
 
-      const query = (document.getElementById('search-barang')?.value || '').trim().toLowerCase();
-      const list = (appState.barang || []).filter(b =>
-        !query ||
-        String(b.kode || '').toLowerCase().includes(query) ||
-        String(b.nama || '').toLowerCase().includes(query) ||
-        String(b.kategori || '').toLowerCase().includes(query)
-      );
+      const list = (appState.barang || []).filter(b => {
+        const hidden = isBarangHidden(b.kode);
+        if (hidden && (!isManager || !showHidden)) return false;
+        return !q || String(b.kode).toLowerCase().includes(q) || String(b.nama).toLowerCase().includes(q) || String(b.kategori).toLowerCase().includes(q);
+      });
 
-      if (list.length === 0) {
-        const cols = isManager ? 15 : 10;
-        tbody.innerHTML = `<tr><td colspan="${cols}" class="text-center py-6 text-slate-400">Belum ada data barang.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map(b => {
-        const minStk = b.minStock !== undefined ? b.minStock : MIN_STOCK_THRESHOLD;
-        const isLow = b.stokAkhir < minStk;
-        const statusBadge = b.stokAkhir <= 0
-          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Habis</span>'
-          : (isLow
-              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">Order</span>'
-              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Aman</span>');
-        const yieldVal = b.yieldPersen !== undefined ? Number(b.yieldPersen) : 100;
-        const terbuangPct = Math.max(0, Number((100 - yieldVal).toFixed(2)));
-
-        return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">${b.kode}</td>
-            <td class="px-2.5 sm:px-4 py-3 font-medium text-slate-800 sticky left-0 z-10 bg-white shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] max-w-[125px] sm:max-w-none truncate">${b.nama}</td>
-            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.kategori}</td>
-            <td class="px-4 py-3 text-center whitespace-nowrap">${b.stokAwal}</td>
-            <td class="px-4 py-3 text-center font-semibold text-emerald-600 whitespace-nowrap">${b.totalMasuk}</td>
-            <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${b.totalKeluar}</td>
-            <td class="px-4 py-3 text-center font-bold text-indigo-600 whitespace-nowrap">${b.stokAkhir}</td>
-            ${isManager ? `
-              <td class="px-4 py-3 text-center font-semibold text-amber-600 whitespace-nowrap">${minStk}</td>
-              <td class="px-4 py-3 text-right font-medium text-slate-700 whitespace-nowrap">${formatRupiah(b.hargaBeli)}</td>
-              <td class="px-4 py-3 text-center text-slate-700 whitespace-nowrap">${Number(b.isiPerItem) || 0}</td>
-              <td class="px-4 py-3 text-center font-semibold text-emerald-700 whitespace-nowrap">${yieldVal}%</td>
-              <td class="px-4 py-3 text-center font-semibold text-rose-600 whitespace-nowrap">${terbuangPct}%</td>
-            ` : ''}
-            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${b.satuan}</td>
-            <td class="px-4 py-3 text-center whitespace-nowrap">${statusBadge}</td>
+      tbody.innerHTML = list.length === 0
+        ? '<tr><td colspan="10" class="text-center py-6 text-slate-400">Belum ada data barang.</td></tr>'
+        : list.map(b => {
+          const hidden = isBarangHidden(b.kode);
+          const low = b.stokAkhir < (b.minStock ?? MIN_STOCK_THRESHOLD);
+          return `<tr class="hover:bg-slate-50 ${hidden ? 'opacity-60 bg-slate-50' : ''}">
+            <td class="px-4 py-3 font-semibold text-slate-700">${b.kode}</td>
+            <td class="px-4 py-3 font-medium text-slate-800">${b.nama} ${hidden ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">Hide</span>' : ''}</td>
+            <td class="px-4 py-3 text-slate-500">${b.kategori || '-'}</td>
+            <td class="px-4 py-3 text-center">${b.stokAwal ?? 0}</td>
+            <td class="px-4 py-3 text-center text-emerald-600 font-semibold">${b.totalMasuk ?? 0}</td>
+            <td class="px-4 py-3 text-center text-rose-600 font-semibold">${b.totalKeluar ?? 0}</td>
+            <td class="px-4 py-3 text-center text-indigo-600 font-bold">${b.stokAkhir ?? 0}</td>
+            <td class="px-4 py-3 text-slate-500">${b.satuan || ''}</td>
+            <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${low ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${low ? 'Order' : 'Aman'}</span></td>
             <td class="px-4 py-3 text-center whitespace-nowrap">
-              <button onclick="openModalEditStok('${b.kode}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg transition" title="${isManager ? 'Edit Semua Data Barang' : 'Edit Masuk & Stok Akhir'}">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
+              ${isManager ? `<button onclick="toggleHideBarang('${b.kode}')" class="${hidden ? 'text-emerald-600' : 'text-slate-500'} p-1.5 rounded-lg hover:bg-slate-100" title="${hidden ? 'Tampilkan' : 'Sembunyikan'}"><i class="fa-solid ${hidden ? 'fa-eye' : 'fa-eye-slash'}"></i></button>` : '-'}
             </td>
-          </tr>
-        `;
-      }).join('');
-    }
-    function fcBuildInventoryOptions(selectedKode = '', query = '') {
-      const items = appState.barang || [];
-      const q = String(query || '').trim().toLowerCase();
-      const filtered = q
-        ? items.filter(b =>
-            String(b.nama || '').toLowerCase().includes(q) ||
-            String(b.kode || '').toLowerCase().includes(q) ||
-            String(b.kategori || '').toLowerCase().includes(q)
-          )
-        : items;
-      const placeholder = q && filtered.length === 0
-        ? '-- Bahan tidak ditemukan --'
-        : `-- Pilih dari Daftar Barang (${filtered.length}) --`;
-      const opts = [`<option value="">${placeholder}</option>`];
-      filtered.forEach(b => {
-        const kode = String(b.kode || '');
-        const divLabel = activeDivisi === 'ALL' ? `[${b.divisi || 'BAR'}] ` : '';
-        const selected = kode === selectedKode ? 'selected' : '';
-        opts.push(`<option value="${kode}" ${selected}>${divLabel}${kode} - ${b.nama} (${b.satuan || '-'})</option>`);
-      });
-      return opts.join('');
+          </tr>`;
+        }).join('');
     }
 
-    function fcFilterInventory(inputEl) {
-      const tr = inputEl.closest('tr');
-      if (!tr) return;
-      const sel = tr.querySelector('.fc-ing-select');
-      if (!sel) return;
-      const q = inputEl.value || '';
-      const prev = sel.value;
-      sel.innerHTML = fcBuildInventoryOptions(prev, q);
-
-      const items = (appState.barang || []).filter(b =>
-        !q.trim() ||
-        String(b.nama || '').toLowerCase().includes(q.trim().toLowerCase()) ||
-        String(b.kode || '').toLowerCase().includes(q.trim().toLowerCase()) ||
-        String(b.kategori || '').toLowerCase().includes(q.trim().toLowerCase())
-      );
-      if (q.trim() && items.length === 1) {
-        sel.value = String(items[0].kode || '');
-        fcOnSelectInventory(sel);
-      }
-    }
-
-    function fcRefreshAllInventorySelects() {
-      document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
-        const sel = tr.querySelector('.fc-ing-select');
-        const namaInput = tr.querySelector('.fc-ing-nama');
-        if (!sel) return;
-        const prev = sel.value;
-        const q = prev ? '' : (namaInput ? namaInput.value : '');
-        sel.innerHTML = fcBuildInventoryOptions(prev, q);
-      });
-    }
-
-    function fcCalcUnitCost(item) {
-      const hargaBeli = Number(item.hargaBeli) || 0;
-      const isiPerItem = Number(item.isiPerItem) || 0;
-      const yieldPct = item.yieldPersen !== undefined ? Number(item.yieldPersen) : 100;
-      const netYield = isiPerItem * (Math.max(0, yieldPct) / 100);
-      if (isiPerItem > 0 && netYield > 0) {
-        return Number((hargaBeli / netYield).toFixed(2));
-      }
-      return hargaBeli;
-    }
-
-    function fcOnSelectInventory(selectEl) {
-      const tr = selectEl.closest('tr');
-      if (!tr) return;
-      const kode = selectEl.value;
-      const item = (appState.barang || []).find(b => String(b.kode || '') === kode);
-      if (!item) return;
-
-      const namaInput = tr.querySelector('.fc-ing-nama');
-      const satuanInput = tr.querySelector('.fc-ing-satuan');
-      const hargaInput = tr.querySelector('.fc-ing-harga');
-      if (namaInput) namaInput.value = item.nama || '';
-      if (satuanInput && item.satuan) satuanInput.value = item.satuan;
-      if (hargaInput) {
-        hargaInput.value = fcCalcUnitCost(item);
-      }
-      fcCalculate();
-    }
-
-    function fcAddIngredientRow(nama = '', qty = '', satuan = 'gr', harga = '', kode = '') {
-      const tbody = document.getElementById('fc-ingredients-body');
-      if (!tbody) return;
-      const tr = document.createElement('tr');
-      tr.className = 'fc-row';
-      tr.innerHTML = `
-        <td class="px-2 py-2 space-y-1">
-          <input type="text" value="${nama}" oninput="fcFilterInventory(this)" placeholder="Cari nama / kode bahan..." class="fc-ing-nama w-full px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
-          <select onchange="fcOnSelectInventory(this)" class="fc-ing-select w-full px-2 py-1 text-[11px] border border-indigo-200 bg-indigo-50/40 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
-            ${fcBuildInventoryOptions(kode, nama)}
-          </select>
-        </td>
-        <td class="px-2 py-2">
-          <input type="number" step="any" min="0" value="${qty}" oninput="fcCalculate()" placeholder="0" class="fc-ing-qty w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
-        </td>
-        <td class="px-2 py-2">
-          <input type="text" value="${satuan}" placeholder="gr/ml" class="fc-ing-satuan w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
-        </td>
-        <td class="px-2 py-2">
-          <input type="number" step="any" min="0" value="${harga}" oninput="fcCalculate()" placeholder="0" class="fc-ing-harga w-full px-2 py-1.5 text-right border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
-        </td>
-        <td class="px-3 py-2 text-right font-semibold text-slate-700 fc-ing-subtotal">Rp 0</td>
-        <td class="px-2 py-2 text-center">
-          <button type="button" onclick="this.closest('tr').remove(); fcCalculate();" class="text-rose-400 hover:text-rose-600 p-1" title="Hapus baris">
-            <i class="fa-solid fa-trash text-xs"></i>
-          </button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-      fcCalculate();
-    }
-
-    // State & fungsi Food Cost (Manager Store)
-    let fcRecipes = [];
-    let fcEditingId = null;
-
-    function formatRupiah(num) {
-      const n = Number(num) || 0;
-      return 'Rp ' + Math.round(n).toLocaleString('id-ID');
-    }
-
-    function fcInitIfNeeded() {
-      const tbody = document.getElementById('fc-ingredients-body');
-      if (tbody && tbody.children.length === 0) {
-        fcAddIngredientRow();
-      }
-      fcRenderSavedRecipes();
-      if (USE_API && typeof fcSyncFromSheet === 'function') {
-        fcSyncFromSheet(true);
-      }
-    }
-
-    function fcCalculate() {
-      let totalHpp = 0;
-      document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
-        const qty = Number(tr.querySelector('.fc-ing-qty')?.value) || 0;
-        const harga = Number(tr.querySelector('.fc-ing-harga')?.value) || 0;
-        const sub = qty * harga;
-        totalHpp += sub;
-        const subEl = tr.querySelector('.fc-ing-subtotal');
-        if (subEl) subEl.innerText = formatRupiah(sub);
-      });
-
-      const hargaJual = Number(document.getElementById('fc-harga-jual')?.value) || 0;
-      const targetPct = Math.max(1, Number(document.getElementById('fc-target-pct')?.value) || 30);
-      const profit = hargaJual - totalHpp;
-      const fcPct = hargaJual > 0 ? (totalHpp / hargaJual) * 100 : 0;
-      const rekomendasi = totalHpp > 0 ? Math.ceil(totalHpp / (targetPct / 100)) : 0;
-
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-      setTxt('fc-res-hpp', formatRupiah(totalHpp));
-      setTxt('fc-res-jual', formatRupiah(hargaJual));
-      setTxt('fc-res-profit', formatRupiah(profit));
-      setTxt('fc-res-pct', `${fcPct.toFixed(1)}%`);
-      setTxt('fc-res-rekomendasi', formatRupiah(rekomendasi));
-
-      const statusEl = document.getElementById('fc-res-status');
-      if (statusEl) {
-        if (hargaJual <= 0) {
-          statusEl.innerText = '-';
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300';
-        } else if (fcPct <= targetPct) {
-          statusEl.innerText = 'Ideal';
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
-        } else if (fcPct <= targetPct + 5) {
-          statusEl.innerText = 'Waspada';
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300';
-        } else {
-          statusEl.innerText = 'Tinggi';
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300';
-        }
-      }
-      return { totalHpp, hargaJual, profit, fcPct, targetPct };
-    }
-
-    function fcResetForm() {
-      fcEditingId = null;
-      const namaEl = document.getElementById('fc-nama-menu');
-      const divEl = document.getElementById('fc-divisi');
-      const jualEl = document.getElementById('fc-harga-jual');
-      const targetEl = document.getElementById('fc-target-pct');
-      const tbody = document.getElementById('fc-ingredients-body');
-      if (namaEl) namaEl.value = '';
-      if (divEl) divEl.value = 'BAR';
-      if (jualEl) jualEl.value = '0';
-      if (targetEl) targetEl.value = '30';
-      if (tbody) tbody.innerHTML = '';
-      fcAddIngredientRow();
-      fcCalculate();
-    }
-
-    function fcSaveRecipe() {
-      const nama = (document.getElementById('fc-nama-menu')?.value || '').trim();
-      const divisi = document.getElementById('fc-divisi')?.value || 'BAR';
-      if (!nama) {
-        showToast('Nama menu / resep wajib diisi!', 'error');
-        return;
-      }
-
-      const ingredients = [];
-      document.querySelectorAll('#fc-ingredients-body .fc-row').forEach(tr => {
-        const ingNama = (tr.querySelector('.fc-ing-nama')?.value || '').trim();
-        const qty = Number(tr.querySelector('.fc-ing-qty')?.value) || 0;
-        const satuan = (tr.querySelector('.fc-ing-satuan')?.value || '').trim();
-        const harga = Number(tr.querySelector('.fc-ing-harga')?.value) || 0;
-        const kode = tr.querySelector('.fc-ing-select')?.value || '';
-        if (ingNama || qty > 0) {
-          ingredients.push({ kode, nama: ingNama, qty, satuan, harga });
-        }
-      });
-
-      const { totalHpp, hargaJual, profit, fcPct, targetPct } = fcCalculate();
-      const recipe = {
-        id: fcEditingId || ('FC-' + Date.now()),
-        nama,
-        divisi,
-        totalHpp,
-        hargaJual,
-        profit,
-        fcPct,
-        targetPct,
-        ingredients
-      };
-
-      const idx = fcRecipes.findIndex(r => String(r.id) === String(recipe.id));
-      if (idx >= 0) fcRecipes[idx] = recipe;
-      else fcRecipes.unshift(recipe);
-
-      fcRenderSavedRecipes();
-      renderDashboard();
-
-      if (!USE_API) {
-        showToast('Resep tersimpan (mode preview)!');
-        fcResetForm();
-        return;
-      }
-
-      showLoader('Menyimpan resep ke Spreadsheet...');
-      callGAS('saveFoodCost', recipe)
-        .then(res => {
-          hideLoader();
-          if (res && res.success) {
-            showToast(res.message || 'Resep tersimpan!');
-            fcResetForm();
-          } else {
-            showToast((res && res.message) || 'Gagal menyimpan ke Sheet', 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
-    }
-
-    function fcRenderSavedRecipes() {
-      const tbody = document.getElementById('fc-saved-tbody');
-      const countEl = document.getElementById('fc-saved-count');
-      if (countEl) countEl.innerText = `${fcRecipes.length} Resep`;
-      if (!tbody) return;
-
-      if (fcRecipes.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada resep tersimpan.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = fcRecipes.map(r => {
-        const pct = Number(r.fcPct) || 0;
-        const target = Number(r.targetPct) || 30;
-        const badge = pct <= target
-          ? 'bg-emerald-100 text-emerald-700'
-          : (pct <= target + 5 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
-        return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="px-4 py-3 font-semibold text-slate-800">${r.nama}</td>
-            <td class="px-4 py-3 text-center text-slate-500">${r.divisi}</td>
-            <td class="px-4 py-3 text-right text-slate-600">${formatRupiah(r.totalHpp)}</td>
-            <td class="px-4 py-3 text-right font-semibold text-slate-800">${formatRupiah(r.hargaJual)}</td>
-            <td class="px-4 py-3 text-right text-indigo-600 font-semibold">${formatRupiah(r.profit)}</td>
-            <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${badge}">${pct.toFixed(1)}%</span></td>
-            <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
-              <button type="button" onclick="fcLoadRecipe('${r.id}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg" title="Edit"><i class="fa-solid fa-pen"></i></button>
-              <button type="button" onclick="fcDeleteRecipe('${r.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function fcLoadRecipe(id) {
-      const r = fcRecipes.find(x => String(x.id) === String(id));
-      if (!r) return;
-      fcEditingId = r.id;
-      const namaEl = document.getElementById('fc-nama-menu');
-      const divEl = document.getElementById('fc-divisi');
-      const jualEl = document.getElementById('fc-harga-jual');
-      const targetEl = document.getElementById('fc-target-pct');
-      const tbody = document.getElementById('fc-ingredients-body');
-      if (namaEl) namaEl.value = r.nama || '';
-      if (divEl) divEl.value = r.divisi || 'BAR';
-      if (jualEl) jualEl.value = r.hargaJual || 0;
-      if (targetEl) targetEl.value = r.targetPct || 30;
-      if (tbody) {
-        tbody.innerHTML = '';
-        const list = Array.isArray(r.ingredients) ? r.ingredients : [];
-        if (list.length === 0) fcAddIngredientRow();
-        else list.forEach(ing => fcAddIngredientRow(ing.nama || '', ing.qty || '', ing.satuan || 'gr', ing.harga || '', ing.kode || ''));
-      }
-      fcCalculate();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function fcDeleteRecipe(id) {
-      fcRecipes = fcRecipes.filter(r => String(r.id) !== String(id));
-      fcRenderSavedRecipes();
-      renderDashboard();
-      if (!USE_API) {
-        showToast('Resep dihapus (mode preview).');
-        return;
-      }
-      showLoader('Menghapus resep...');
-      callGAS('deleteFoodCost', { id })
-        .then(res => {
-          hideLoader();
-          showToast((res && res.message) || 'Resep dihapus!');
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
-    }
-
-    function fcSyncFromSheet(silent = false) {
-      if (!USE_API) {
-        if (!silent) showToast('Mode preview: belum terhubung ke Sheet.', 'error');
-        return;
-      }
-      if (!silent) showLoader('Menarik data Food Cost dari Sheet...');
-      callGAS('getFoodCost', {}, 'GET')
-        .then(res => {
-          if (!silent) hideLoader();
-          if (res && res.success && Array.isArray(res.data)) {
-            fcRecipes = res.data;
-            fcRenderSavedRecipes();
-            renderDashboard();
-            if (!silent) showToast('Data Food Cost disinkronkan!');
-          } else if (!silent) {
-            showToast((res && res.message) || 'Gagal menarik data', 'error');
-          }
-        })
-        .catch(err => {
-          if (!silent) {
-            hideLoader();
-            showToast('Error: ' + err.message, 'error');
-          }
-        });
-    }
-
-    function toggleDownloadCostingMenu(e) {
-      if (e) e.stopPropagation();
-      const menu = document.getElementById('download-costing-menu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-
-    document.addEventListener('click', () => {
-      const menu = document.getElementById('download-costing-menu');
-      if (menu && !menu.classList.contains('hidden')) {
-        menu.classList.add('hidden');
-      }
-    });
-
-    function getCostingStatusLabel(r) {
-      const target = Number(r.targetPct) || 30;
-      const pct = Number(r.fcPct) || 0;
-      if (pct <= target) return 'Ideal';
-      if (pct <= target + 5) return 'Waspada';
-      return 'Tinggi';
-    }
-
-    function downloadCostingExcel() {
-      const menu = document.getElementById('download-costing-menu');
-      if (menu) menu.classList.add('hidden');
-
-      const recipes = Array.isArray(fcRecipes) ? fcRecipes : [];
-      if (recipes.length === 0) {
-        showToast('Belum ada data MIM Costing untuk diunduh.', 'error');
-        return;
-      }
-
-      const totalHpp = recipes.reduce((s, r) => s + (Number(r.totalHpp) || 0), 0);
-      const totalJual = recipes.reduce((s, r) => s + (Number(r.hargaJual) || 0), 0);
-      const totalProfit = recipes.reduce((s, r) => s + (Number(r.profit) || 0), 0);
-      const avgPct = totalJual > 0
-        ? (totalHpp / totalJual) * 100
-        : recipes.reduce((s, r) => s + (Number(r.fcPct) || 0), 0) / recipes.length;
-
-      const rowsHtml = recipes.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${r.nama || ''}</td>
-          <td>${r.divisi || ''}</td>
-          <td>${Number(r.totalHpp) || 0}</td>
-          <td>${Number(r.hargaJual) || 0}</td>
-          <td>${Number(r.profit) || 0}</td>
-          <td>${(Number(r.fcPct) || 0).toFixed(1)}%</td>
-          <td>${getCostingStatusLabel(r)}</td>
-        </tr>
-      `).join('');
-
-      const html = `
-        <html>
-          <head><meta charset="UTF-8"></head>
-          <body>
-            <h3>Rekap MIM Costing (Food Cost)</h3>
-            <p>Rata-rata Food Cost: ${avgPct.toFixed(1)}% | Total HPP: ${totalHpp} | Total Margin: ${totalProfit}</p>
-            <table border="1" cellspacing="0" cellpadding="6">
-              <thead>
-                <tr>
-                  <th>No</th><th>Menu / Item</th><th>Divisi</th><th>HPP</th><th>Harga Jual</th><th>Margin</th><th>Food Cost %</th><th>Status</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </body>
-        </html>
-      `;
-
-      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const tgl = new Date().toISOString().split('T')[0];
-      link.href = url;
-      link.download = `MIM_Costing_${tgl}.xls`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('File Excel MIM Costing berhasil diunduh!');
-    }
-
-    function downloadCostingPDF() {
-      const menu = document.getElementById('download-costing-menu');
-      if (menu) menu.classList.add('hidden');
-
-      const recipes = Array.isArray(fcRecipes) ? fcRecipes : [];
-      if (recipes.length === 0) {
-        showToast('Belum ada data MIM Costing untuk diunduh.', 'error');
-        return;
-      }
-
-      const totalHpp = recipes.reduce((s, r) => s + (Number(r.totalHpp) || 0), 0);
-      const totalJual = recipes.reduce((s, r) => s + (Number(r.hargaJual) || 0), 0);
-      const totalProfit = recipes.reduce((s, r) => s + (Number(r.profit) || 0), 0);
-      const avgPct = totalJual > 0
-        ? (totalHpp / totalJual) * 100
-        : recipes.reduce((s, r) => s + (Number(r.fcPct) || 0), 0) / recipes.length;
-
-      const rowsHtml = recipes.map((r, i) => `
-        <tr>
-          <td style="text-align:center;">${i + 1}</td>
-          <td>${r.nama || ''}</td>
-          <td style="text-align:center;">${r.divisi || ''}</td>
-          <td style="text-align:right;">${formatRupiah(r.totalHpp)}</td>
-          <td style="text-align:right;">${formatRupiah(r.hargaJual)}</td>
-          <td style="text-align:right;">${formatRupiah(r.profit)}</td>
-          <td style="text-align:center;">${(Number(r.fcPct) || 0).toFixed(1)}%</td>
-          <td style="text-align:center;">${getCostingStatusLabel(r)}</td>
-        </tr>
-      `).join('');
-
-      const printWin = window.open('', '_blank');
-      if (!printWin) {
-        showToast('Izinkan pop-up browser untuk mengunduh PDF.', 'error');
-        return;
-      }
-
-      printWin.document.write(`
-        <html>
-          <head>
-            <title>Rekap MIM Costing</title>
-            <style>
-              body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
-              h2 { margin: 0 0 4px; }
-              p { margin: 0 0 16px; font-size: 12px; color: #475569; }
-              .summary { display: flex; gap: 12px; margin-bottom: 16px; }
-              .box { flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
-              .label { font-size: 11px; color: #64748b; }
-              .val { font-size: 15px; font-weight: bold; margin-top: 2px; }
-              table { width: 100%; border-collapse: collapse; font-size: 12px; }
-              th, td { border: 1px solid #cbd5e1; padding: 8px; }
-              th { background: #f1f5f9; text-align: left; }
-            </style>
-          </head>
-          <body>
-            <h2>Rekap MIM Costing (Food Cost)</h2>
-            <p>Tanggal cetak: ${new Date().toLocaleDateString('id-ID')}</p>
-            <div class="summary">
-              <div class="box"><div class="label">Rata-rata Food Cost %</div><div class="val">${avgPct.toFixed(1)}%</div></div>
-              <div class="box"><div class="label">Total HPP Resep</div><div class="val">${formatRupiah(totalHpp)}</div></div>
-              <div class="box"><div class="label">Total Margin Resep</div><div class="val">${formatRupiah(totalProfit)}</div></div>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th style="text-align:center;">No</th><th>Menu / Item</th><th style="text-align:center;">Divisi</th>
-                  <th style="text-align:right;">HPP</th><th style="text-align:right;">Harga Jual</th>
-                  <th style="text-align:right;">Margin</th><th style="text-align:center;">Food Cost %</th>
-                  <th style="text-align:center;">Status</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </body>
-        </html>
-      `);
-      printWin.document.close();
-      printWin.focus();
-      printWin.print();
-    }
-
-    function renderSelectBarang() {
-      filterSelectBarang('masuk');
-      filterSelectBarang('keluar');
-    }
-
+    function renderSelectBarang() { filterSelectBarang('masuk'); filterSelectBarang('keluar'); }
     function filterSelectBarang(jenis) {
-      const allBarang = appState.barang || [];
-      const searchEl = document.getElementById(jenis + '-search');
-      const selectEl = document.getElementById(jenis + '-kode');
-      if (!selectEl) return;
-
-      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      const baseList = jenis === 'keluar'
-        ? allBarang.filter(b => Number(b.stokAkhir || 0) > 0)
-        : allBarang;
-
-      const filtered = q
-        ? baseList.filter(b =>
-            String(b.nama || '').toLowerCase().includes(q) ||
-            String(b.kode || '').toLowerCase().includes(q) ||
-            String(b.kategori || '').toLowerCase().includes(q)
-          )
-        : baseList;
-
-      const prevValue = selectEl.value;
-      const placeholder = q && filtered.length === 0
-        ? '-- Barang tidak ditemukan --'
-        : `-- Pilih Barang (${filtered.length}) --`;
-
-      selectEl.innerHTML =
-        `<option value="">${placeholder}</option>` +
-        filtered.map(b =>
-          `<option value="${b.kode}">${b.kode} - ${b.nama} (Stok: ${b.stokAkhir} ${b.satuan || ''})</option>`
-        ).join('');
-
-      if (q && filtered.length === 1) {
-        selectEl.value = filtered[0].kode;
-      } else if (filtered.some(b => b.kode === prevValue)) {
-        selectEl.value = prevValue;
-      }
-
+      const isManager = activeDivisi === 'ALL';
+      const allBarang = (appState.barang || []).filter(b => isManager || !isBarangHidden(b.kode));
+      const q = (document.getElementById(jenis + '-search')?.value || '').trim().toLowerCase();
+      const base = jenis === 'keluar' ? allBarang.filter(b => Number(b.stokAkhir || 0) > 0) : allBarang;
+      const filtered = q ? base.filter(b => String(b.nama).toLowerCase().includes(q) || String(b.kode).toLowerCase().includes(q)) : base;
+      const sel = document.getElementById(jenis + '-kode');
+      sel.innerHTML = `<option value="">-- Pilih Barang (${filtered.length}) --</option>` + filtered.map(b => `<option value="${b.kode}">${b.kode} - ${b.nama} (Stok: ${b.stokAkhir})</option>`).join('');
       if (jenis === 'keluar') hitungEstimasiKeluar();
     }
 
     function hitungEstimasiKeluar() {
-      const selectEl = document.getElementById('keluar-kode');
-      const inputEl = document.getElementById('keluar-jumlah');
-      const estEl = document.getElementById('keluar-estimasi');
-      if (!selectEl || !estEl) return;
-
-      const kode = selectEl.value;
-      if (!kode) {
-        estEl.className = 'text-xs font-medium text-slate-500 mt-1.5';
-        estEl.innerText = 'Pilih barang untuk melihat stok saat ini.';
-        return;
-      }
-
+      const kode = document.getElementById('keluar-kode')?.value;
+      const est = document.getElementById('keluar-estimasi');
       const item = (appState.barang || []).find(b => b.kode === kode);
-      if (!item) return;
-
-      const sisaRaw = inputEl ? inputEl.value : '';
-      if (sisaRaw === '') {
-        estEl.className = 'text-xs font-medium text-slate-600 mt-1.5';
-        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan}`;
-        return;
-      }
-
-      const sisa = Number(sisaRaw);
-      const selisih = item.stokAkhir - sisa;
-      if (selisih < 0) {
-        estEl.className = 'text-xs font-semibold text-rose-600 mt-1.5';
-        estEl.innerText = `Stok akhir (${sisa}) melebihi stok saat ini (${item.stokAkhir} ${item.satuan})!`;
-      } else {
-        estEl.className = 'text-xs font-semibold text-emerald-600 mt-1.5';
-        estEl.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan} → Otomatis tercatat keluar: ${selisih} ${item.satuan}`;
-      }
+      if (!item) { est.innerText = 'Pilih barang untuk melihat stok saat ini.'; return; }
+      const sisaRaw = document.getElementById('keluar-jumlah')?.value;
+      if (sisaRaw === '') { est.innerText = `Stok saat ini: ${item.stokAkhir} ${item.satuan || ''}`; return; }
+      const selisih = item.stokAkhir - Number(sisaRaw);
+      est.innerText = selisih < 0 ? 'Stok akhir melebihi stok saat ini!' : `Otomatis tercatat keluar: ${selisih} ${item.satuan || ''}`;
     }
 
-    function openModalBarang() {
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-      setVal('brg-kode', '');
-      setVal('brg-kategori', '');
-      setVal('brg-nama', '');
-      setVal('brg-stok', 0);
-      setVal('brg-min-stok', MIN_STOCK_THRESHOLD);
-      setVal('brg-satuan', '');
-      setVal('brg-harga-beli', 0);
-      setVal('brg-isi-item', 0);
-      setVal('brg-yield-persen', 100);
-      const divWrap = document.getElementById('brg-divisi-wrapper');
-      if (divWrap) divWrap.classList.toggle('hidden', activeDivisi !== 'ALL');
-      setVal('brg-divisi', activeDivisi === 'ALL' ? 'BAR' : activeDivisi);
-      const modal = document.getElementById('modal-barang');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeModalBarang() {
-      const modal = document.getElementById('modal-barang');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function submitBarangBaru(e) {
-      e.preventDefault();
-      const isiPerItem = Number(document.getElementById('brg-isi-item')?.value) || 0;
-      const yieldPersen = Number(document.getElementById('brg-yield-persen')?.value);
-      const safeYield = isNaN(yieldPersen) ? 100 : Math.min(100, Math.max(0, yieldPersen));
-      const payload = {
-        kode: (document.getElementById('brg-kode')?.value || '').trim().toUpperCase(),
-        nama: (document.getElementById('brg-nama')?.value || '').trim(),
-        kategori: (document.getElementById('brg-kategori')?.value || '').trim(),
-        stokAwal: Number(document.getElementById('brg-stok')?.value) || 0,
-        minStock: Number(document.getElementById('brg-min-stok')?.value) || MIN_STOCK_THRESHOLD,
-        satuan: (document.getElementById('brg-satuan')?.value || '').trim(),
-        hargaBeli: Number(document.getElementById('brg-harga-beli')?.value) || 0,
-        isiPerItem,
-        yieldPersen: safeYield,
-        itemTerbuang: Number((isiPerItem * (1 - safeYield / 100)).toFixed(2)),
-        divisi: activeDivisi === 'ALL' ? (document.getElementById('brg-divisi')?.value || 'BAR') : activeDivisi
-      };
-
-      if (!USE_API) {
-        if (mockBarang.some(b => b.kode === payload.kode)) {
-          showToast('Kode Barang sudah ada!', 'error');
-          return;
-        }
-        mockBarang.push({ ...payload, totalMasuk: 0, totalKeluar: 0, stokAkhir: payload.stokAwal });
-        closeModalBarang();
-        showToast('Barang berhasil ditambahkan (mode preview)!');
-        refreshData();
-        return;
-      }
-
-      showLoader('Menyimpan barang baru...');
-      callGAS('addBarang', payload)
-        .then(res => {
-          hideLoader();
-          if (res && res.success) {
-            closeModalBarang();
-            showToast(res.message || 'Barang berhasil ditambahkan!');
-            refreshData();
-          } else {
-            showToast((res && res.message) || 'Gagal menambah barang', 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
-    }
-
-    function hitungTerbuangModal() {
-      const yieldEl = document.getElementById('edit-yield-persen');
-      const terbuangEl = document.getElementById('edit-item-terbuang');
-      if (!terbuangEl) return;
-      const yRaw = yieldEl ? Number(yieldEl.value) : 100;
-      const y = isNaN(yRaw) ? 100 : Math.min(100, Math.max(0, yRaw));
-      const pct = Math.max(0, Number((100 - y).toFixed(2)));
-      terbuangEl.value = `${pct}%`;
-    }
-
-    function openModalEditStok(kode) {
-      const item = (appState.barang || []).find(b => String(b.kode) === String(kode));
-      if (!item) {
-        showToast('Data barang tidak ditemukan.', 'error');
-        return;
-      }
+    function toggleRiwayatLimit(jenis) { showAllRiwayat[jenis] = !showAllRiwayat[jenis]; renderTabelTransaksi(); }
+    function renderTabelTransaksi() {
       const isManager = activeDivisi === 'ALL';
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-
-      setVal('edit-kode', item.kode || '');
-      setTxt('edit-modal-title', isManager ? 'Edit Data Barang (Manager)' : 'Edit Stok Barang');
-      setTxt('edit-nama-label', `${item.kode} • ${item.nama}`);
-      setTxt('edit-stok-awal-label', `Stok Awal: ${item.stokAwal || 0}`);
-      setVal('edit-masuk', item.totalMasuk || 0);
-      setVal('edit-stok-akhir', item.stokAkhir || 0);
-
-      const mgrFields = document.getElementById('edit-manager-fields');
-      if (mgrFields) mgrFields.classList.toggle('hidden', !isManager);
-
-      if (isManager) {
-        setVal('edit-nama', item.nama || '');
-        setVal('edit-kategori', item.kategori || '');
-        setVal('edit-stok-awal', item.stokAwal || 0);
-        setVal('edit-min-stok', item.minStock !== undefined ? item.minStock : MIN_STOCK_THRESHOLD);
-        setVal('edit-satuan', item.satuan || '');
-        setVal('edit-harga-beli', item.hargaBeli || 0);
-        setVal('edit-divisi', item.divisi || 'BAR');
-        setVal('edit-isi-item', item.isiPerItem || 0);
-        setVal('edit-yield-persen', item.yieldPersen !== undefined ? item.yieldPersen : 100);
-        hitungTerbuangModal();
-      }
-
-      const modal = document.getElementById('modal-edit-stok');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeModalEditStok() {
-      const modal = document.getElementById('modal-edit-stok');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function submitEditStok(e) {
-      e.preventDefault();
-      const isManager = activeDivisi === 'ALL';
-      const kode = (document.getElementById('edit-kode')?.value || '').trim().toUpperCase();
-      const payload = {
-        kode,
-        totalMasuk: Number(document.getElementById('edit-masuk')?.value) || 0,
-        stokAkhir: Number(document.getElementById('edit-stok-akhir')?.value) || 0,
-        divisi: isManager ? (document.getElementById('edit-divisi')?.value || 'BAR') : activeDivisi
-      };
-
-      if (isManager) {
-        const isiPerItem = Number(document.getElementById('edit-isi-item')?.value) || 0;
-        const yieldPersen = Number(document.getElementById('edit-yield-persen')?.value);
-        const safeYield = isNaN(yieldPersen) ? 100 : Math.min(100, Math.max(0, yieldPersen));
-        payload.nama = (document.getElementById('edit-nama')?.value || '').trim();
-        payload.kategori = (document.getElementById('edit-kategori')?.value || '').trim();
-        payload.stokAwal = Number(document.getElementById('edit-stok-awal')?.value) || 0;
-        payload.minStock = Number(document.getElementById('edit-min-stok')?.value) || 0;
-        payload.satuan = (document.getElementById('edit-satuan')?.value || '').trim();
-        payload.hargaBeli = Number(document.getElementById('edit-harga-beli')?.value) || 0;
-        payload.isiPerItem = isiPerItem;
-        payload.yieldPersen = safeYield;
-        payload.itemTerbuang = Number((isiPerItem * (1 - safeYield / 100)).toFixed(2));
-      }
-
-      if (!USE_API) {
-        const item = mockBarang.find(b => b.kode === kode);
-        if (item) {
-          if (isManager) Object.assign(item, payload);
-          else {
-            item.totalMasuk = payload.totalMasuk;
-            item.stokAkhir = payload.stokAkhir;
-          }
-          item.totalKeluar = Math.max(0, (item.stokAwal || 0) + (item.totalMasuk || 0) - (item.stokAkhir || 0));
+      const list = (appState.transaksi || []).filter(t => isManager || !isBarangHidden(t.kodeBarang));
+      const render = (tbodyId, btnId, jenis, data, badge) => {
+        const tbody = document.getElementById(tbodyId);
+        const btn = document.getElementById(btnId);
+        const view = showAllRiwayat[jenis] ? data : data.slice(0, RIWAYAT_LIMIT);
+        if (btn) {
+          btn.classList.toggle('hidden', data.length <= RIWAYAT_LIMIT);
+          btn.innerText = showAllRiwayat[jenis] ? 'Persingkat' : `Tampilkan Semua (${data.length})`;
         }
-        closeModalEditStok();
-        showToast('Perubahan disimpan (mode preview)!');
-        refreshData();
-        return;
-      }
-
-      showLoader('Menyimpan perubahan...');
-      callGAS('updateStokBarang', payload)
-        .then(res => {
-          hideLoader();
-          if (res && res.success) {
-            closeModalEditStok();
-            showToast(res.message || 'Stok berhasil diperbarui!');
-            refreshData();
-          } else {
-            showToast((res && res.message) || 'Gagal memperbarui stok', 'error');
-          }
-        })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
+        tbody.innerHTML = view.length === 0
+          ? '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada riwayat.</td></tr>'
+          : view.map(t => `<tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap" title="${t.tanggal || ''}">${formatTanggalRingkas(t.tanggal)}</td>
+            <td class="px-4 py-3 text-xs font-semibold text-slate-700">${t.kodeBarang || '-'}</td>
+            <td class="px-4 py-3 text-xs text-slate-800">${t.namaBarang || '-'}</td>
+            <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${badge}">${t.jumlah ?? 0}</span></td>
+            <td class="px-4 py-3 text-xs text-slate-500">${t.keterangan || '-'}</td>
+          </tr>`).join('');
+      };
+      render('tbody-masuk', 'btn-toggle-masuk', 'MASUK', list.filter(t => t.jenis === 'MASUK'), 'bg-emerald-100 text-emerald-700');
+      render('tbody-keluar', 'btn-toggle-keluar', 'KELUAR', list.filter(t => t.jenis === 'KELUAR'), 'bg-rose-100 text-rose-700');
     }
 
     function submitTransaksi(e, jenis) {
@@ -2747,375 +891,57 @@
       const prefix = jenis === 'MASUK' ? 'masuk' : 'keluar';
       const payload = {
         jenis,
-        tanggal: document.getElementById(prefix + '-tanggal')?.value || '',
-        kodeBarang: document.getElementById(prefix + '-kode')?.value || '',
-        jumlah: Number(document.getElementById(prefix + '-jumlah')?.value) || 0,
-        keterangan: (document.getElementById(prefix + '-ket')?.value || '').trim(),
+        tanggal: document.getElementById(prefix + '-tanggal').value,
+        kodeBarang: document.getElementById(prefix + '-kode').value,
+        jumlah: Number(document.getElementById(prefix + '-jumlah').value || 0),
+        keterangan: document.getElementById(prefix + '-ket').value.trim(),
         divisi: activeDivisi
       };
-
-      if (!USE_API) {
-        const item = mockBarang.find(b => b.kode === payload.kodeBarang);
-        if (!item) return showToast('Barang tidak ditemukan.', 'error');
-        const trxDivisi = normalizeDivisi(item.divisi) === 'BOTH' ? 'BOTH' : activeDivisi;
-        if (jenis === 'MASUK') {
-          item.totalMasuk += payload.jumlah;
-          item.stokAkhir += payload.jumlah;
-        } else {
-          const keluar = item.stokAkhir - payload.jumlah;
-          if (keluar < 0) return showToast('Stok akhir melebihi stok saat ini.', 'error');
-          item.totalKeluar += keluar;
-          item.stokAkhir = payload.jumlah;
-          payload.jumlah = keluar;
-        }
-        mockTransaksi.unshift({ id: 'TRX-' + Date.now(), namaBarang: item.nama, ...payload, divisi: trxDivisi });
-        showToast(`Transaksi ${jenis} tersimpan (mode preview)!`);
-        refreshData();
-        return;
-      }
-
-      const selectedItem = (appState.barang || []).find(b => b.kode === payload.kodeBarang);
-      if (selectedItem && normalizeDivisi(selectedItem.divisi) === 'BOTH') {
-        payload.divisi = 'BOTH';
-      }
-
-      showLoader(`Menyimpan transaksi ${jenis}...`);
+      if (activeDivisi !== 'ALL' && isBarangHidden(payload.kodeBarang)) return showToast('Barang ini disembunyikan oleh Manager Store.', 'error');
+      showLoader('Menyimpan transaksi...');
       callGAS('addTransaksi', payload)
         .then(res => {
           hideLoader();
           if (res && res.success) {
-            const ketEl = document.getElementById(prefix + '-ket');
-            const jmlEl = document.getElementById(prefix + '-jumlah');
-            if (ketEl) ketEl.value = '';
-            if (jmlEl) jmlEl.value = '';
-            showToast(res.message || `Transaksi ${jenis} berhasil disimpan!`);
+            document.getElementById(prefix + '-jumlah').value = '';
+            document.getElementById(prefix + '-ket').value = '';
+            showToast(res.message || 'Transaksi tersimpan!');
             refreshData();
-          } else {
-            showToast((res && res.message) || `Gagal menyimpan transaksi ${jenis}`, 'error');
-          }
+          } else showToast((res && res.message) || 'Gagal menyimpan', 'error');
         })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
+        .catch(err => { hideLoader(); showToast('Error: ' + err.message, 'error'); });
     }
 
-    let showAllRiwayat = { MASUK: false, KELUAR: false };
-    const RIWAYAT_LIMIT = 10;
-
-    function formatTanggalRingkas(val) {
-      if (!val) return '-';
-      const s = String(val).trim();
-      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (isoMatch) {
-        return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1].slice(2)}`;
-      }
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) {
-        const dd = String(d.getDate()).padStart(2, '0');
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const yy = String(d.getFullYear()).slice(2);
-        return `${dd}/${mm}/${yy}`;
-      }
-      return s.slice(0, 10);
-    }
-
-    function toggleRiwayatLimit(jenis) {
-      showAllRiwayat[jenis] = !showAllRiwayat[jenis];
-      renderTabelTransaksi();
-    }
-
-    function renderTabelTransaksi() {
-      const list = appState.transaksi || [];
-      const masukList = list.filter(t => t.jenis === 'MASUK');
-      const keluarList = list.filter(t => t.jenis === 'KELUAR');
-
-      const renderRows = (tbodyId, btnId, jenis, data, badgeClass) => {
-        const tbody = document.getElementById(tbodyId);
-        const btn = document.getElementById(btnId);
-        if (!tbody) return;
-        if (data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada riwayat transaksi.</td></tr>';
-          if (btn) btn.classList.add('hidden');
-          return;
-        }
-
-        const isExpanded = showAllRiwayat[jenis];
-        const visibleData = isExpanded ? data : data.slice(0, RIWAYAT_LIMIT);
-        if (btn) {
-          if (data.length > RIWAYAT_LIMIT) {
-            btn.classList.remove('hidden');
-            btn.innerText = isExpanded ? 'Persingkat' : `Tampilkan Semua (${data.length})`;
-          } else {
-            btn.classList.add('hidden');
-          }
-        }
-
-        tbody.innerHTML = visibleData.map(t => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap" title="${t.tanggal || '-'}">${formatTanggalRingkas(t.tanggal)}</td>
-            <td class="px-4 py-3 text-xs font-semibold text-slate-700 whitespace-nowrap">${t.kodeBarang || '-'}</td>
-            <td class="px-4 py-3 text-xs font-medium text-slate-800">${t.namaBarang || '-'}</td>
-            <td class="px-4 py-3 text-center">
-              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${t.jumlah ?? 0}</span>
-            </td>
-            <td class="px-4 py-3 text-xs text-slate-500">${t.keterangan || '-'}</td>
-          </tr>
-        `).join('');
+    function openModalBarang() { document.getElementById('modal-barang').classList.remove('hidden'); }
+    function closeModalBarang() { document.getElementById('modal-barang').classList.add('hidden'); }
+    function submitBarangBaru(e) {
+      e.preventDefault();
+      const payload = {
+        kode: document.getElementById('brg-kode').value.trim().toUpperCase(),
+        kategori: document.getElementById('brg-kategori').value.trim(),
+        nama: document.getElementById('brg-nama').value.trim(),
+        stokAwal: Number(document.getElementById('brg-stok').value || 0),
+        minStock: Number(document.getElementById('brg-min-stok').value || 10),
+        satuan: document.getElementById('brg-satuan').value.trim(),
+        divisi: document.getElementById('brg-divisi').value
       };
-
-      renderRows('tbody-masuk', 'btn-toggle-masuk', 'MASUK', masukList, 'bg-emerald-100 text-emerald-700');
-      renderRows('tbody-keluar', 'btn-toggle-keluar', 'KELUAR', keluarList, 'bg-rose-100 text-rose-700');
-    }
-
-    // State & fungsi WIP / Prep (Manager Store)
-    let wipRecipes = [];
-    try {
-      wipRecipes = JSON.parse(localStorage.getItem('wipRecipes_v1') || '[]');
-    } catch (e) {
-      wipRecipes = [];
-    }
-
-    function wipInitIfNeeded() {
-      const tbody = document.getElementById('wip-ingredients-body');
-      if (tbody && tbody.children.length === 0) {
-        wipAddIngredientRow();
-      }
-      wipRenderSaved();
-    }
-
-    function wipAddIngredientRow(nama = '', qty = '', satuan = 'gr', harga = '', kode = '') {
-      const tbody = document.getElementById('wip-ingredients-body');
-      if (!tbody) return;
-      const tr = document.createElement('tr');
-      tr.className = 'wip-row';
-      tr.innerHTML = `
-        <td class="px-2 py-2 space-y-1">
-          <input type="text" value="${nama}" oninput="wipFilterInventory(this)" placeholder="Cari nama / kode bahan..." class="wip-ing-nama w-full px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-1 focus:ring-cyan-500 outline-none">
-          <select onchange="wipOnSelectInventory(this)" class="wip-ing-select w-full px-2 py-1 text-[11px] border border-cyan-200 bg-cyan-50/40 rounded-lg focus:ring-1 focus:ring-cyan-500 outline-none">
-            ${fcBuildInventoryOptions(kode, nama)}
-          </select>
-        </td>
-        <td class="px-2 py-2">
-          <input type="number" step="any" min="0" value="${qty}" oninput="wipCalculate()" placeholder="0" class="wip-ing-qty w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-1 focus:ring-cyan-500 outline-none">
-        </td>
-        <td class="px-2 py-2">
-          <input type="text" value="${satuan}" placeholder="gr/ml" class="wip-ing-satuan w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-1 focus:ring-cyan-500 outline-none">
-        </td>
-        <td class="px-2 py-2">
-          <input type="number" step="any" min="0" value="${harga}" oninput="wipCalculate()" placeholder="0" class="wip-ing-harga w-full px-2 py-1.5 text-right border border-slate-200 rounded-lg focus:ring-1 focus:ring-cyan-500 outline-none">
-        </td>
-        <td class="px-3 py-2 text-right font-semibold text-slate-700 wip-ing-subtotal">Rp 0</td>
-        <td class="px-2 py-2 text-center">
-          <button type="button" onclick="this.closest('tr').remove(); wipCalculate();" class="text-rose-400 hover:text-rose-600 p-1" title="Hapus baris">
-            <i class="fa-solid fa-trash text-xs"></i>
-          </button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-      wipCalculate();
-    }
-
-    function wipFilterInventory(inputEl) {
-      const tr = inputEl.closest('tr');
-      if (!tr) return;
-      const sel = tr.querySelector('.wip-ing-select');
-      if (!sel) return;
-      const q = inputEl.value || '';
-      const prev = sel.value;
-      sel.innerHTML = fcBuildInventoryOptions(prev, q);
-      const items = (appState.barang || []).filter(b =>
-        !q.trim() ||
-        String(b.nama || '').toLowerCase().includes(q.trim().toLowerCase()) ||
-        String(b.kode || '').toLowerCase().includes(q.trim().toLowerCase()) ||
-        String(b.kategori || '').toLowerCase().includes(q.trim().toLowerCase())
-      );
-      if (q.trim() && items.length === 1) {
-        sel.value = String(items[0].kode || '');
-        wipOnSelectInventory(sel);
-      }
-    }
-
-    function wipOnSelectInventory(selectEl) {
-      const tr = selectEl.closest('tr');
-      if (!tr) return;
-      const kode = selectEl.value;
-      const item = (appState.barang || []).find(b => String(b.kode || '') === kode);
-      if (!item) return;
-      const namaInput = tr.querySelector('.wip-ing-nama');
-      const satuanInput = tr.querySelector('.wip-ing-satuan');
-      const hargaInput = tr.querySelector('.wip-ing-harga');
-      if (namaInput) namaInput.value = item.nama || '';
-      if (satuanInput && item.satuan) satuanInput.value = item.satuan;
-      if (hargaInput) hargaInput.value = fcCalcUnitCost(item);
-      wipCalculate();
-    }
-
-    function wipCalculate() {
-      let totalHpp = 0;
-      document.querySelectorAll('#wip-ingredients-body .wip-row').forEach(tr => {
-        const qty = Number(tr.querySelector('.wip-ing-qty')?.value) || 0;
-        const harga = Number(tr.querySelector('.wip-ing-harga')?.value) || 0;
-        const sub = qty * harga;
-        totalHpp += sub;
-        const subEl = tr.querySelector('.wip-ing-subtotal');
-        if (subEl) subEl.innerText = formatRupiah(sub);
-      });
-      const yieldQty = Number(document.getElementById('wip-yield-qty')?.value) || 0;
-      const yieldSatuan = (document.getElementById('wip-yield-satuan')?.value || 'ml').trim();
-      const unitCost = yieldQty > 0 ? totalHpp / yieldQty : 0;
-
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-      setTxt('wip-res-hpp', formatRupiah(totalHpp));
-      setTxt('wip-res-yield', `${yieldQty} ${yieldSatuan}`);
-      setTxt('wip-res-unit-cost', formatRupiah(unitCost));
-      return { totalHpp, yieldQty, yieldSatuan, unitCost };
-    }
-
-    function wipResetForm() {
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-      setVal('wip-kode', '');
-      setVal('wip-nama', '');
-      setVal('wip-divisi', 'BAR');
-      setVal('wip-yield-qty', '1');
-      setVal('wip-yield-satuan', 'ml');
-      const tbody = document.getElementById('wip-ingredients-body');
-      if (tbody) tbody.innerHTML = '';
-      wipAddIngredientRow();
-      wipCalculate();
-    }
-
-    function wipSave() {
-      const kode = (document.getElementById('wip-kode')?.value || '').trim().toUpperCase();
-      const nama = (document.getElementById('wip-nama')?.value || '').trim();
-      const divisi = document.getElementById('wip-divisi')?.value || 'BAR';
-      if (!kode || !nama) {
-        showToast('Kode WIP dan Nama WIP wajib diisi!', 'error');
-        return;
-      }
-      const { totalHpp, yieldQty, yieldSatuan, unitCost } = wipCalculate();
-      if (yieldQty <= 0) {
-        showToast('Hasil Batch (Total Yield) harus lebih dari 0!', 'error');
-        return;
-      }
-
-      const ingredients = [];
-      document.querySelectorAll('#wip-ingredients-body .wip-row').forEach(tr => {
-        const ingNama = (tr.querySelector('.wip-ing-nama')?.value || '').trim();
-        const qty = Number(tr.querySelector('.wip-ing-qty')?.value) || 0;
-        const satuan = (tr.querySelector('.wip-ing-satuan')?.value || '').trim();
-        const harga = Number(tr.querySelector('.wip-ing-harga')?.value) || 0;
-        const ingKode = tr.querySelector('.wip-ing-select')?.value || '';
-        if (ingNama || qty > 0) {
-          ingredients.push({ kode: ingKode, nama: ingNama, qty, satuan, harga });
-        }
-      });
-
-      const wipItem = { kode, nama, divisi, totalHpp, yieldQty, yieldSatuan, unitCost: Number(unitCost.toFixed(2)), ingredients };
-      const idx = wipRecipes.findIndex(w => w.kode === kode);
-      if (idx >= 0) wipRecipes[idx] = wipItem;
-      else wipRecipes.unshift(wipItem);
-      try { localStorage.setItem('wipRecipes_v1', JSON.stringify(wipRecipes)); } catch (e) {}
-
-      // Sinkronkan ke Daftar Barang sebagai kategori WIP agar bisa dipakai di Food Cost
-      const existingBarang = (appState.barang || []).find(b => String(b.kode).toUpperCase() === kode);
-      const barangPayload = {
-        kode,
-        nama,
-        kategori: 'WIP',
-        stokAwal: existingBarang ? existingBarang.stokAwal : 0,
-        totalMasuk: existingBarang ? existingBarang.totalMasuk : 0,
-        stokAkhir: existingBarang ? existingBarang.stokAkhir : 0,
-        minStock: existingBarang ? (existingBarang.minStock ?? MIN_STOCK_THRESHOLD) : 0,
-        satuan: yieldSatuan,
-        hargaBeli: Number(unitCost.toFixed(2)),
-        isiPerItem: 1,
-        yieldPersen: 100,
-        itemTerbuang: 0,
-        divisi
-      };
-
-      wipRenderSaved();
-
-      if (!USE_API) {
-        const mIdx = mockBarang.findIndex(b => b.kode === kode);
-        if (mIdx >= 0) Object.assign(mockBarang[mIdx], barangPayload);
-        else mockBarang.push({ ...barangPayload, totalKeluar: 0 });
-        showToast(`WIP ${nama} tersimpan & masuk Daftar Barang!`);
-        refreshData();
-        wipResetForm();
-        return;
-      }
-
-      showLoader('Menyimpan WIP ke Daftar Barang...');
-      const action = existingBarang ? 'updateStokBarang' : 'addBarang';
-      callGAS(action, barangPayload)
+      showLoader('Menyimpan barang...');
+      callGAS('addBarang', payload)
         .then(res => {
           hideLoader();
-          if (res && res.success) {
-            showToast(`WIP ${nama} tersimpan & tersinkron ke Daftar Barang!`);
-            refreshData();
-            wipResetForm();
-          } else {
-            showToast((res && res.message) || 'WIP tersimpan lokal, gagal sinkron Sheet', 'error');
-          }
+          if (res && res.success) { closeModalBarang(); showToast('Barang ditambahkan!'); refreshData(); }
+          else showToast((res && res.message) || 'Gagal menambah barang', 'error');
         })
-        .catch(err => {
-          hideLoader();
-          showToast('Error: ' + err.message, 'error');
-        });
+        .catch(err => { hideLoader(); showToast('Error: ' + err.message, 'error'); });
     }
 
-    function wipRenderSaved() {
-      const tbody = document.getElementById('wip-saved-tbody');
-      const countEl = document.getElementById('wip-saved-count');
-      if (countEl) countEl.innerText = `${wipRecipes.length} WIP`;
-      if (!tbody) return;
-      if (wipRecipes.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada WIP tersimpan.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = wipRecipes.map(w => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="px-4 py-3 font-semibold text-slate-700">${w.kode}</td>
-          <td class="px-4 py-3 font-semibold text-slate-800">${w.nama}</td>
-          <td class="px-4 py-3 text-center text-slate-500">${w.divisi}</td>
-          <td class="px-4 py-3 text-right text-slate-600">${formatRupiah(w.totalHpp)}</td>
-          <td class="px-4 py-3 text-center font-medium text-slate-700">${w.yieldQty} ${w.yieldSatuan}</td>
-          <td class="px-4 py-3 text-right font-bold text-cyan-700">${formatRupiah(w.unitCost)}</td>
-          <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
-            <button type="button" onclick="wipLoad('${w.kode}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg" title="Edit"><i class="fa-solid fa-pen"></i></button>
-            <button type="button" onclick="wipDelete('${w.kode}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function wipLoad(kode) {
-      const w = wipRecipes.find(x => x.kode === kode);
-      if (!w) return;
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-      setVal('wip-kode', w.kode);
-      setVal('wip-nama', w.nama);
-      setVal('wip-divisi', w.divisi || 'BAR');
-      setVal('wip-yield-qty', w.yieldQty || 1);
-      setVal('wip-yield-satuan', w.yieldSatuan || 'ml');
-      const tbody = document.getElementById('wip-ingredients-body');
-      if (tbody) {
-        tbody.innerHTML = '';
-        const list = Array.isArray(w.ingredients) ? w.ingredients : [];
-        if (list.length === 0) wipAddIngredientRow();
-        else list.forEach(ing => wipAddIngredientRow(ing.nama || '', ing.qty || '', ing.satuan || 'gr', ing.harga || '', ing.kode || ''));
-      }
-      wipCalculate();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function wipDelete(kode) {
-      wipRecipes = wipRecipes.filter(w => w.kode !== kode);
-      try { localStorage.setItem('wipRecipes_v1', JSON.stringify(wipRecipes)); } catch (e) {}
-      wipRenderSaved();
-      showToast('WIP dihapus dari daftar.');
+    function kirimPeringatanWA() {
+      const isManager = activeDivisi === 'ALL';
+      const allBarang = (appState.barang || []).filter(b => isManager || !isBarangHidden(b.kode));
+      const lowItems = allBarang.filter(b => b.stokAkhir < (b.minStock ?? MIN_STOCK_THRESHOLD));
+      if (lowItems.length === 0) return showToast('Tidak ada barang yang menipis.', 'error');
+      const text = `*STOCK ORDER (${activeDivisi})*\n\n` + lowItems.map((b, i) => `${i + 1}. ${b.nama} (${b.kode}) - Sisa: ${b.stokAkhir} ${b.satuan || ''}`).join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
   </script>
 </body>
