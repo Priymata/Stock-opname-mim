@@ -8,6 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     body { font-family: 'Inter', sans-serif; }
@@ -197,68 +200,25 @@
         </div>
 
         <div id="manager-dashboard-panel" class="hidden space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 text-white p-4 sm:p-5 rounded-2xl shadow-md">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-medium text-indigo-100">Total Item</span>
-                <i class="fa-solid fa-boxes-stacked text-indigo-200"></i>
-              </div>
-              <p id="mgr-total-jenis" class="text-2xl sm:text-3xl font-bold">0</p>
-              <p class="text-[11px] text-indigo-100 mt-1">Gabungan BAR & KITCHEN</p>
-            </div>
-            <div class="bg-white border border-slate-200 p-4 sm:p-5 rounded-2xl shadow-xs">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-500">Total Stok Akhir</span>
-                <i class="fa-solid fa-cubes text-indigo-500"></i>
-              </div>
-              <p id="mgr-total-stok" class="text-2xl sm:text-3xl font-bold text-slate-800">0</p>
-              <p class="text-[11px] text-slate-400 mt-1">Akumulasi seluruh unit</p>
-            </div>
-            <div class="bg-white border border-emerald-200 p-4 sm:p-5 rounded-2xl shadow-xs">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-emerald-600">Total Masuk</span>
-                <i class="fa-solid fa-arrow-trend-up text-emerald-500"></i>
-              </div>
-              <p id="mgr-total-masuk" class="text-2xl sm:text-3xl font-bold text-emerald-600">0</p>
-              <p class="text-[11px] text-slate-400 mt-1">Seluruh barang masuk</p>
-            </div>
-            <div class="bg-white border border-rose-200 p-4 sm:p-5 rounded-2xl shadow-xs">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-rose-600">Total Keluar</span>
-                <i class="fa-solid fa-arrow-trend-down text-rose-500"></i>
-              </div>
-              <p id="mgr-total-keluar" class="text-2xl sm:text-3xl font-bold text-rose-600">0</p>
-              <p class="text-[11px] text-slate-400 mt-1">Seluruh pemakaian</p>
-            </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="toggleModalDownload(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-download"></i> Download Laporan</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-indigo-200 shadow-xs flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-mug-hot"></i>
-                </div>
-                <div>
-                  <h4 class="text-sm font-bold text-slate-800">Divisi BAR</h4>
-                  <p id="mgr-bar-summary" class="text-xs text-slate-500 mt-0.5">0 Item • 0 Stok Akhir</p>
-                </div>
-              </div>
-              <span id="mgr-bar-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-xs flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-utensils"></i>
-                </div>
-                <div>
-                  <h4 class="text-sm font-bold text-slate-800">Divisi KITCHEN</h4>
-                  <p id="mgr-kitchen-summary" class="text-xs text-slate-500 mt-0.5">0 Item • 0 Stok Akhir</p>
-                </div>
-              </div>
-              <span id="mgr-kitchen-low" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 Order</span>
-            </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <h3 class="text-base font-bold text-slate-800 mb-3">Status Menu</h3>
+            <p id="md-ringkasan" class="text-xs text-slate-500 mb-3"></p>
+            <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="px-4 py-2 text-left whitespace-nowrap">Menu</th><th class="px-4 py-2 text-left whitespace-nowrap">Kategori</th><th class="px-4 py-2 text-left whitespace-nowrap">Food Cost</th><th class="px-4 py-2 text-left whitespace-nowrap">Target</th><th class="px-4 py-2 text-left whitespace-nowrap">Status</th></tr></thead><tbody id="md-status" class="divide-y divide-slate-100"></tbody></table></div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <h3 class="text-base font-bold text-slate-800 mb-3">Food Cost per Kategori</h3>
+            <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="px-4 py-2 text-left whitespace-nowrap">Kategori</th><th class="px-4 py-2 text-left whitespace-nowrap">Menu</th><th class="px-4 py-2 text-left whitespace-nowrap">Total HPP</th><th class="px-4 py-2 text-left whitespace-nowrap">Total Harga Jual</th><th class="px-4 py-2 text-left whitespace-nowrap">Food Cost</th></tr></thead><tbody id="md-kategori" class="divide-y divide-slate-100"></tbody></table></div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <h3 class="text-base font-bold text-slate-800 mb-3">Food Cost Tertinggi (5 Menu)</h3>
+            <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="px-4 py-2 text-left whitespace-nowrap">Menu</th><th class="px-4 py-2 text-left whitespace-nowrap">Kategori</th><th class="px-4 py-2 text-left whitespace-nowrap">HPP</th><th class="px-4 py-2 text-left whitespace-nowrap">Harga Jual</th><th class="px-4 py-2 text-left whitespace-nowrap">Food Cost</th></tr></thead><tbody id="md-tertinggi" class="divide-y divide-slate-100"></tbody></table></div>
           </div>
         </div>
 
+        <div id="staff-dashboard" class="space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div id="dash-card-chart" class="dash-card lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <h3 class="text-base font-bold text-slate-800 mb-4">Grafik Stok Masuk vs Barang Keluar</h3>
@@ -295,6 +255,7 @@
             </div>
           </div>
           <div id="low-stock-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
+        </div>
         </div>
       </section>
 
@@ -480,6 +441,9 @@
                 <input type="text" id="fc-nama-menu" placeholder="Contoh: Es Kopi Susu Gula Aren" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
               </div>
               <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+                <input type="text" id="fc-kategori" list="fc-kategori-list" placeholder="Contoh: Kopi" class="w-full mb-2 px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none">
+                <datalist id="fc-kategori-list"><option value="Kopi"><option value="Non-Kopi"><option value="Makanan Utama"><option value="Snack"><option value="Dessert"></datalist>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Divisi</label>
                 <select id="fc-divisi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none">
                   <option value="BAR">BAR</option>
@@ -761,6 +725,15 @@
     </div>
   </div>
 
+  <div id="modal-download" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-3">
+      <h3 class="text-base font-bold text-slate-800">Download Laporan</h3>
+      <button type="button" onclick="downloadLaporan('pdf')" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold"><i class="fa-solid fa-file-pdf mr-2"></i>PDF</button>
+      <button type="button" onclick="downloadLaporan('excel')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold"><i class="fa-solid fa-file-excel mr-2"></i>Excel</button>
+      <button type="button" onclick="toggleModalDownload(false)" class="w-full py-2 rounded-xl bg-slate-100 text-slate-600 text-sm">Batal</button>
+    </div>
+  </div>
+
   <script>
     let appState = { barang: [], transaksi: [], summary: {} };
     let inventoryChart = null;
@@ -903,6 +876,8 @@
       document.getElementById('app-screen').classList.remove('hidden');
 
       document.getElementById('manager-dashboard-panel').classList.toggle('hidden', !isManager);
+      document.getElementById('staff-dashboard').classList.toggle('hidden', isManager);
+      document.getElementById('dashboard-subtitle').innerText = isManager ? 'Ringkasan food cost menu' : 'Ringkasan pergerakan stok dan peringatan barang menipis';
       document.getElementById('manager-badge').classList.toggle('hidden', !isManager);
       document.getElementById('nav-btn-manager-settings').classList.toggle('hidden', !isManager);
       document.getElementById('nav-btn-foodcost').classList.toggle('hidden', !isManager);
@@ -930,7 +905,6 @@
       if (isManager) {
         fcInitIfNeeded();
         wipInitIfNeeded();
-        muatResep();
       }
     }
 
@@ -971,6 +945,7 @@
     function refreshData() {
       showLoader(activeDivisi === 'ALL' ? 'Memuat semua data divisi...' : 'Memuat data Divisi ' + activeDivisi + '...');
       const diminta = activeDivisi;
+      if (diminta === 'ALL') muatResep();
       callGAS('getAppData', { divisi: diminta }, diminta === 'ALL' ? 'POST' : 'GET')
         .then(res => {
           hideLoader();
@@ -1003,22 +978,7 @@
       const allBarang = (appState.barang || []).filter(b => isManager || !isBarangHidden(b.kode));
       const allTrx = (appState.transaksi || []).filter(t => isManager || !isBarangHidden(t.kodeBarang));
 
-      if (isManager) {
-        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-        setTxt('mgr-total-jenis', allBarang.length);
-        setTxt('mgr-total-stok', allBarang.reduce((s, b) => s + Number(b.stokAkhir || 0), 0));
-        setTxt('mgr-total-masuk', allBarang.reduce((s, b) => s + Number(b.totalMasuk || 0), 0));
-        setTxt('mgr-total-keluar', allBarang.reduce((s, b) => s + Number(b.totalKeluar || 0), 0));
-
-        const barItems = allBarang.filter(b => (b.divisi || 'BAR').toUpperCase() === 'BAR');
-        const ktcItems = allBarang.filter(b => (b.divisi || '').toUpperCase() === 'KITCHEN');
-        const barLow = barItems.filter(b => Number(b.stokAkhir || 0) < (b.minStock ?? MIN_STOCK_THRESHOLD)).length;
-        const ktcLow = ktcItems.filter(b => Number(b.stokAkhir || 0) < (b.minStock ?? MIN_STOCK_THRESHOLD)).length;
-        setTxt('mgr-bar-summary', `${barItems.length} Item • ${barItems.reduce((s, b) => s + Number(b.stokAkhir || 0), 0)} Stok Akhir`);
-        setTxt('mgr-bar-low', `${barLow} Order`);
-        setTxt('mgr-kitchen-summary', `${ktcItems.length} Item • ${ktcItems.reduce((s, b) => s + Number(b.stokAkhir || 0), 0)} Stok Akhir`);
-        setTxt('mgr-kitchen-low', `${ktcLow} Order`);
-      }
+      if (isManager) return renderManagerDashboard();
 
       const chartCanvas = document.getElementById('inventoryChart');
       if (chartCanvas && typeof Chart !== 'undefined') {
@@ -1344,9 +1304,111 @@
     function fcResetForm() {
       fcEditingId = null;
       document.getElementById('fc-nama-menu').value = '';
+      document.getElementById('fc-kategori').value = '';
+      document.getElementById('fc-target-pct').value = '30';
       document.getElementById('fc-harga-jual').value = '0';
       document.getElementById('fc-ingredients-body').innerHTML = '';
       fcAddIngredientRow();
+    }
+
+    function fcEdit(id) {
+      const r = fcRecipes.find(x => x.id === id);
+      if (!r) return;
+      fcEditingId = r.id;
+      document.getElementById('fc-nama-menu').value = r.nama || '';
+      document.getElementById('fc-kategori').value = r.kategori || '';
+      document.getElementById('fc-divisi').value = r.divisi || 'BAR';
+      document.getElementById('fc-harga-jual').value = r.hargaJual || 0;
+      document.getElementById('fc-target-pct').value = r.targetPct || 30;
+      document.getElementById('fc-ingredients-body').innerHTML = '';
+      (r.ingredients || []).forEach(i => fcAddIngredientRow(i.nama, i.qty, i.satuan, i.harga, i.kode));
+      fcCalculate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================== DASHBOARD MANAGER ==================
+    function dataLaporan() {
+      const menu = fcRecipes.map(r => {
+        const jual = Number(r.hargaJual) || 0, hpp = Number(r.totalHpp) || 0, target = Number(r.targetPct) || 30;
+        const pct = jual > 0 ? hpp / jual * 100 : null;
+        const status = pct === null ? 'Belum ada harga' : pct <= target ? 'Ideal' : pct <= target + 5 ? 'Waspada' : 'Tidak Ideal';
+        return { nama: r.nama, kategori: (r.kategori || '').trim() || 'Tanpa Kategori', hpp, jual, target, pct, status };
+      });
+      const grup = {};
+      menu.filter(m => m.pct !== null).forEach(m => {
+        const key = m.kategori.toLowerCase();
+        const g = grup[key] || (grup[key] = { kategori: m.kategori, jumlah: 0, hpp: 0, jual: 0 });
+        g.jumlah++; g.hpp += m.hpp; g.jual += m.jual;
+      });
+      const kategori = Object.values(grup).map(g => ({ ...g, pct: g.hpp / g.jual * 100 })).sort((a, b) => b.pct - a.pct);
+      const tertinggi = menu.filter(m => m.pct !== null).sort((a, b) => b.pct - a.pct).slice(0, 5);
+      return { menu, kategori, tertinggi };
+    }
+
+    const persen = v => v === null ? '-' : v.toFixed(1) + '%';
+
+    function renderManagerDashboard() {
+      const { menu, kategori, tertinggi } = dataLaporan();
+      const isi = (id, rows) => {
+        document.getElementById(id).innerHTML = rows.length
+          ? rows.map(r => '<tr>' + r.map(c => `<td class="px-4 py-2 whitespace-nowrap">${c}</td>`).join('') + '</tr>').join('')
+          : '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada data resep.</td></tr>';
+      };
+      const warna = { 'Ideal': 'bg-emerald-100 text-emerald-700', 'Waspada': 'bg-amber-100 text-amber-700', 'Tidak Ideal': 'bg-rose-100 text-rose-700' };
+      const hitung = s => menu.filter(m => m.status === s).length;
+      document.getElementById('md-ringkasan').innerText = `${hitung('Ideal')} Ideal • ${hitung('Waspada')} Waspada • ${hitung('Tidak Ideal')} Tidak Ideal`;
+      isi('md-status', menu.map(m => [esc(m.nama), esc(m.kategori), persen(m.pct), m.target + '%',
+        `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${warna[m.status] || 'bg-slate-100 text-slate-600'}">${m.status}</span>`]));
+      isi('md-kategori', kategori.map(k => [esc(k.kategori), k.jumlah, formatRupiah(k.hpp), formatRupiah(k.jual), persen(k.pct)]));
+      isi('md-tertinggi', tertinggi.map(m => [esc(m.nama), esc(m.kategori), formatRupiah(m.hpp), formatRupiah(m.jual), persen(m.pct)]));
+    }
+
+    // ================== DOWNLOAD LAPORAN ==================
+    function toggleModalDownload(buka) {
+      document.getElementById('modal-download').classList.toggle('hidden', !buka);
+    }
+
+    function bagianLaporan(angkaMentah) {
+      const { menu, kategori, tertinggi } = dataLaporan();
+      const rp = v => angkaMentah ? Math.round(v) : formatRupiah(v);
+      return [
+        { nama: 'Status Menu', head: ['Menu', 'Kategori', 'Food Cost', 'Target', 'Status'],
+          rows: menu.map(m => [m.nama, m.kategori, persen(m.pct), m.target + '%', m.status]) },
+        { nama: 'Per Kategori', head: ['Kategori', 'Jumlah Menu', 'Total HPP', 'Total Harga Jual', 'Food Cost'],
+          rows: kategori.map(k => [k.kategori, k.jumlah, rp(k.hpp), rp(k.jual), persen(k.pct)]) },
+        { nama: 'FC Tertinggi', head: ['Menu', 'Kategori', 'HPP', 'Harga Jual', 'Food Cost'],
+          rows: tertinggi.map(m => [m.nama, m.kategori, rp(m.hpp), rp(m.jual), persen(m.pct)]) }
+      ];
+    }
+
+    function downloadLaporan(format) {
+      if (!fcRecipes.length) return showToast('Belum ada data resep untuk diunduh.', 'error');
+      const namaFile = 'Laporan-Food-Cost-' + new Date().toLocaleDateString('en-CA');
+      if (format === 'excel') {
+        if (!window.XLSX) return showToast('Library Excel gagal dimuat. Cek koneksi internet.', 'error');
+        const wb = XLSX.utils.book_new();
+        bagianLaporan(true).forEach(b => {
+          const ws = XLSX.utils.aoa_to_sheet([b.head, ...b.rows]);
+          ws['!cols'] = b.head.map(() => ({ wch: 20 }));
+          XLSX.utils.book_append_sheet(wb, ws, b.nama);
+        });
+        XLSX.writeFile(wb, namaFile + '.xlsx');
+      } else {
+        if (!window.jspdf) return showToast('Library PDF gagal dimuat. Cek koneksi internet.', 'error');
+        const doc = new window.jspdf.jsPDF();
+        doc.setFontSize(14);
+        doc.text('Laporan Food Cost - ' + new Date().toLocaleDateString('id-ID'), 14, 15);
+        let y = 25;
+        bagianLaporan(false).forEach(b => {
+          if (y > 260) { doc.addPage(); y = 15; }
+          doc.setFontSize(11);
+          doc.text(b.nama, 14, y);
+          doc.autoTable({ head: [b.head], body: b.rows, startY: y + 3, styles: { fontSize: 8 } });
+          y = doc.lastAutoTable.finalY + 10;
+        });
+        doc.save(namaFile + '.pdf');
+      }
+      toggleModalDownload(false);
     }
 
     function fcSaveRecipe() {
@@ -1360,7 +1422,7 @@
         harga: Number(tr.querySelector('.fc-ing-harga')?.value) || 0
       }));
       const calc = fcCalculate();
-      const recipe = { id: fcEditingId || ('FC-' + Date.now()), nama, divisi: document.getElementById('fc-divisi').value, ...calc, ingredients };
+      const recipe = { id: fcEditingId || ('FC-' + Date.now()), nama, kategori: document.getElementById('fc-kategori').value.trim(), divisi: document.getElementById('fc-divisi').value, ...calc, ingredients };
       aksiManager('saveFoodCost', recipe, () => {
         fcResetForm();
         showToast('Resep Food Cost tersimpan!');
@@ -1376,6 +1438,7 @@
       const tbody = document.getElementById('fc-saved-tbody');
       const countEl = document.getElementById('fc-saved-count');
       if (countEl) countEl.innerText = `${fcRecipes.length} Resep`;
+      renderManagerDashboard();
       if (!tbody) return;
       tbody.innerHTML = fcRecipes.length === 0
         ? '<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada resep tersimpan.</td></tr>'
@@ -1386,7 +1449,7 @@
           <td class="px-4 py-3 text-right font-semibold text-slate-800">${formatRupiah(r.hargaJual)}</td>
           <td class="px-4 py-3 text-right text-indigo-600 font-semibold">${formatRupiah(r.profit)}</td>
           <td class="px-4 py-3 text-center font-bold">${Number(r.fcPct || 0).toFixed(1)}%</td>
-          <td class="px-4 py-3 text-center"><button data-id="${esc(r.id)}" onclick="fcDelete(this.dataset.id)" class="text-rose-500 p-1.5"><i class="fa-solid fa-trash"></i></button></td>
+          <td class="px-4 py-3 text-center"><button data-id="${esc(r.id)}" onclick="fcEdit(this.dataset.id)" title="Edit" class="text-indigo-600 p-1.5"><i class="fa-solid fa-pen"></i></button><button data-id="${esc(r.id)}" onclick="fcDelete(this.dataset.id)" class="text-rose-500 p-1.5"><i class="fa-solid fa-trash"></i></button></td>
         </tr>`).join('');
     }
 
