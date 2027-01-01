@@ -507,8 +507,9 @@
           </div>
 
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="p-4 border-b border-slate-100">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
               <h3 class="text-base font-bold text-slate-800">Riwayat Barang Masuk</h3>
+              <button type="button" id="btn-toggle-masuk" onclick="toggleRiwayatLimit('MASUK')" class="hidden text-xs font-semibold text-indigo-600 hover:underline"></button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm text-left">
@@ -569,8 +570,9 @@
           </div>
 
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="p-4 border-b border-slate-100">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
               <h3 class="text-base font-bold text-slate-800">Riwayat Barang Keluar</h3>
+              <button type="button" id="btn-toggle-keluar" onclick="toggleRiwayatLimit('KELUAR')" class="hidden text-xs font-semibold text-indigo-600 hover:underline"></button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm text-left">
@@ -1732,7 +1734,7 @@
                 </div>
                 <div class="min-w-0">
                   <p class="text-xs font-bold text-slate-800 truncate">${t.namaBarang}</p>
-                  <p class="text-[11px] text-slate-500">${t.tanggal} • ${t.keterangan}</p>
+                  <p class="text-[11px] text-slate-500">${formatTanggalRingkas(t.tanggal)} • ${t.keterangan}</p>
                 </div>
               </div>
               <span class="text-xs font-bold shrink-0 ml-2 ${isMasuk ? 'text-emerald-600' : 'text-rose-600'}">${isMasuk ? '+' : '-'}${t.jumlah}</span>
@@ -2782,14 +2784,14 @@
         .then(res => {
           hideLoader();
           if (res && res.success) {
-            showToast(res.message || 'Transaksi berhasil disimpan!');
-            const jmlEl = document.getElementById(prefix + '-jumlah');
             const ketEl = document.getElementById(prefix + '-ket');
-            if (jmlEl) jmlEl.value = '';
+            const jmlEl = document.getElementById(prefix + '-jumlah');
             if (ketEl) ketEl.value = '';
+            if (jmlEl) jmlEl.value = '';
+            showToast(res.message || `Transaksi ${jenis} berhasil disimpan!`);
             refreshData();
           } else {
-            showToast((res && res.message) || 'Gagal menyimpan transaksi', 'error');
+            showToast((res && res.message) || `Gagal menyimpan transaksi ${jenis}`, 'error');
           }
         })
         .catch(err => {
@@ -2798,21 +2800,60 @@
         });
     }
 
+    let showAllRiwayat = { MASUK: false, KELUAR: false };
+    const RIWAYAT_LIMIT = 10;
+
+    function formatTanggalRingkas(val) {
+      if (!val) return '-';
+      const s = String(val).trim();
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1].slice(2)}`;
+      }
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yy = String(d.getFullYear()).slice(2);
+        return `${dd}/${mm}/${yy}`;
+      }
+      return s.slice(0, 10);
+    }
+
+    function toggleRiwayatLimit(jenis) {
+      showAllRiwayat[jenis] = !showAllRiwayat[jenis];
+      renderTabelTransaksi();
+    }
+
     function renderTabelTransaksi() {
       const list = appState.transaksi || [];
       const masukList = list.filter(t => t.jenis === 'MASUK');
       const keluarList = list.filter(t => t.jenis === 'KELUAR');
 
-      const renderRows = (tbodyId, data, badgeClass) => {
+      const renderRows = (tbodyId, btnId, jenis, data, badgeClass) => {
         const tbody = document.getElementById(tbodyId);
+        const btn = document.getElementById(btnId);
         if (!tbody) return;
         if (data.length === 0) {
           tbody.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada riwayat transaksi.</td></tr>';
+          if (btn) btn.classList.add('hidden');
           return;
         }
-        tbody.innerHTML = data.map(t => `
+
+        const isExpanded = showAllRiwayat[jenis];
+        const visibleData = isExpanded ? data : data.slice(0, RIWAYAT_LIMIT);
+        if (btn) {
+          if (data.length > RIWAYAT_LIMIT) {
+            btn.classList.remove('hidden');
+            btn.innerText = isExpanded ? 'Persingkat' : `Tampilkan Semua (${data.length})`;
+          } else {
+            btn.classList.add('hidden');
+          }
+        }
+
+        tbody.innerHTML = visibleData.map(t => `
           <tr class="hover:bg-slate-50 transition">
-            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${t.tanggal || '-'}</td>
+            <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap" title="${t.tanggal || '-'}">${formatTanggalRingkas(t.tanggal)}</td>
             <td class="px-4 py-3 text-xs font-semibold text-slate-700 whitespace-nowrap">${t.kodeBarang || '-'}</td>
             <td class="px-4 py-3 text-xs font-medium text-slate-800">${t.namaBarang || '-'}</td>
             <td class="px-4 py-3 text-center">
@@ -2823,8 +2864,8 @@
         `).join('');
       };
 
-      renderRows('tbody-masuk', masukList, 'bg-emerald-100 text-emerald-700');
-      renderRows('tbody-keluar', keluarList, 'bg-rose-100 text-rose-700');
+      renderRows('tbody-masuk', 'btn-toggle-masuk', 'MASUK', masukList, 'bg-emerald-100 text-emerald-700');
+      renderRows('tbody-keluar', 'btn-toggle-keluar', 'KELUAR', keluarList, 'bg-rose-100 text-rose-700');
     }
 
     // State & fungsi WIP / Prep (Manager Store)
