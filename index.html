@@ -1299,7 +1299,7 @@
       const dipilih = new Set(Array.from(document.querySelectorAll('.wa-item:checked')).map(el => el.value));
       const items = (appState.barang || []).filter(b => dipilih.has(b.kode));
       if (!items.length) return showToast('Pilih minimal satu barang.', 'error');
-      const text = `*STOCK ORDER (${activeDivisi})*\n\n` + items.map((b, i) => `${i + 1}. ${b.nama} (${b.kode}) - Sisa: ${b.stokAkhir} ${b.satuan || ''}`).join('\n');
+      const text = `*STOCK ORDER (${activeDivisi})*\n\n` + items.map(b => `${b.nama} - ${b.stokAkhir <= 0 ? 'Habis' : `Sisa: ${b.stokAkhir} ${b.satuan || ''}`}`).join('\n');
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
       closeModalWA();
     }
