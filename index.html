@@ -754,6 +754,17 @@
     </form>
   </div>
 
+  <div id="modal-wa" class="fixed inset-0 bg-slate-900/60 z-40 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-3">
+      <h3 class="text-base font-bold text-slate-800">Pilih Barang untuk Order</h3>
+      <div id="wa-list" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModalWA()" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Batal</button>
+        <button type="button" onclick="kirimListWA()" class="px-5 py-2 text-sm font-semibold text-white bg-emerald-600 rounded-xl"><i class="fa-brands fa-whatsapp mr-1"></i>Kirim</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-download" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-3">
       <h3 class="text-base font-bold text-slate-800">Download Laporan</h3>
@@ -938,6 +949,7 @@
     }
 
     function kembaliPilihDivisi() {
+      closeModalWA();
       closeModalEdit();
       managerToken = '';
       document.getElementById('app-screen').classList.add('hidden');
@@ -1265,11 +1277,31 @@
 
     function kirimPeringatanWA() {
       const isManager = activeDivisi === 'ALL';
-      const allBarang = (appState.barang || []).filter(b => isManager || !isBarangHidden(b.kode));
-      const lowItems = allBarang.filter(b => b.stokAkhir < (b.minStock ?? MIN_STOCK_THRESHOLD));
-      if (lowItems.length === 0) return showToast('Tidak ada barang yang menipis.', 'error');
-      const text = `*STOCK ORDER (${activeDivisi})*\n\n` + lowItems.map((b, i) => `${i + 1}. ${b.nama} (${b.kode}) - Sisa: ${b.stokAkhir} ${b.satuan || ''}`).join('\n');
+      const minimum = b => b.minStock ?? MIN_STOCK_THRESHOLD;
+      const urutan = b => b.stokAkhir <= 0 ? 0 : b.stokAkhir < minimum(b) ? 1 : 2;
+      const list = (appState.barang || []).filter(b => isManager || !isBarangHidden(b.kode))
+        .sort((x, y) => urutan(x) - urutan(y) || String(x.nama).localeCompare(String(y.nama)));
+      if (!list.length) return showToast('Belum ada data barang.', 'error');
+      const label = ['Habis', 'Menipis', 'Aman'];
+      const warna = ['bg-rose-600 text-white', 'bg-amber-100 text-amber-800', 'bg-emerald-100 text-emerald-700'];
+      document.getElementById('wa-list').innerHTML = list.map(b => `
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+          <input type="checkbox" class="wa-item w-4 h-4 shrink-0" value="${esc(b.kode)}" ${urutan(b) === 0 ? 'checked' : ''}>
+          <span class="flex-1 min-w-0 text-sm text-slate-800">${esc(b.nama)}<span class="block text-[11px] text-slate-500">Sisa: ${esc(b.stokAkhir)} ${esc(b.satuan || '')}</span></span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${warna[urutan(b)]}">${label[urutan(b)]}</span>
+        </label>`).join('');
+      document.getElementById('modal-wa').classList.remove('hidden');
+    }
+
+    function closeModalWA() { document.getElementById('modal-wa').classList.add('hidden'); }
+
+    function kirimListWA() {
+      const dipilih = new Set(Array.from(document.querySelectorAll('.wa-item:checked')).map(el => el.value));
+      const items = (appState.barang || []).filter(b => dipilih.has(b.kode));
+      if (!items.length) return showToast('Pilih minimal satu barang.', 'error');
+      const text = `*STOCK ORDER (${activeDivisi})*\n\n` + items.map((b, i) => `${i + 1}. ${b.nama} (${b.kode}) - Sisa: ${b.stokAkhir} ${b.satuan || ''}`).join('\n');
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      closeModalWA();
     }
 
     // ================== FUNGSI FOOD COST & WIP ==================
