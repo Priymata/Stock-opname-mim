@@ -64,6 +64,88 @@
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
+  <style id="ui-app">
+    :root { --utama:#4f46e5; --latar:#f2f3f8; }
+    body, #app-screen { background: var(--latar) !important; }
+
+    /* pilih divisi */
+    #divisi-screen { background: linear-gradient(165deg,#312e81,#0f172a 65%) !important; }
+    #divisi-screen > div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+    #divisi-screen h1, #divisi-screen h2, #divisi-screen > div > p { color: #fff !important; }
+    #divisi-screen .grid { grid-template-columns: 1fr !important; }
+    #divisi-screen .grid > button { flex-direction: row !important; justify-content: flex-start; gap: 16px; text-align: left; border: 0 !important; border-radius: 22px; background: #fff; min-height: 88px; }
+    #divisi-screen .grid > button * { margin: 0 !important; }
+
+    @media (max-width: 767px) {
+      /* kartu & jarak */
+      .tab-content .rounded-2xl { border-radius: 20px; border-color: transparent; box-shadow: 0 2px 12px rgba(30,27,75,.06); }
+      .tab-content { padding-bottom: 96px; }
+
+      /* menu bawah melayang */
+      :has(> #mobile-nav-btn-masuk) { margin: 0 12px calc(10px + env(safe-area-inset-bottom)); border: 0 !important; border-radius: 24px; background: #fff !important; box-shadow: 0 8px 30px rgba(30,27,75,.18); padding: 6px !important; }
+      .mobile-nav-btn { min-width: 60px; min-height: 52px; border-radius: 18px; }
+
+      /* form stok */
+      #tab-masuk form input, #tab-keluar form input, #tab-masuk form select, #tab-keluar form select { min-height: 52px; background: #f6f7fb; }
+      #keluar-jumlah, #masuk-jumlah { font-size: 26px !important; font-weight: 700; text-align: center; }
+      #tab-masuk form button[type="submit"], #tab-keluar form button[type="submit"] { min-height: 54px; border-radius: 18px; font-size: 16px; }
+
+      /* tabel jadi kartu */
+      table.jadi-kartu, table.jadi-kartu tbody, table.jadi-kartu tr, table.jadi-kartu td { display: block; width: 100%; }
+      table.jadi-kartu thead { display: none; }
+      table.jadi-kartu tbody { border: 0 !important; }
+      table.jadi-kartu tr { background: #fff; border: 1px solid #eceef5 !important; border-radius: 18px; padding: 10px 14px; margin-bottom: 10px; }
+      table.jadi-kartu td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0 !important; text-align: right; white-space: normal !important; }
+      table.jadi-kartu td[data-label]::before { content: attr(data-label); color: #8a8fa3; font-size: 12px; font-weight: 500; text-align: left; flex-shrink: 0; }
+      table.jadi-kartu td[colspan] { justify-content: center; }
+      table.jadi-kartu td input, table.jadi-kartu td select { max-width: 65%; }
+    }
+  </style>
+  <style id="ui-gelap">
+    :root { color-scheme: dark; --latar:#0a0a0a; --kartu:#171717; --naik:#222; --garis:#2a2a2a; --teks:#fafafa; --redup:#a1a1a1; --utama:#e5e5e5; }
+    html body, html #app-screen, html #divisi-screen { background: var(--latar) !important; color: var(--teks); }
+
+    html [class*="bg-white"], html aside, html header, html nav, html #app-screen [class*="bg-slate-900"] { background-color: var(--kartu) !important; }
+    html [class*="bg-slate-50"], html [class*="bg-slate-100"], html [class*="bg-slate-200"], html [class*="bg-indigo-50"], html [class*="bg-indigo-100"] { background-color: var(--naik) !important; }
+    html [class*="border-"] { border-color: var(--garis) !important; }
+    html [class*="divide-"] > * { border-color: var(--garis) !important; }
+    html [class*="text-slate-9"], html [class*="text-slate-8"], html [class*="text-slate-7"], html [class*="text-indigo-"] { color: var(--teks) !important; }
+    html [class*="text-slate-6"], html [class*="text-slate-5"], html [class*="text-slate-4"] { color: var(--redup) !important; }
+    html .text-white { color: var(--teks) !important; }
+
+    /* status: warna redup supaya tetap terbaca */
+    html span[class*="bg-rose-"], html [class*="bg-rose-50"] { background-color: #3b1216 !important; color: #fda4af !important; }
+    html span[class*="bg-amber-"], html [class*="bg-amber-50"] { background-color: #38260a !important; color: #fcd34d !important; }
+    html span[class*="bg-emerald-"], html [class*="bg-emerald-50"] { background-color: #0c2e22 !important; color: #6ee7b7 !important; }
+
+    /* tombol utama: pil putih */
+    html button[class*="bg-indigo-6"], html button[class*="bg-emerald-6"], html button[class*="bg-rose-6"] { background-color: var(--utama) !important; color: #0a0a0a !important; border-radius: 999px !important; }
+    html button[class*="bg-indigo-6"] *, html button[class*="bg-emerald-6"] *, html button[class*="bg-rose-6"] * { color: #0a0a0a !important; }
+
+    html input, html select, html textarea { background-color: #1f1f1f !important; color: var(--teks) !important; border-color: var(--garis) !important; }
+    html input:focus, html select:focus, html textarea:focus { border-color: #737373 !important; box-shadow: 0 0 0 3px rgba(255,255,255,.12) !important; }
+    html option { background: #1f1f1f; }
+
+    html table.jadi-kartu tr, html :has(> #mobile-nav-btn-masuk) { background: var(--kartu) !important; border: 1px solid var(--garis) !important; }
+    html tbody tr:hover { background-color: #1f1f1f !important; }
+    html .tab-content .rounded-2xl { border: 1px solid var(--garis) !important; border-radius: 24px; box-shadow: none; }
+    html #divisi-screen > div { background: transparent !important; }
+    html #divisi-screen .grid > button { background: var(--kartu) !important; border: 1px solid var(--garis) !important; }
+
+    /* ===== animasi ===== */
+    @keyframes naik { from { opacity: 0; transform: translateY(16px); } }
+    @keyframes muncul { from { opacity: 0; transform: scale(.96); } }
+    #divisi-screen .grid > button { animation: naik .45s cubic-bezier(.2,.8,.2,1) backwards; }
+    #divisi-screen .grid > button:nth-child(2) { animation-delay: .08s; }
+    .tab-content:not(.hidden) .rounded-2xl { animation: naik .4s cubic-bezier(.2,.8,.2,1) backwards; }
+    .tab-content:not(.hidden) .rounded-2xl:nth-child(2) { animation-delay: .06s; }
+    .tab-content:not(.hidden) .rounded-2xl:nth-child(3) { animation-delay: .12s; }
+    #timbang-box:not(.hidden) { animation: muncul .25s ease; }
+    .mobile-nav-btn { transition: background-color .25s ease, transform .15s ease; }
+    .mobile-nav-btn:active i { transform: scale(1.25); }
+    .mobile-nav-btn i { transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
@@ -1872,6 +1954,22 @@
           <td class="px-4 py-3 text-center"><button data-kode="${esc(w.kode)}" onclick="wipDelete(this.dataset.kode)" class="text-rose-500 p-1.5"><i class="fa-solid fa-trash"></i></button></td>
         </tr>`).join('');
     }
+  </script>
+  <script>
+    // beri label tiap sel dari judul kolom, supaya tabel bisa tampil sebagai kartu di HP
+    (() => {
+      const label = () => document.querySelectorAll('table').forEach(t => {
+        const judul = Array.from(t.querySelectorAll('thead th'), th => th.textContent.trim());
+        if (!judul.length) return;
+        t.classList.add('jadi-kartu');
+        t.querySelectorAll('tbody tr').forEach(tr => Array.from(tr.children).forEach((td, i) => {
+          if (!td.hasAttribute('colspan') && judul[i]) td.setAttribute('data-label', judul[i]);
+        }));
+      });
+      if (window.Chart) { Chart.defaults.color = '#a1a1a1'; Chart.defaults.borderColor = '#2a2a2a'; }
+      new MutationObserver(label).observe(document.body, { childList: true, subtree: true });
+      label();
+    })();
   </script>
 </body>
 </html>
